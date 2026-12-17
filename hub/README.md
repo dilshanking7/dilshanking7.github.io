@@ -45,8 +45,7 @@ cargo check --manifest-path hub/backend/Cargo.toml --target wasm32-unknown-unkno
 
 ## GitHub Actions deployment
 A manual deployment workflow is provided at `.github/workflows/dk7-hub-deploy.yml`. Before running it, add these repository Actions secrets:
-- `CLOUDFLARE_API_TOKEN`: Cloudflare API token with Workers Scripts: Edit and D1: Read permissions for the account that owns `dk7-db`.
-- `CLOUDFLARE_ACCOUNT_ID`: the Cloudflare account ID that owns `dk7-db`.
+- `CLOUDFLARE_API_TOKEN`: Cloudflare API token with Workers Scripts: Edit and D1: Read permissions for the account that owns `dk7-db`. The account ID is already configured in the workflow.
 
 Never paste the API token into source files, issues or chat. Then open GitHub Actions, select **Deploy DK7 Hub Rust API**, and choose **Run workflow**. Deployment is manual so missing credentials cannot cause repeated failed deployments.
 
