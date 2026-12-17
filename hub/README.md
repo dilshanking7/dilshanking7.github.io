@@ -22,14 +22,13 @@ D1-backed endpoints are read-only and only return published/public records. Auth
 - D1 database ID: 2591226b-4894-41cb-a946-f02ebf66089b
 - R2 is not configured and is not needed for the current static catalogue or read-only API.
 
-## Build and deploy the Rust Worker
+## Deploy the Rust Worker
 From the repository root:
 1. cd hub
 2. rustup target add wasm32-unknown-unknown
-3. cargo install worker-build
-4. npx wrangler deploy
+3. npx wrangler deploy
 
-The first deployment requires a Cloudflare login and Wrangler. Use the Cloudflare account that owns dk7-db. Do not enable paid products or billing to deploy this read-only Worker.
+The Wrangler build command installs worker-build and compiles the Rust backend. The first deployment requires a Cloudflare login and Wrangler. Use the Cloudflare account that owns dk7-db. Do not enable paid products or billing to deploy this read-only Worker.
 
 After deployment, Cloudflare will provide a workers.dev URL. Put that URL in hub/frontend/config.js as window.DK7_API_BASE, then commit and push the config change. The static catalogue remains usable if the API is not configured.
 

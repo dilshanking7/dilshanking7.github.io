@@ -1,0 +1,24 @@
+name: DK7 Hub Rust check
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "hub/backend/**"
+      - "hub/wrangler.toml"
+      - ".github/workflows/dk7-hub-rust-check.yml"
+  pull_request:
+    paths:
+      - "hub/backend/**"
+      - "hub/wrangler.toml"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - name: Check Rust Worker
+        run: cargo check --manifest-path hub/backend/Cargo.toml --target wasm32-unknown-unknown
