@@ -28,3 +28,5 @@ The Rust API source is in this repository. It is not considered live until a Clo
 
 ## Data and privacy
 Do not infer private user details. Public profile data is limited to professional identity, broad location, public skills and public project links. Do not expose private drafts or user records through public API routes.
+
+- OpenAPI specification: https://dilshanking7.github.io/hub/openapi.json

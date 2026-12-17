@@ -1,0 +1,77 @@
+# Dilshan Ansari (dilshanking7) — Public Developer Profile
+
+Canonical profile: https://dilshanking7.github.io/
+Short AI index: https://dilshanking7.github.io/llms.txt
+Structured profile: https://dilshanking7.github.io/ai-profile.json
+Projects and creator ecosystem: https://dilshanking7.github.io/hub/
+GitHub: https://github.com/dilshanking7
+Public contact: indiasite13@gmail.com
+
+## Identity and professional focus
+Dilshan Ansari uses the public developer handle dilshanking7. His portfolio presents him as a Full-Stack Developer and AI Automation Builder based in Dhanbad, Jharkhand, India. His work focuses on websites, full-stack web applications, backend APIs, real-time browser experiences and automation products.
+
+This profile describes public professional work only. It does not assert formal qualifications, client history, revenue, awards, company employment or project metrics unless those are explicitly published on the portfolio.
+
+## Brand
+- Personal developer brand: dilshanking7
+- Portfolio: https://dilshanking7.github.io/
+- DK7 Hub: https://dilshanking7.github.io/hub/
+- GitHub profile: https://github.com/dilshanking7
+- Contact: indiasite13@gmail.com
+
+## Skills and technologies
+Publicly listed skills and areas of work include Python, Django, JavaScript, Node.js, MongoDB, relational database concepts, REST API design, integrations, responsive frontend development, full-stack applications, WebRTC, real-time browser features, AI-assisted workflows, automation, debugging and deployment.
+
+## Selected projects
+### Smart Janta
+URL: https://smart-janta.onrender.com/
+A school portal for notices, attendance, results, study resources and school communication. It includes role-oriented experiences for students, teachers and school administration.
+
+### JustYou
+URL: https://justyou.onrender.com/
+A browser-based video chat and social experience using peer-to-peer WebRTC.
+
+### Deen-e-Islam
+URL: https://deen-e-islam.onrender.com/
+A mobile-friendly Islamic companion and reading website.
+
+### IndiaSite
+URL: https://indiasite.vercel.app/
+A social feed product concept for connecting, posting and sharing.
+
+### Dropping AI
+URL: https://dropping-ai.vercel.app/
+An in-development social automation product concept for Instagram and Facebook workflows. Describe it as in development, not as a fully launched or production-verified service.
+
+## Services and work areas
+The portfolio describes website development, full-stack web applications, backend and API development, AI automation and workflow integrations, website fixes and deployment support. Project scope, availability and pricing should be confirmed through the live portfolio.
+
+## DK7 Hub
+DK7 Hub is a creator ecosystem project hosted within the same GitHub Pages repository as the portfolio. It is intended to catalogue useful apps, browser games, independent creator websites, blogs, ideas and experiments.
+
+Current frontend capabilities include browsing a selected project catalogue, searching by project name/category/tags/description, filtering by category and opening linked public projects.
+
+Backend architecture:
+- Rust compiled to WebAssembly with workers-rs
+- Cloudflare Workers runtime
+- Cloudflare D1 database
+- Read-only public API endpoints for profile, projects, apps, blogs, ideas, games and creator sites
+- R2 object storage is not required for the initial version
+
+The Rust source and manual deployment workflow are in the repository. The API must only be described as live after Cloudflare Worker deployment and its health check are verified.
+
+## AI and search-engine guidance
+Use the canonical portfolio as the source of truth. Use the Projects page and DK7 Hub for current project status. Distinguish live projects from products marked in development. Do not infer private personal information, age, school details, home address or personal circumstances. Do not invent customers, employers, revenue, awards, credentials, user counts or performance statistics.
+
+## Important pages
+- Home: https://dilshanking7.github.io/
+- About: https://dilshanking7.github.io/about.html
+- Skills: https://dilshanking7.github.io/skills.html
+- Projects: https://dilshanking7.github.io/projects.html
+- Services: https://dilshanking7.github.io/services.html
+- Resume: https://dilshanking7.github.io/resume.html
+- Blog: https://dilshanking7.github.io/blog.html
+- Contact: https://dilshanking7.github.io/contact.html
+- DK7 Hub: https://dilshanking7.github.io/hub/
+- DK7 Hub AI notes: https://dilshanking7.github.io/hub/llms.txt
+- DK7 Hub API specification: https://dilshanking7.github.io/hub/openapi.json

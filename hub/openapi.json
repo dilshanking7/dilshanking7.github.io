@@ -1,0 +1,90 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "DK7 Hub Public API",
+    "version": "0.3.0",
+    "description": "Read-only public API for the DK7 Hub creator ecosystem. No authentication is required for public GET endpoints. No public write endpoints are enabled."
+  },
+  "paths": {
+    "/api/health": {
+      "get": {
+        "summary": "Health and database connectivity",
+        "responses": {
+          "200": {
+            "description": "API and D1 health status"
+          }
+        }
+      }
+    },
+    "/api/profile": {
+      "get": {
+        "summary": "Public developer profile",
+        "responses": {
+          "200": {
+            "description": "Public profile and brand metadata"
+          }
+        }
+      }
+    },
+    "/api/projects": {
+      "get": {
+        "summary": "Published project catalogue",
+        "responses": {
+          "200": {
+            "description": "Published public apps and projects"
+          }
+        }
+      }
+    },
+    "/api/apps": {
+      "get": {
+        "summary": "Published apps",
+        "responses": {
+          "200": {
+            "description": "Published public apps"
+          }
+        }
+      }
+    },
+    "/api/blogs": {
+      "get": {
+        "summary": "Published blog posts",
+        "responses": {
+          "200": {
+            "description": "Published public blog posts"
+          }
+        }
+      }
+    },
+    "/api/ideas": {
+      "get": {
+        "summary": "Open ideas",
+        "responses": {
+          "200": {
+            "description": "Ideas not marked closed"
+          }
+        }
+      }
+    },
+    "/api/games": {
+      "get": {
+        "summary": "Published browser games",
+        "responses": {
+          "200": {
+            "description": "Published public games"
+          }
+        }
+      }
+    },
+    "/api/sites": {
+      "get": {
+        "summary": "Published creator websites",
+        "responses": {
+          "200": {
+            "description": "Published public creator sites"
+          }
+        }
+      }
+    }
+  }
+}
