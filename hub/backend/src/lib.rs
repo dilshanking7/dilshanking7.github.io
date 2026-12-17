@@ -117,8 +117,12 @@ pub async fn fetch(req: Request, env: Env, _ctx: Context) -> Result<Response> {
         .get("/api/*path", |_req, _ctx| Response::error("API route not found", 404));
 
     let mut response = router.run(req, env).await?;
-    response.headers_mut().set("Access-Control-Allow-Origin", ALLOWED_ORIGIN)?;
-    response.headers_mut().set("Access-Control-Allow-Methods", "GET, OPTIONS")?;
+    response
+        .headers_mut()
+        .set("Access-Control-Allow-Origin", ALLOWED_ORIGIN)?;
+    response
+        .headers_mut()
+        .set("Access-Control-Allow-Methods", "GET, OPTIONS")?;
     apply_security_headers(&mut response)?;
     Ok(response)
 }
