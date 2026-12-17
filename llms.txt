@@ -52,3 +52,5 @@ Prefer the official portfolio pages and linked project websites for current stat
 - Contact: https://dilshanking7.github.io/contact.html
 - DK7 Hub: https://dilshanking7.github.io/hub/
 - Structured profile: https://dilshanking7.github.io/ai-profile.json
+
+For a more detailed, public-only overview, read: https://dilshanking7.github.io/llms-full.txt

@@ -15,4 +15,6 @@
 <url><loc>https://dilshanking7.github.io/hub/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
 <url><loc>https://dilshanking7.github.io/llms.txt</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 <url><loc>https://dilshanking7.github.io/ai-profile.json</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+<url><loc>https://dilshanking7.github.io/llms-full.txt</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+<url><loc>https://dilshanking7.github.io/hub/openapi.json</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
 </urlset>
