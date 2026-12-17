@@ -8,8 +8,9 @@ permissions:
 
 jobs:
   deploy:
-    name: Build and deploy Rust Worker
+    name: Build, deploy and verify Rust Worker
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -28,3 +29,11 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: 8b07b2f0662befef464da0a6c9fbbea0
           command: deploy --config hub/wrangler.toml
+      - name: Set up Node.js for API verification
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify deployed API and security boundaries
+        env:
+          DK7_API_BASE: https://dk7-hub-api.dropping-ai.workers.dev
+        run: node .github/scripts/dk7-hub-smoke.mjs
