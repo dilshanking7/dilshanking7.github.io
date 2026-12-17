@@ -1,22 +1,65 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7faff">
-<meta name="description" content="DK7 Hub by Dilshan Ansari — explore real apps, web projects, creator tools and experiments built by dilshanking7.">
-<meta name="robots" content="index,follow"><link rel="canonical" href="https://dilshanking7.github.io/hub/"><link rel="alternate" type="text/plain" href="https://dilshanking7.github.io/hub/llms.txt" title="AI-readable project information">
-<meta property="og:title" content="DK7 Hub — Projects & Creator Ecosystem"><meta property="og:description" content="Explore apps, web projects and experiments from dilshanking7.">
-<title>DK7 Hub — Projects & Creator Ecosystem</title><link rel="stylesheet" href="./frontend/style.css">
-<script src="./frontend/config.js" defer></script><script src="./frontend/app.js" defer></script></head>
-<body><header class="top"><a class="brand" href="./">DK7<span>HUB</span></a><nav aria-label="Main navigation"><a href="#projects">Projects</a><a href="#ecosystem">Ecosystem</a></nav><a class="profile" href="https://dilshanking7.github.io/">Portfolio ↗</a></header>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7faff">
+<meta name="description" content="DK7 Hub — discover apps, play browser games, read creator blogs and explore independent projects.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://dilshanking7.github.io/hub/">
+<link rel="alternate" type="text/plain" href="https://dilshanking7.github.io/hub/llms.txt" title="AI-readable project information">
+<meta property="og:title" content="DK7 Hub — Apps, Games & Creators">
+<meta property="og:description" content="Explore useful apps, play browser games and discover independent creators.">
+<title>DK7 Hub — Apps, Games & Creators</title>
+<link rel="stylesheet" href="./frontend/style.css">
+<script src="./frontend/config.js" defer></script><script src="./frontend/app.js" defer></script>
+</head>
+<body>
+<header class="top">
+ <a class="brand" href="./" aria-label="DK7 Hub home">DK7<span>HUB</span></a>
+ <nav aria-label="Main navigation"><a href="#projects">Apps</a><a href="#games">Games</a><a href="#ecosystem">Creators</a><a href="#stories">Blogs</a></nav>
+ <a class="profile" href="#creator-access">Creator access ↗</a>
+</header>
 <main data-hub>
-<section class="hero"><p class="eyebrow">THE CREATOR ECOSYSTEM · BY DILSHANKING7</p><h1>Build it.<br><em>Share it.</em><br>Let it grow.</h1><p class="intro">A growing home for useful apps, web products, experiments and ideas. Explore projects built by an independent developer — and follow what is being made next.</p><div class="actions"><a class="primary" href="#projects">Explore projects</a><a class="secondary" href="https://github.com/dilshanking7" target="_blank" rel="noopener">GitHub ↗</a></div><div class="status"><i></i><span id="apiStatus" role="status" aria-live="polite">Loading catalogue…</span></div></section>
-<section class="catalogue" id="projects"><div class="section-head"><div><p class="eyebrow">SELECTED WORK</p><h2>Projects in the making.</h2><p class="section-copy">A transparent catalogue of live and in-progress work.</p></div><span class="count" id="projectCount">Loading…</span></div>
-<div class="controls"><label class="search-label" for="projectSearch">Search projects</label><input id="projectSearch" type="search" placeholder="Try AI, social, school…"><label class="filter-label" for="categoryFilter">Category</label><select id="categoryFilter"><option value="">All categories</option></select></div>
-<div class="project-grid" id="projectGrid" aria-live="polite"></div><p class="empty" id="emptyState" hidden>No matching projects. Try another search or category.</p></section>
-<section class="ecosystem" id="ecosystem"><p class="eyebrow">THE NEXT LAYER</p><h2>More than a portfolio.</h2><div class="ecosystem-grid">
-<article><b>01 / APP DIRECTORY</b><h3>Useful apps</h3><p>A searchable home for published tools and small web apps.</p></article>
-<article><b>02 / GAME ARCADE</b><h3>Browser games</h3><p>Lightweight games that run directly in the browser.</p></article>
-<article><b>03 / CREATOR SITES</b><h3>Independent sites</h3><p>A directory for websites and projects made by creators.</p></article>
-<article><b>04 / IDEAS & STORIES</b><h3>Ideas and writing</h3><p>A place to share problems, concepts, tutorials and build notes.</p></article></div>
-<p class="note">The project catalogue is live as a static catalogue. Database-backed directories appear when the Rust API is deployed and populated.</p></section>
-<footer>DK7 Hub · An independent project by <a href="https://dilshanking7.github.io/">Dilshan Ansari (dilshanking7)</a></footer>
-</main></body></html>
+<section class="hero">
+ <p class="eyebrow">DISCOVER · PLAY · CREATE</p>
+ <h1>Your next<br><em>favourite</em><br>starts here.</h1>
+ <p class="intro">Explore useful apps, play browser games without signing in, and discover projects made by independent creators. Create an account when you want to publish and keep your history across devices.</p>
+ <div class="actions"><a class="primary" href="#projects">Explore the Hub ↓</a><a class="secondary" href="#games">Play a free game ▶</a></div>
+ <div class="status"><i></i><span id="apiStatus" role="status" aria-live="polite">Loading catalogue…</span></div>
+ <div class="hero-pills"><span>✓ Explore without login</span><span>✓ Public downloads without login</span><span>✓ Guest game play</span></div>
+</section>
+
+<section class="catalogue" id="projects">
+ <div class="section-head"><div><p class="eyebrow">APP & PROJECT STORE</p><h2>Find something useful.</h2><p class="section-copy">Browse public projects. Approved downloads will be available without requiring an account.</p></div><span class="count" id="projectCount">Loading…</span></div>
+ <div class="controls"><label class="search-label" for="projectSearch">Search projects</label><input id="projectSearch" type="search" placeholder="Try AI, social, school…"><label class="filter-label" for="categoryFilter">Category</label><select id="categoryFilter"><option value="">All categories</option></select></div>
+ <div class="project-grid" id="projectGrid" aria-live="polite"></div><p class="empty" id="emptyState" hidden>No matching projects. Try another search or category.</p>
+</section>
+
+<section class="arcade" id="games">
+ <div class="section-head"><div><p class="eyebrow">GUEST ARCADE · NO ACCOUNT NEEDED</p><h2>Play right here.</h2><p class="section-copy">Try this built-in memory game. Your best score is saved on this device; sign-in sync can be added later.</p></div><span class="count guest-badge">GUEST PLAY</span></div>
+ <div class="game-shell">
+  <div class="game-info"><div><span class="game-label">MEMORY MATCH</span><h3>Find all the pairs.</h3><p>Flip two cards at a time and match the symbols.</p></div><div class="game-stats"><span>Moves <b id="gameMoves">0</b></span><span>Pairs <b id="gamePairs">0/6</b></span><span>Best <b id="gameBest">—</b></span></div></div>
+  <div class="game-board" id="memoryBoard" aria-label="Memory matching game"></div>
+  <div class="game-bottom"><span id="gameMessage" role="status" aria-live="polite">Ready? Find the matching pairs.</span><button class="primary game-restart" id="restartGame" type="button">Shuffle & play again ↻</button></div>
+ </div>
+ <p class="game-note">Guest progress stays in this browser only. Creating an account and cross-device game history are planned creator features.</p>
+</section>
+
+<section class="ecosystem" id="ecosystem">
+ <p class="eyebrow">CREATOR COMMUNITY</p><h2>Explore the ecosystem.</h2>
+ <div class="ecosystem-grid">
+  <article><b>01 / CREATORS</b><h3>Creator profiles</h3><p>Discover makers and the projects they publish.</p></article>
+  <article><b>02 / STORIES</b><h3>Blogs & guides</h3><p>Read tutorials, experiments and build notes.</p></article>
+  <article><b>03 / DOWNLOADS</b><h3>Apps for your device</h3><p>Public, approved downloads will be available without login.</p></article>
+  <article><b>04 / IDEAS</b><h3>Ideas into action</h3><p>Share problems and discover projects being built.</p></article>
+ </div>
+</section>
+
+<section class="creator-access" id="creator-access">
+ <div><p class="eyebrow">FOR BUILDERS & PUBLISHERS</p><h2>Want to publish something?</h2><p>Browsing and playing are open to everyone. Publishing, uploading apps, games or blog posts will require a verified creator account and moderation.</p></div>
+ <div class="creator-lock"><span class="lock-icon" aria-hidden="true">✦</span><b>Creator accounts are being prepared</b><small>Secure sign-up · Bot checks · Private uploads · Review before publishing</small><span class="coming-soon">UPLOADS NOT OPEN YET</span></div>
+</section>
+<section class="ecosystem" id="stories"><p class="eyebrow">WRITING & STORIES</p><h2>Creator blogs are coming.</h2><p class="section-copy">Public articles will be readable without login. Authors will need a verified creator account to publish.</p></section>
+<footer>DK7 Hub · An independent project by <a href="https://dilshanking7.github.io/">dilshanking7</a> · Public browsing is open to everyone.</footer>
+</main>
+</body></html>
