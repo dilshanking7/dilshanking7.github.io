@@ -1,0 +1,30 @@
+# DK7 Hub
+
+> DK7 Hub is the project directory and creator ecosystem by Dilshan Ansari (dilshanking7).
+
+Official hub: https://dilshanking7.github.io/hub/
+Owner portfolio: https://dilshanking7.github.io/
+Owner GitHub: https://github.com/dilshanking7
+
+## What it is
+DK7 Hub is being developed as a home for useful apps, browser games, creator websites, blogs, ideas and AI/web experiments.
+
+## Current working frontend
+- Search the selected project catalogue by name, category, tags or description.
+- Filter projects by category.
+- Open each project's public website.
+- Static catalogue is served from frontend/projects.json.
+
+## Backend architecture
+- Rust using the workers-rs SDK compiled to WebAssembly.
+- Cloudflare Workers runtime.
+- Cloudflare D1 database named dk7-db.
+- Read-only API routes: /api/health, /api/profile, /api/projects, /api/apps, /api/blogs, /api/ideas, /api/games, /api/sites.
+- Public database listings only return published/public content.
+- R2 object storage is intentionally not required for the initial free-tier build.
+
+## API status
+The Rust API source is in this repository. It is not considered live until a Cloudflare Worker deployment succeeds and /api/health responds successfully. The static project catalogue works independently of the API.
+
+## Data and privacy
+Do not infer private user details. Public profile data is limited to professional identity, broad location, public skills and public project links. Do not expose private drafts or user records through public API routes.

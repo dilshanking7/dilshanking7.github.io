@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /hub/backend/
+Disallow: /hub/schema.sql
+Disallow: /hub/shared/
 
 Sitemap: https://dilshanking7.github.io/sitemap.xml

@@ -1,30 +1,44 @@
 # DK7 Hub
 
-DK7 Hub is being developed inside the existing Dilshan portfolio repository. The public entry point is `/hub/`; the portfolio root remains unchanged.
+DK7 Hub lives inside the existing portfolio repository at https://dilshanking7.github.io/hub/. The portfolio root remains the canonical personal website.
 
-## Phase 1 foundation
-- Cloudflare D1 database: `dk7-db`
-- Cloudflare R2 bucket: `dk7-storage` (pending one-time R2 activation in the Cloudflare dashboard)
-- Rust Worker API scaffold
-- Static frontend shell
-- D1 schema for users, apps, user sites, blogs, ideas, comments and games
+## Working now
+- Responsive project catalogue at /hub/
+- Search by project name, category, tags and description
+- Category filtering
+- Project cards link to public project websites
+- Static catalogue in frontend/projects.json
+- AI-readable documentation at /llms.txt and /hub/llms.txt
+- Machine-readable public profile at /ai-profile.json
 
-## Free-tier policy
-This project is configured for Cloudflare's free allowances only. Free allowances are limited, not unlimited. Do not enable paid plans, paid add-ons, or overage billing without explicit approval.
+## Rust API
+The API is a Rust Cloudflare Worker compiled to WebAssembly with workers-rs.
+It exposes GET /api/health, /api/profile, /api/projects, /api/apps, /api/blogs, /api/ideas, /api/games and /api/sites.
 
-## Layout
-- `frontend/`: static web app served at `/hub/`
-- `backend/`: Rust Cloudflare Worker
-- `shared/`: shared Rust models
-- `schema.sql`: D1 schema
-- `wrangler.toml`: Cloudflare bindings
+D1-backed endpoints are read-only and only return published/public records. Authentication and public write endpoints are not enabled yet; adding them without secure sessions, abuse controls and moderation would put user data and the database at risk.
 
-## Local development
-Install Rust, the `wasm32-unknown-unknown` target, and Wrangler. From this directory run:
+## Cloudflare resources
+- D1 database: dk7-db
+- D1 database ID: 2591226b-4894-41cb-a946-f02ebf66089b
+- R2 is not configured and is not needed for the current static catalogue or read-only API.
 
-```sh
-cd backend
-cargo check --target wasm32-unknown-unknown
-```
+## Build and deploy the Rust Worker
+From the repository root:
+1. cd hub
+2. rustup target add wasm32-unknown-unknown
+3. cargo install worker-build
+4. npx wrangler deploy
 
-Do not deploy until the R2 bucket is activated and the Worker bindings are verified.
+The first deployment requires a Cloudflare login and Wrangler. Use the Cloudflare account that owns dk7-db. Do not enable paid products or billing to deploy this read-only Worker.
+
+After deployment, Cloudflare will provide a workers.dev URL. Put that URL in hub/frontend/config.js as window.DK7_API_BASE, then commit and push the config change. The static catalogue remains usable if the API is not configured.
+
+## Local build check
+From the repository root:
+cargo check --manifest-path hub/backend/Cargo.toml --target wasm32-unknown-unknown
+
+## Free-tier and safety rules
+- No R2 requirement.
+- No paid service or billing activation without explicit approval.
+- No public user-generated writes until authentication, rate limiting, spam controls, moderation and data deletion flows are implemented.
+- Keep private user data out of public endpoints.

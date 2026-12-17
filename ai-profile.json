@@ -1,0 +1,20 @@
+{
+ "@context":"https://schema.org",
+ "@type":"Person",
+ "name":"Dilshan Ansari",
+ "alternateName":["dilshanking7","DK7"],
+ "url":"https://dilshanking7.github.io/",
+ "mainEntityOfPage":"https://dilshanking7.github.io/",
+ "jobTitle":"Full-Stack Developer & AI Automation Builder",
+ "description":"Dilshan Ansari, known as dilshanking7, is an independent developer building websites, full-stack web applications and practical AI-powered automation.",
+ "address":{"@type":"PostalAddress","addressLocality":"Dhanbad","addressRegion":"Jharkhand","addressCountry":"IN"},
+ "knowsAbout":["Web development","Full-stack development","Python","Django","JavaScript","Node.js","MongoDB","REST APIs","WebRTC","AI automation","Database design","Deployment"],
+ "sameAs":["https://github.com/dilshanking7","https://www.linkedin.com/in/dilshanking7/"],
+ "subjectOf":[
+  {"@type":"SoftwareApplication","name":"Smart Janta","url":"https://smart-janta.onrender.com/","description":"School portal for notices, attendance, results, study resources and communication."},
+  {"@type":"SoftwareApplication","name":"JustYou","url":"https://justyou.onrender.com/","description":"Browser-based video chat and social experience using peer-to-peer WebRTC."},
+  {"@type":"WebSite","name":"Deen-e-Islam","url":"https://deen-e-islam.onrender.com/"},
+  {"@type":"SoftwareApplication","name":"IndiaSite","url":"https://indiasite.vercel.app/","description":"Social feed product concept."},
+  {"@type":"SoftwareApplication","name":"Dropping AI","url":"https://dropping-ai.vercel.app/","description":"In-development social automation product concept."}
+ ]
+}

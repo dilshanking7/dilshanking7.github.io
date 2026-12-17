@@ -1,0 +1,7 @@
+[
+ {"name":"Smart Janta","category":"Web application","status":"Live","url":"https://smart-janta.onrender.com/","description":"A school digital portal for notices, attendance, results, study resources and communication.","tags":["School portal","Dashboard","Full-stack"]},
+ {"name":"JustYou","category":"WebRTC platform","status":"Live","url":"https://justyou.onrender.com/","description":"A browser-based video chat and social experience built around peer-to-peer WebRTC.","tags":["WebRTC","Video chat","Real-time"]},
+ {"name":"Deen-e-Islam","category":"Content website","status":"Live","url":"https://deen-e-islam.onrender.com/","description":"A mobile-friendly Islamic companion and reading website.","tags":["Content","Responsive","Website"]},
+ {"name":"IndiaSite","category":"Social platform","status":"Live / evolving","url":"https://indiasite.vercel.app/","description":"A social feed concept for people to connect, post and share.","tags":["Social","Feed","Platform"]},
+ {"name":"Dropping AI","category":"SaaS / automation","status":"In development","url":"https://dropping-ai.vercel.app/","description":"A social automation product concept for Instagram and Facebook workflows.","tags":["SaaS","AI automation","Social"]}
+]
