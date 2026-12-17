@@ -1,81 +1,76 @@
 # DK7 Hub — Product Roadmap & Release Gates
 
-## Phase 0 — Public foundation (current)
+## Phase 0 — Public discovery and guest play
 
-- [x] Hub entry point in the portfolio
-- [x] Light/bright responsive catalogue
-- [x] Static project cards, search and category filter
-- [x] D1 schema and initial public project seed
-- [x] Rust API source with read-only routes
-- [x] GET-only policy, origin allowlist and response security headers
-- [x] Dependency audit and secret scanning workflow
-- [x] Post-deploy API smoke test script
-- [ ] Deploy the Rust Worker and pass the smoke test
-- [ ] Confirm live Hub page and API health from a real browser
+- [x] Portfolio entry point and bright/light responsive Hub
+- [x] Public project catalogue with search and category filter
+- [x] No-login guest Memory Match browser game
+- [x] Save guest best score locally on the current device
+- [x] 3D pointer tilt and animated card hover interactions
+- [x] Rust read-only API source, D1 catalogue and security headers
+- [x] Creator security schema migration applied to D1
+- [x] Pinned Wrangler CLI deployment workflow and post-deploy smoke tests
+- [ ] Deploy Worker and pass API smoke tests
 
-## Phase 1 — Reliable catalogue
+## Phase 1 — Complete public catalogue
 
-- Add app detail pages with publisher, category, version, platform, release date and changelog.
-- Add clear status labels: verified publisher, reviewed, pending review, archived.
-- Add filters for web apps, Android, Windows and games.
-- Add report/takedown process and an admin moderation queue before public submissions.
-- Add pagination and strict response-size limits to catalogue endpoints.
-- Add a lightweight public status page and operational error logging.
+- Add app/game detail pages with publisher, category, version, platform, changelog and review status.
+- Add public APK/EXE/web download links only for reviewed assets.
+- Public visitors can download approved files without creating an account.
+- Add reports, takedown process, moderation queue and public status labels.
 
-Release gate: every listed item must have a valid publisher, working destination, clear version/status and report path.
+Release gate: every download must have publisher, version, checksum, review status and a takedown path.
 
-## Phase 2 — Accounts and creator profiles
+## Phase 2 — Secure creator accounts
 
-- Implement secure account registration and email verification.
-- Use short-lived sessions, secure HttpOnly cookies, CSRF protection and session revocation.
-- Add password hashing using a modern password-hashing algorithm; never store plaintext passwords.
-- Add per-account rate limits, login abuse controls and account recovery.
-- Add public creator profiles with private-by-default account settings.
-- Add admin roles with least privilege and an audit log.
+D1 schema groundwork is in place: auth identities, one-time challenges, hashed sessions, rate-limit buckets and audit events.
 
-Release gate: authorization tests must prove users cannot edit another creator's profile or content.
+Implementation still required:
+- Turnstile widget and server-side Siteverify validation for signup/login.
+- Email magic-link delivery or a vetted OAuth provider.
+- Verify email before enabling publishing.
+- Secure, HttpOnly, SameSite cookies; store only hashed session tokens.
+- Short session lifetime, rotation, revocation and logout-all-sessions.
+- CSRF protection, exact origin checks and server-side authorization.
+- Per-email and IP-derived rate limits, resend cooldowns and abuse audit logs.
+- Suspended account handling and least-privilege admin moderation.
 
-## Phase 3 — Blogs and ideas
+No public signup/login endpoint should be enabled before the complete flow passes tests. Turnstile is one layer, not a guarantee that all bots or attacks are stopped.
 
-- Draft, preview, edit, publish and unpublish workflows.
-- Markdown sanitization; never render raw user HTML.
-- Spam controls, rate limits, reporting and moderation.
-- Pagination, search and safe metadata generation.
+## Phase 3 — Creator publishing and uploads
 
-Release gate: stored content is escaped/sanitized and private drafts never appear in public API responses.
+- Account required for app, game, blog and site publishing.
+- Public browsing and public approved downloads remain no-login.
+- Uploads go to private quarantine only; never directly to public storage.
+- Verify file signatures, MIME, size, archive expansion, paths and SHA-256.
+- Scan in a disposable isolated environment with no production credentials or network egress.
+- Require human moderation before publication.
+- Add quota, request limits, report/takedown and audit trail.
 
-## Phase 4 — Games
+Release gate: no unreviewed upload is publicly addressable; no submitted code executes in the Hub origin or API Worker.
 
-- Accept only reviewed web-game bundles initially.
-- Serve games from a separate origin, never from the Hub origin.
-- Run each game in a sandboxed iframe with the minimum permissions required.
-- Disable top navigation, popups, downloads and same-origin privileges by default.
-- Use a strict Content Security Policy and a restrictive permissions policy.
-- Provide a report/takedown path and manual review.
+## Phase 4 — Browser games and saved history
 
-Release gate: test that game code cannot read Hub cookies/storage, navigate the parent page or call privileged APIs.
+- Guest games run without login in a restrictive sandboxed iframe from a separate origin.
+- Guest progress stays local to the browser.
+- Signed-in players can sync progress through the game_progress table.
+- Apply CSP, sandbox flags and permissions policy; prevent games from reading Hub cookies/storage or navigating the parent page.
 
-## Phase 5 — APK, EXE and creator uploads
+Release gate: isolation tests prove game content cannot access Hub session or privileged APIs.
 
-- Do not accept executable uploads until a private quarantine and review pipeline exists.
-- Authenticate the publisher and apply file size, account quota and request rate limits.
-- Allowlist formats and verify file signatures/magic bytes; extension checks alone are insufficient.
-- Reject path traversal, malformed archives, nested archive bombs and oversized expanded content.
-- Compute SHA-256 checksums and preserve publisher/version metadata.
-- Scan files in a disposable isolated environment with no production credentials and no network egress.
-- Add manual moderation, user reports, takedown, re-scan and audit trails.
-- Serve approved downloads from a separate origin with safe content headers.
-- Never run submitted APK, EXE, scripts or game code on the Worker, GitHub runner or Hub origin.
+## Phase 5 — Blogs, ideas and community
 
-Release gate: a clean antivirus result is only one signal, not a safety guarantee. Every download needs review status, publisher identity, version and checksum.
+- Author drafts, previews, publish/unpublish and edit history.
+- Sanitize Markdown output; never render raw user HTML.
+- Comments and idea submissions require verified accounts and rate limits.
+- Moderation, spam controls, reporting and account suspension.
 
 ## Free-tier and cost policy
 
-- Keep the initial catalogue static + D1 + Workers.
-- Do not enable R2 or any paid product without explicit approval and a clear cost review.
-- Avoid promising unlimited storage, uploads or traffic on free tiers.
-- If free storage is insufficient, keep uploads disabled rather than storing files in an unsafe workaround.
+- Keep current public catalogue and guest game lightweight.
+- No R2 or paid product activation without explicit approval and cost review.
+- If private quarantine storage is unavailable, keep uploads disabled rather than using an unsafe public bucket or repository.
 
-## Current user action
+## Immediate next action
 
-The next required action is to manually run **Actions → Deploy DK7 Hub Rust API → Run workflow** after confirming the CLOUDFLARE_API_TOKEN repository secret exists with the documented permissions. Do not send the token in chat.
+Run **Actions → Deploy DK7 Hub Rust API → Run workflow**. The workflow now installs pinned Wrangler v4 explicitly, builds the Rust Worker from hub/backend, deploys, then tests the live API. Share only the failed step's sanitized error if it fails.
