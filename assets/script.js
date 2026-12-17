@@ -239,4 +239,27 @@
     if (vid.readyState >= 2) tryPlay();
     else vid.addEventListener("loadeddata", tryPlay, { once: true });
   }
+
+  /* ---------- Liquid Dimension: cursor, 3D scene, loader, scroll depth ---------- */
+  var hue=258,root=document.documentElement;
+  var loader=document.createElement("div");loader.className="liquid-loader";loader.setAttribute("role","status");loader.setAttribute("aria-label","Loading portfolio");
+  loader.innerHTML='<div class="loader-core"><div class="loader-blob"></div></div><span class="loader-caption">Entering the dimension</span>';document.body.appendChild(loader);
+  var loaderHidden=false;function hideLoader(){if(loaderHidden)return;loaderHidden=true;loader.classList.add("done");window.setTimeout(function(){if(loader.parentNode)loader.parentNode.removeChild(loader)},850)}
+  if(document.readyState==="complete")window.setTimeout(hideLoader,500);else window.addEventListener("load",function(){window.setTimeout(hideLoader,450)},{once:true});window.setTimeout(hideLoader,9000);
+  var progress=document.createElement("div");progress.className="scroll-progress";progress.setAttribute("aria-hidden","true");document.body.appendChild(progress);
+  function updateScroll(){var max=document.documentElement.scrollHeight-window.innerHeight;progress.style.width=(max>0?Math.min(100,window.scrollY/max*100):0)+"%"}window.addEventListener("scroll",updateScroll,{passive:true});updateScroll();
+  var hero=document.querySelector(".hero");if(hero&&!hero.querySelector(".liquid-stage")){var stage=document.createElement("div");stage.className="liquid-stage";stage.setAttribute("aria-hidden","true");stage.innerHTML='<div class="liquid-orb"></div><i class="liquid-bubble one"></i><i class="liquid-bubble two"></i><i class="liquid-bubble three"></i>';hero.insertBefore(stage,hero.firstChild)}
+  if(!reduce&&window.matchMedia("(hover:hover) and (pointer:fine)").matches){
+    var lens=document.createElement("div");lens.className="liquid-cursor";lens.setAttribute("aria-hidden","true");document.body.appendChild(lens);
+    var cx=-100,cy=-100,tx=-100,ty=-100;function cursorFrame(){cx+=(tx-cx)*.22;cy+=(ty-cy)*.22;var stretch=Math.min(1.22,1+Math.hypot(tx-cx,ty-cy)*.0015);lens.style.transform="translate3d("+(cx-24)+"px,"+(cy-24)+"px,0) scale("+stretch+","+(2-stretch)+")";requestAnimationFrame(cursorFrame)}
+    document.addEventListener("mousemove",function(e){tx=e.clientX;ty=e.clientY});cursorFrame();
+    document.addEventListener("mouseover",function(e){if(e.target.closest("a,button,input,textarea,select,[role=button]"))lens.classList.add("is-hover")});
+    document.addEventListener("mouseout",function(e){if(e.target.closest("a,button,input,textarea,select,[role=button]"))lens.classList.remove("is-hover")});
+    document.addEventListener("mouseleave",function(){lens.style.opacity="0"});document.addEventListener("mouseenter",function(){lens.style.opacity="1"});
+  }
+  document.addEventListener("click",function(e){var target=e.target.closest("a,button");if(!target||reduce)return;var rect=target.getBoundingClientRect(),splash=document.createElement("i");splash.className="liquid-ripple";splash.style.left=(e.clientX-rect.left)+"px";splash.style.top=(e.clientY-rect.top)+"px";if(getComputedStyle(target).position==="static")target.style.position="relative";target.style.overflow="hidden";target.appendChild(splash);window.setTimeout(function(){if(splash.parentNode)splash.parentNode.removeChild(splash)},800)});
+  window.setInterval(function(){if(document.hidden)return;hue=(hue+2)%360;root.style.setProperty("--liquid-hue",hue);root.style.setProperty("--accent","hsl("+hue+" 90% 76%)");root.style.setProperty("--accent2","hsl("+((hue+90)%360)+" 88% 65%)")},1800);
+  if(!reduce&&window.matchMedia("(hover:hover) and (pointer:fine)").matches){document.querySelectorAll(".card,.proj,.skill,.contact-card").forEach(function(card){card.addEventListener("pointermove",function(e){var r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform="perspective(900px) rotateX("+(-y*5)+"deg) rotateY("+(x*6)+"deg) translateY(-4px)"});card.addEventListener("pointerleave",function(){card.style.transform=""})})}
+  var parallaxBusy=false;function parallax(){if(parallaxBusy)return;parallaxBusy=true;requestAnimationFrame(function(){var y=window.scrollY||0;if(hero){var orb=hero.querySelector(".liquid-stage");if(orb)orb.style.translate="0 "+Math.min(y*.08,85)+"px"}parallaxBusy=false})}window.addEventListener("scroll",parallax,{passive:true});
+
 })();
