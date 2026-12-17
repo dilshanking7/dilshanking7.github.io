@@ -1,0 +1,48 @@
+name: DK7 Hub Security Checks
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "hub/backend/**"
+      - "hub/frontend/**"
+      - "hub/wrangler.toml"
+      - ".github/workflows/dk7-hub-security.yml"
+  pull_request:
+    paths:
+      - "hub/backend/**"
+      - "hub/frontend/**"
+      - "hub/wrangler.toml"
+  schedule:
+    - cron: "23 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  dependency-audit:
+    name: Rust dependency advisory audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Generate dependency lockfile
+        run: cargo generate-lockfile --manifest-path hub/backend/Cargo.toml
+      - name: Install cargo-audit
+        run: cargo install cargo-audit --locked
+      - name: Audit Rust dependencies
+        run: cargo audit --file hub/backend/Cargo.lock
+
+  secret-scan:
+    name: Scan repository for accidentally committed secrets
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Gitleaks scan
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
