@@ -36,7 +36,7 @@ pub async fn fetch(req: Request, env: Env, _ctx: Context) -> Result<Response> {
             let db = ctx.d1("DB")?;
             let result = db.prepare("SELECT 1 AS database_ok").all().await?;
             let rows: Vec<Value> = result.results()?;
-            json_response(&json!({"ok":true,"service":"DK7 Hub API","runtime":"Rust / WebAssembly","database":"Cloudflare D1","database_connected":!rows.is_empty(),"version":"0.3.0"}))
+            json_response(&json!({"ok":true,"service":"DK7 Hub API","runtime":"Rust / WebAssembly","database":"Cloudflare D1","database_connected":!rows.is_empty(),"version":"0.3.1"}))
         })
         .get("/api/profile", |_req, _ctx| {
             json_response(&json!({
