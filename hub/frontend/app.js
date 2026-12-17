@@ -36,7 +36,7 @@
   const base=(window.DK7_API_BASE||"").replace(/\/$/,"");
   if(!base){status.textContent="Catalogue online · Rust API deployment pending";status.dataset.state="local";return;}
   try{const r=await fetch(base+"/api/health",{headers:{Accept:"application/json"}});if(!r.ok)throw Error();const d=await r.json();status.textContent=d.ok&&d.database_connected?"Rust API + D1 connected":d.ok?"Rust API online · checking database":"API needs attention";status.dataset.state=d.ok&&d.database_connected?"ok":"error";}
-  catch(_){status.textContent="API unavailable · Static catalogue still works";status.dataset.state="error";}
+  catch(_){status.textContent="Rust API deployment pending · Static catalogue still works";status.dataset.state="error";}
  }
  search.addEventListener("input",render);filter.addEventListener("change",render);load();checkApi();
 })();
