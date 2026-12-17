@@ -6,33 +6,44 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: dk7-hub-production-deploy
+  cancel-in-progress: false
+
 jobs:
   deploy:
     name: Build, deploy and verify Rust Worker
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 30
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
       - name: Install Rust and WebAssembly target
         uses: dtolnay/rust-toolchain@stable
         with:
           targets: wasm32-unknown-unknown
-      - name: Build Rust Worker
-        working-directory: hub/backend
-        run: |
-          cargo install worker-build --locked
-          worker-build --release
-      - name: Deploy to Cloudflare Workers
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: 8b07b2f0662befef464da0a6c9fbbea0
-          command: deploy --config hub/wrangler.toml
-      - name: Set up Node.js for API verification
+
+      - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
+
+      - name: Check Rust formatting
+        run: cargo fmt --manifest-path hub/backend/Cargo.toml --all -- --check
+
+      - name: Build and deploy with pinned Wrangler
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 8b07b2f0662befef464da0a6c9fbbea0
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::error::Missing repository secret CLOUDFLARE_API_TOKEN"
+            exit 1
+          fi
+          npm exec --yes --package=wrangler@4.175.0 -- wrangler --version
+          npm exec --yes --package=wrangler@4.175.0 -- wrangler deploy --config hub/wrangler.toml
+
       - name: Verify deployed API and security boundaries
         env:
           DK7_API_BASE: https://dk7-hub-api.dropping-ai.workers.dev
