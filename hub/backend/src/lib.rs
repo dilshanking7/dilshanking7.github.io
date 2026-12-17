@@ -3,13 +3,23 @@ use worker::*;
 
 const ALLOWED_ORIGIN: &str = "https://dilshanking7.github.io";
 
+fn apply_security_headers(response: &mut Response) -> Result<()> {
+    let headers = response.headers_mut();
+    headers.set("X-Content-Type-Options", "nosniff")?;
+    headers.set("X-Frame-Options", "DENY")?;
+    headers.set("Referrer-Policy", "strict-origin-when-cross-origin")?;
+    headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()")?;
+    headers.set("Content-Security-Policy", "default-src 'none'; frame-ancestors 'none'; base-uri 'none'")?;
+    headers.set("Cache-Control", "no-store")?;
+    headers.set("Vary", "Origin")?;
+    Ok(())
+}
+
 fn json_response(body: &Value) -> Result<Response> {
     let mut response = Response::from_json(body)?;
     response.headers_mut().set("Access-Control-Allow-Origin", ALLOWED_ORIGIN)?;
     response.headers_mut().set("Access-Control-Allow-Methods", "GET, OPTIONS")?;
-    response.headers_mut().set("Access-Control-Allow-Headers", "Content-Type")?;
-    response.headers_mut().set("Cache-Control", "public, max-age=60, stale-while-revalidate=300")?;
-    response.headers_mut().set("Vary", "Origin")?;
+    apply_security_headers(&mut response)?;
     Ok(response)
 }
 
@@ -22,12 +32,29 @@ async fn list_from_d1(ctx: RouteContext<()>, sql: &'static str, collection: &'st
 
 #[event(fetch, respond_with_errors)]
 pub async fn fetch(req: Request, env: Env, _ctx: Context) -> Result<Response> {
+    // Reject cross-origin browser requests. Non-browser clients can still
+    // read public GET endpoints, but cannot write or execute anything.
+    if let Some(origin) = req.headers().get("Origin")? {
+        if origin != ALLOWED_ORIGIN {
+            let mut response = Response::error("Origin not allowed", 403)?;
+            apply_security_headers(&mut response)?;
+            return Ok(response);
+        }
+    }
+
     if req.method() == Method::Options {
         let mut response = Response::empty()?;
         response.headers_mut().set("Access-Control-Allow-Origin", ALLOWED_ORIGIN)?;
         response.headers_mut().set("Access-Control-Allow-Methods", "GET, OPTIONS")?;
-        response.headers_mut().set("Access-Control-Allow-Headers", "Content-Type")?;
         response.headers_mut().set("Access-Control-Max-Age", "86400")?;
+        apply_security_headers(&mut response)?;
+        return Ok(response);
+    }
+
+    if req.method() != Method::Get {
+        let mut response = Response::error("Method not allowed", 405)?;
+        response.headers_mut().set("Allow", "GET, OPTIONS")?;
+        apply_security_headers(&mut response)?;
         return Ok(response);
     }
 
@@ -72,7 +99,6 @@ pub async fn fetch(req: Request, env: Env, _ctx: Context) -> Result<Response> {
     let mut response = router.run(req, env).await?;
     response.headers_mut().set("Access-Control-Allow-Origin", ALLOWED_ORIGIN)?;
     response.headers_mut().set("Access-Control-Allow-Methods", "GET, OPTIONS")?;
-    response.headers_mut().set("Access-Control-Allow-Headers", "Content-Type")?;
-    response.headers_mut().set("Vary", "Origin")?;
+    apply_security_headers(&mut response)?;
     Ok(response)
 }
