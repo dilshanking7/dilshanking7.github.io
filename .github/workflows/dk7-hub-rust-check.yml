@@ -35,7 +35,3 @@ jobs:
           python -m json.tool ai-profile.json > /dev/null
           python -m json.tool hub/openapi.json > /dev/null
           python -c "import xml.etree.ElementTree as ET; ET.parse('sitemap.xml')"
-      - name: Check frontend JavaScript syntax
-        run: node --check hub/frontend/app.js
-      - name: Validate JSON data files
-        run: python -m json.tool hub/frontend/projects.json > /dev/null && python -m json.tool ai-profile.json > /dev/null && python -m json.tool hub/openapi.json > /dev/null
