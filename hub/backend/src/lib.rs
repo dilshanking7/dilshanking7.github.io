@@ -32,8 +32,11 @@ pub async fn fetch(req: Request, env: Env, _ctx: Context) -> Result<Response> {
     }
 
     let router = Router::new()
-        .get("/api/health", |_req, _ctx| {
-            json_response(&json!({"ok":true,"service":"DK7 Hub API","runtime":"Rust / WebAssembly","database":"Cloudflare D1","version":"0.2.0"}))
+        .get_async("/api/health", |_req, ctx| async move {
+            let db = ctx.d1("DB")?;
+            let result = db.prepare("SELECT 1 AS database_ok").all().await?;
+            let rows: Vec<Value> = result.results()?;
+            json_response(&json!({"ok":true,"service":"DK7 Hub API","runtime":"Rust / WebAssembly","database":"Cloudflare D1","database_connected":!rows.is_empty(),"version":"0.3.0"}))
         })
         .get("/api/profile", |_req, _ctx| {
             json_response(&json!({
@@ -46,14 +49,8 @@ pub async fn fetch(req: Request, env: Env, _ctx: Context) -> Result<Response> {
                 "expertise":["Web development","Full-stack development","Python","Django","JavaScript","Node.js","MongoDB","REST APIs","WebRTC","AI automation","Database design","Deployment"]
             }))
         })
-        .get("/api/projects", |_req, _ctx| {
-            json_response(&json!({"ok":true,"count":5,"data":[
-                {"name":"Smart Janta","category":"Web application","status":"Live","url":"https://smart-janta.onrender.com/","description":"School portal for notices, attendance, results, study resources and communication."},
-                {"name":"JustYou","category":"WebRTC platform","status":"Live","url":"https://justyou.onrender.com/","description":"Browser-based video chat and social experience using peer-to-peer WebRTC."},
-                {"name":"Deen-e-Islam","category":"Content website","status":"Live","url":"https://deen-e-islam.onrender.com/","description":"Mobile-friendly Islamic companion and reading website."},
-                {"name":"IndiaSite","category":"Social platform","status":"Live / evolving","url":"https://indiasite.vercel.app/","description":"Social feed product concept for connecting, posting and sharing."},
-                {"name":"Dropping AI","category":"SaaS / automation","status":"In development","url":"https://dropping-ai.vercel.app/","description":"In-development social automation product concept for Instagram and Facebook workflows."}
-            ]}))
+        .get_async("/api/projects", |_req, ctx| async move {
+            list_from_d1(ctx, "SELECT id, slug, name, tagline, description, category, source_url, demo_url, status, created_at FROM apps WHERE status = 'published' AND visibility = 'public' ORDER BY created_at DESC LIMIT 100", "projects").await
         })
         .get_async("/api/apps", |_req, ctx| async move {
             list_from_d1(ctx, "SELECT id, slug, name, tagline, description, category, source_url, demo_url, created_at FROM apps WHERE status = 'published' AND visibility = 'public' ORDER BY created_at DESC LIMIT 50", "apps").await

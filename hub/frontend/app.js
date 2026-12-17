@@ -3,23 +3,39 @@
  const grid=root.querySelector("#projectGrid"), search=root.querySelector("#projectSearch"), filter=root.querySelector("#categoryFilter"), status=root.querySelector("#apiStatus"), count=root.querySelector("#projectCount"), empty=root.querySelector("#emptyState");
  let projects=[];
  const safe=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const safeHref=value=>{try{const u=new URL(String(value||""),location.origin);return ["https:","http:"].includes(u.protocol)?u.href:"#";}catch(_){return "#";}};
  function render(){
   const q=search.value.trim().toLowerCase(), cat=filter.value;
   const visible=projects.filter(p=>(!q||[p.name,p.category,p.description,...(p.tags||[])].join(" ").toLowerCase().includes(q))&&(!cat||p.category===cat));
-  grid.innerHTML=visible.map(p=>'<article class="project-card"><div class="project-meta"><span>'+safe(p.category)+'</span><span class="project-status">'+safe(p.status)+'</span></div><h3>'+safe(p.name)+'</h3><p>'+safe(p.description)+'</p><div class="tags">'+(p.tags||[]).map(t=>'<span>'+safe(t)+'</span>').join("")+'</div><a class="project-link" href="'+safe(p.url)+'" target="_blank" rel="noopener noreferrer">Visit project ↗</a></article>').join("");
+  grid.innerHTML=visible.map(p=>'<article class="project-card"><div class="project-meta"><span>'+safe(p.category)+'</span><span class="project-status">'+safe(p.status)+'</span></div><h3>'+safe(p.name)+'</h3><p>'+safe(p.description)+'</p><div class="tags">'+(p.tags||[]).map(t=>'<span>'+safe(t)+'</span>').join("")+'</div><a class="project-link" href="'+safe(safeHref(p.url))+'" target="_blank" rel="noopener noreferrer">Visit project ↗</a></article>').join("");
   count.textContent=visible.length+" project"+(visible.length===1?"":"s"); empty.hidden=visible.length!==0;
+ }
+ function setCategories(){
+  const cats=[...new Set(projects.map(p=>p.category).filter(Boolean))].sort(),previous=filter.value;
+  filter.innerHTML='<option value="">All categories</option>'+cats.map(c=>'<option value="'+safe(c)+'">'+safe(c)+'</option>').join("");
+  if(cats.includes(previous))filter.value=previous;
  }
  async function load(){
   try{
-   const r=await fetch("./frontend/projects.json",{cache:"no-cache"}); if(!r.ok)throw Error("Project catalogue could not be loaded");
-   projects=await r.json(); const cats=[...new Set(projects.map(p=>p.category))].sort();
-   filter.innerHTML='<option value="">All categories</option>'+cats.map(c=>'<option value="'+safe(c)+'">'+safe(c)+'</option>').join(""); render();
+   const r=await fetch("./frontend/projects.json",{cache:"no-cache"});if(!r.ok)throw Error("Project catalogue could not be loaded");
+   projects=await r.json();
+   const base=(window.DK7_API_BASE||"").replace(/\/$/,"");
+   if(base){
+    try{
+     const api=await fetch(base+"/api/projects",{headers:{Accept:"application/json"}});
+     if(api.ok){const payload=await api.json();if(payload.ok&&Array.isArray(payload.data)){
+      const remote=payload.data.map(p=>({name:p.name,category:p.category||"Other",status:p.status==="published"?"Published":p.status||"Listed",url:p.demo_url||p.source_url||"#",description:p.description||p.tagline||"",tags:[]}));
+      const names=new Set(remote.map(p=>p.name.toLowerCase()));projects=[...remote,...projects.filter(p=>!names.has(String(p.name).toLowerCase()))];
+     }}
+    }catch(_){/* Preserve the static catalogue if the API is offline. */}
+   }
+   setCategories();render();
   }catch(e){status.textContent=e.message;status.dataset.state="error";empty.hidden=false;empty.textContent=e.message;}
  }
  async function checkApi(){
   const base=(window.DK7_API_BASE||"").replace(/\/$/,"");
-  if(!base){status.textContent="Catalogue online · Rust API not connected yet";status.dataset.state="local";return;}
-  try{const r=await fetch(base+"/api/health",{headers:{Accept:"application/json"}});if(!r.ok)throw Error();const d=await r.json();status.textContent=d.ok?"Rust API connected":"API needs attention";status.dataset.state=d.ok?"ok":"error";}
+  if(!base){status.textContent="Catalogue online · Rust API deployment pending";status.dataset.state="local";return;}
+  try{const r=await fetch(base+"/api/health",{headers:{Accept:"application/json"}});if(!r.ok)throw Error();const d=await r.json();status.textContent=d.ok&&d.database_connected?"Rust API + D1 connected":d.ok?"Rust API online · checking database":"API needs attention";status.dataset.state=d.ok&&d.database_connected?"ok":"error";}
   catch(_){status.textContent="API unavailable · Static catalogue still works";status.dataset.state="error";}
  }
  search.addEventListener("input",render);filter.addEventListener("change",render);load();checkApi();
