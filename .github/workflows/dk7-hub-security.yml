@@ -8,11 +8,14 @@ on:
       - "hub/frontend/**"
       - "hub/wrangler.toml"
       - ".github/workflows/dk7-hub-security.yml"
+      - ".github/scripts/**"
   pull_request:
     paths:
       - "hub/backend/**"
       - "hub/frontend/**"
       - "hub/wrangler.toml"
+      - ".github/workflows/dk7-hub-security.yml"
+      - ".github/scripts/**"
   schedule:
     - cron: "23 5 * * 1"
   workflow_dispatch:
@@ -22,6 +25,33 @@ permissions:
   security-events: write
 
 jobs:
+  rust-build-check:
+    name: Rust formatting and WebAssembly build check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+          components: rustfmt
+      - name: Check Rust formatting
+        run: cargo fmt --manifest-path hub/backend/Cargo.toml --all -- --check
+      - name: Check Rust Worker compilation
+        run: cargo check --manifest-path hub/backend/Cargo.toml --target wasm32-unknown-unknown
+
+  frontend-check:
+    name: Frontend JavaScript syntax check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check Hub JavaScript syntax
+        run: node --check hub/frontend/app.js
+      - name: Check deployment smoke test syntax
+        run: node --check .github/scripts/dk7-hub-smoke.mjs
+
   dependency-audit:
     name: Rust dependency advisory audit
     runs-on: ubuntu-latest
