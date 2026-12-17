@@ -8,8 +8,14 @@ fn apply_security_headers(response: &mut Response) -> Result<()> {
     headers.set("X-Content-Type-Options", "nosniff")?;
     headers.set("X-Frame-Options", "DENY")?;
     headers.set("Referrer-Policy", "strict-origin-when-cross-origin")?;
-    headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()")?;
-    headers.set("Content-Security-Policy", "default-src 'none'; frame-ancestors 'none'; base-uri 'none'")?;
+    headers.set(
+        "Permissions-Policy",
+        "camera=(), microphone=(), geolocation=()",
+    )?;
+    headers.set(
+        "Content-Security-Policy",
+        "default-src 'none'; frame-ancestors 'none'; base-uri 'none'",
+    )?;
     headers.set("Cache-Control", "no-store")?;
     headers.set("Vary", "Origin")?;
     Ok(())
@@ -17,13 +23,21 @@ fn apply_security_headers(response: &mut Response) -> Result<()> {
 
 fn json_response(body: &Value) -> Result<Response> {
     let mut response = Response::from_json(body)?;
-    response.headers_mut().set("Access-Control-Allow-Origin", ALLOWED_ORIGIN)?;
-    response.headers_mut().set("Access-Control-Allow-Methods", "GET, OPTIONS")?;
+    response
+        .headers_mut()
+        .set("Access-Control-Allow-Origin", ALLOWED_ORIGIN)?;
+    response
+        .headers_mut()
+        .set("Access-Control-Allow-Methods", "GET, OPTIONS")?;
     apply_security_headers(&mut response)?;
     Ok(response)
 }
 
-async fn list_from_d1(ctx: RouteContext<()>, sql: &'static str, collection: &'static str) -> Result<Response> {
+async fn list_from_d1(
+    ctx: RouteContext<()>,
+    sql: &'static str,
+    collection: &'static str,
+) -> Result<Response> {
     let db = ctx.d1("DB")?;
     let result = db.prepare(sql).all().await?;
     let rows: Vec<Value> = result.results()?;
@@ -44,9 +58,15 @@ pub async fn fetch(req: Request, env: Env, _ctx: Context) -> Result<Response> {
 
     if req.method() == Method::Options {
         let mut response = Response::empty()?;
-        response.headers_mut().set("Access-Control-Allow-Origin", ALLOWED_ORIGIN)?;
-        response.headers_mut().set("Access-Control-Allow-Methods", "GET, OPTIONS")?;
-        response.headers_mut().set("Access-Control-Max-Age", "86400")?;
+        response
+            .headers_mut()
+            .set("Access-Control-Allow-Origin", ALLOWED_ORIGIN)?;
+        response
+            .headers_mut()
+            .set("Access-Control-Allow-Methods", "GET, OPTIONS")?;
+        response
+            .headers_mut()
+            .set("Access-Control-Max-Age", "86400")?;
         apply_security_headers(&mut response)?;
         return Ok(response);
     }
