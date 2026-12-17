@@ -39,4 +39,56 @@
   catch(_){status.textContent="Rust API deployment pending · Static catalogue still works";status.dataset.state="error";}
  }
  search.addEventListener("input",render);filter.addEventListener("change",render);load();checkApi();
+
+ // Browser memory game: guest play, with progress stored only on this device.
+ const board=document.getElementById("memoryBoard");
+ if(board){
+  const symbols=["🚀","🎮","🌈","🧩","⚡","🎧"];
+  const bestNode=document.getElementById("gameBest");
+  const bestKey="dk7hub_memory_best_v1";
+  let deck=[],first=null,locked=false,moves=0,pairs=0,turn=0;
+  const best=Number(localStorage.getItem(bestKey)||0);
+  bestNode.textContent=best?best+" moves":"—";
+  function shuffle(items){const a=[...items];for(let i=a.length-1;i>0;i--){const j=crypto.getRandomValues(new Uint32Array(1))[0]%(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;}
+  function updateStats(){document.getElementById("gameMoves").textContent=moves;document.getElementById("gamePairs").textContent=pairs+"/6";}
+  function startGame(){
+   deck=shuffle([...symbols,...symbols]);first=null;locked=false;moves=0;pairs=0;turn++;
+   document.getElementById("gameMessage").textContent="Ready? Find the matching pairs.";
+   board.innerHTML=deck.map((symbol,index)=>'<button class="memory-card" type="button" data-index="'+index+'" aria-label="Hidden card '+(index+1)+'"><span class="memory-face memory-back">?</span><span class="memory-face memory-front" aria-hidden="true">'+symbol+'</span></button>').join("");
+   updateStats();
+  }
+  board.addEventListener("click",event=>{
+   const card=event.target.closest(".memory-card");
+   if(!card||locked||card.classList.contains("revealed")||card.classList.contains("matched"))return;
+   const index=Number(card.dataset.index);card.classList.add("revealed");card.setAttribute("aria-label","Revealed card "+deck[index]);
+   if(!first){first=card;return;}
+   moves++;updateStats();
+   const firstIndex=Number(first.dataset.index);
+   if(deck[firstIndex]===deck[index]){
+    first.classList.add("matched");card.classList.add("matched");first=null;pairs++;updateStats();
+    if(pairs===6){
+     const old=Number(localStorage.getItem(bestKey)||0);
+     if(!old||moves<old){localStorage.setItem(bestKey,String(moves));bestNode.textContent=moves+" moves";}
+     document.getElementById("gameMessage").textContent="All pairs matched! Great round — "+moves+" moves.";
+    }
+   }else{
+    locked=true;const previous=first;first=null;
+    window.setTimeout(()=>{previous.classList.remove("revealed");card.classList.remove("revealed");previous.setAttribute("aria-label","Hidden card");card.setAttribute("aria-label","Hidden card");locked=false;},720);
+   }
+  });
+  document.getElementById("restartGame").addEventListener("click",startGame);
+  startGame();
+ }
+ // Subtle 3D pointer response for project and creator tiles; disabled for touch/reduced motion.
+ if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches && matchMedia("(hover: hover) and (pointer: fine)").matches){
+  document.querySelectorAll(".project-card,.ecosystem-grid article,.creator-lock").forEach(card=>{
+   card.addEventListener("pointermove",event=>{
+    const r=card.getBoundingClientRect(),x=(event.clientX-r.left)/r.width,y=(event.clientY-r.top)/r.height;
+    card.style.setProperty("--mx",(x*100)+"%");card.style.setProperty("--my",(y*100)+"%");
+    card.style.setProperty("--tilt-y",((x-.5)*5)+"deg");card.style.setProperty("--tilt-x",((.5-y)*4)+"deg");
+   });
+   card.addEventListener("pointerleave",()=>{card.style.setProperty("--tilt-x","0deg");card.style.setProperty("--tilt-y","0deg");});
+  });
+ }
+
 })();
