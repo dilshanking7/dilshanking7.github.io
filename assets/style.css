@@ -341,3 +341,23 @@ h2{font-size:clamp(34px,6vw,76px);line-height:.98;letter-spacing:-.06em}h3{font-
 .story-section.pre,.story-card.pre,.proj.pre,.card.pre,.skill.pre,.contact-card.pre,.post.pre,.article.pre{will-change:opacity,transform}
 .proj-shot{background-size:cover}
 @media(prefers-reduced-motion:reduce){.story-section,.story-card,.proj,.card,.skill,.contact-card,.post,.article{transition:none!important}}
+
+/* Contrast, native cursor and mascot scroll refinements */
+html,body{cursor:auto!important}.trail,.cursor-dot,.liquid-cursor{display:none!important}
+body{background:#f7f7f5!important;color:#241f2d}
+.hero h1{background:none!important;color:#241f2d!important;-webkit-text-fill-color:#241f2d!important;filter:none!important;text-shadow:none!important;animation:none!important}
+.hero h1 .outline{-webkit-text-stroke:2px #241f2d;color:transparent}
+.hero .lead{color:#443b49}.hero-kicker{color:#302638}.hero-bottom span,.scroll-cue{color:#4b3c49}
+.story-section{color:#241f2d}.story-section .story-title{color:#241f2d!important;text-shadow:none!important}.story-section .story-copy{color:#39313f!important}.story-section .story-label{color:#3c3342;opacity:1}.story-section .story-number{color:#241f2d;opacity:.13}
+.story-card{background:rgba(255,255,255,.9);color:#241f2d;border-color:rgba(36,31,45,.12)}.story-card h3{color:#241f2d}.story-card p{color:#49414f!important}
+.section-head h2,.section-head .lead,.proj-body h3{color:#241f2d}.proj-body p{color:#49414f!important}
+.nav{background:rgba(255,255,255,.96);border-color:rgba(36,31,45,.12)}.nav-links a{color:#514858}.nav-links a:hover,.nav-links a.active{background:#28222f;color:#fff}
+.story-art{display:grid;place-items:center}.story-orb{display:none!important}
+.story-mascot-scene{position:absolute;inset:0;display:grid;place-items:center;perspective:900px;opacity:0;transform:translate3d(0,65px,0) scale(.72);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.story-section.in .story-mascot-scene,.story-section.visible .story-mascot-scene{opacity:1;transform:translate3d(var(--scroll-drift,0),0,0) scale(1)}
+.story-mascot{position:relative!important;left:auto!important;top:auto!important;width:190px!important;height:220px!important;transform:translateZ(0)!important;animation:storyJellySpin 8s ease-in-out infinite!important}
+.story-mascot .mascot-face{top:82px;gap:34px}.story-mascot .mascot-eye{width:12px;height:19px}.story-mascot .mascot-mouth{top:125px}.story-mascot .mascot-cheek{top:113px}.story-mascot .mascot-cheek.left{left:34px}.story-mascot .mascot-cheek.right{right:34px}
+.story-mascot .mascot-arm{top:137px;width:52px;height:29px}.story-mascot .mascot-arm.left{left:-24px}.story-mascot .mascot-arm.right{right:-24px}.story-mascot .mascot-foot{width:52px;height:31px}.story-mascot .mascot-foot.left{left:35px}.story-mascot .mascot-foot.right{right:35px}
+@keyframes storyJellySpin{0%,100%{rotate:-9deg;translate:0 0}25%{rotate:95deg;translate:12px -12px}50%{rotate:185deg;translate:-8px -24px}75%{rotate:275deg;translate:-15px -8px}}
+@media(max-width:900px){.story-art{opacity:.9;right:0}.story-mascot{scale:.82}}@media(max-width:600px){.story-art{right:-24px;bottom:-20px;opacity:.5}.story-mascot{scale:.65}.story-copy{max-width:100%}}
+@media(prefers-reduced-motion:reduce){.story-mascot-scene{opacity:1;transform:none;transition:none}.story-mascot{animation:none!important}}
