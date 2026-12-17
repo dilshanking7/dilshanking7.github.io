@@ -22,3 +22,7 @@ jobs:
           targets: wasm32-unknown-unknown
       - name: Check Rust Worker
         run: cargo check --manifest-path hub/backend/Cargo.toml --target wasm32-unknown-unknown
+      - name: Check frontend JavaScript syntax
+        run: node --check hub/frontend/app.js
+      - name: Validate JSON data files
+        run: python -m json.tool hub/frontend/projects.json > /dev/null && python -m json.tool ai-profile.json > /dev/null && python -m json.tool hub/openapi.json > /dev/null

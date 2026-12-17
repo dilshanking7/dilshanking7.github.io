@@ -41,3 +41,14 @@ cargo check --manifest-path hub/backend/Cargo.toml --target wasm32-unknown-unkno
 - No paid service or billing activation without explicit approval.
 - No public user-generated writes until authentication, rate limiting, spam controls, moderation and data deletion flows are implemented.
 - Keep private user data out of public endpoints.
+
+
+## GitHub Actions deployment
+A manual deployment workflow is provided at `.github/workflows/dk7-hub-deploy.yml`. Before running it, add these repository Actions secrets:
+- `CLOUDFLARE_API_TOKEN`: Cloudflare API token with Workers Scripts: Edit and D1: Read permissions for the account that owns `dk7-db`.
+- `CLOUDFLARE_ACCOUNT_ID`: the Cloudflare account ID that owns `dk7-db`.
+
+Never paste the API token into source files, issues or chat. Then open GitHub Actions, select **Deploy DK7 Hub Rust API**, and choose **Run workflow**. Deployment is manual so missing credentials cannot cause repeated failed deployments.
+
+## Initial database content
+The D1 database contains a non-login public creator record and four published project catalogue records. No password, session or private user information is stored. Dropping AI remains marked in development in the static portfolio catalogue.
