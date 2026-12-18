@@ -293,6 +293,35 @@ async function conversations(request, env, user, path) {
   }
   return json({ error: "Not allowed." }, 403);
 }
+async function collectAnalytics(request, env) {
+  if (request.headers.get("Origin") !== ORIGIN) return json({ error: "Origin not allowed." }, 403);
+  if (!await rateLimit(env, request, "analytics-collect", 60)) return json({ error: "Rate limit exceeded." }, 429);
+  const agent = (request.headers.get("User-Agent") || "").slice(0, 240);
+  if (/bot|crawler|spider|preview|headless|lighthouse/i.test(agent)) return cors(json({ ok: true, ignored: true }, 202), request);
+  const data = await bodyJson(request, 1500);
+  const visitor = cleanText(data.visitor_id, 80);
+  if (!/^[a-zA-Z0-9-]{20,80}$/.test(visitor)) return cors(json({ error: "Invalid visitor identifier." }, 400), request);
+  let path = cleanText(data.path, 160);
+  if (!path.startsWith("/") || path.includes("?") || path.includes("#") || !/^\/[a-zA-Z0-9/_-]*$/.test(path)) path = "/other";
+  if (path.length > 1) path = path.replace(/\/$/, "");
+  const visitorHash = await hash("dk7-analytics-v1:" + visitor);
+  const now = new Date().toISOString();
+  const day = now.slice(0, 10);
+  await env.DB.prepare("INSERT INTO analytics_visitors(visitor_hash,first_seen_at,last_seen_at) VALUES(?,?,?) ON CONFLICT(visitor_hash) DO UPDATE SET last_seen_at=excluded.last_seen_at").bind(visitorHash, now, now).run();
+  await env.DB.prepare("INSERT INTO analytics_pageviews(id,visitor_hash,path,viewed_at,day) VALUES(?,?,?,?,?)").bind(crypto.randomUUID(), visitorHash, path, now, day).run();
+  return cors(json({ ok: true }), request);
+}
+async function analyticsSummary(env) {
+  const [all, today, week, month, pages, daily] = await Promise.all([
+    env.DB.prepare("SELECT COUNT(*) AS views,COUNT(DISTINCT visitor_hash) AS visitors FROM analytics_pageviews").first(),
+    env.DB.prepare("SELECT COUNT(*) AS views,COUNT(DISTINCT visitor_hash) AS visitors FROM analytics_pageviews WHERE day=date('now')").first(),
+    env.DB.prepare("SELECT COUNT(*) AS views,COUNT(DISTINCT visitor_hash) AS visitors FROM analytics_pageviews WHERE day>=date('now','-6 days')").first(),
+    env.DB.prepare("SELECT COUNT(*) AS views,COUNT(DISTINCT visitor_hash) AS visitors FROM analytics_pageviews WHERE day>=date('now','-29 days')").first(),
+    env.DB.prepare("SELECT path,COUNT(*) AS views,COUNT(DISTINCT visitor_hash) AS visitors FROM analytics_pageviews WHERE day>=date('now','-29 days') GROUP BY path ORDER BY views DESC LIMIT 8").all(),
+    env.DB.prepare("SELECT day,COUNT(*) AS views,COUNT(DISTINCT visitor_hash) AS visitors FROM analytics_pageviews WHERE day>=date('now','-13 days') GROUP BY day ORDER BY day").all()
+  ]);
+  return json({ ok: true, totals: all, today, last_7_days: week, last_30_days: month, top_pages: pages.results || [], daily: daily.results || [], privacy: "Anonymous visitor IDs only; no raw IP, email, or full referrer is stored." });
+}
 export default {
  async fetch(request, env) {
   if (!validOrigin(request)) return json({ error: "Origin not allowed." }, 403);
@@ -304,6 +333,7 @@ export default {
     return cors(json({ok:true,service:"DK7 Hub API",runtime:"Cloudflare Workers JavaScript",database:"Cloudflare D1",database_connected:!!row,auth_ready:!!(env.GOOGLE_CLIENT_ID&&env.GOOGLE_CLIENT_SECRET&&env.RESEND_API_KEY&&env.RESEND_FROM&&env.TURNSTILE_SITE_KEY&&env.TURNSTILE_SECRET_KEY),google_ready:!!(env.GOOGLE_CLIENT_ID&&env.GOOGLE_CLIENT_SECRET),email_ready:!!(env.RESEND_API_KEY&&env.RESEND_FROM&&env.TURNSTILE_SITE_KEY&&env.TURNSTILE_SECRET_KEY),version:"1.1.0"}),request);
    }
    if (path === "/api/profile" && request.method === "GET") return cors(json({name:"Dilshan Ansari",handle:"dilshanking7",title:"Full-Stack Developer & AI Automation Builder",location:"Dhanbad, Jharkhand, India",bio:"Independent developer building websites, full-stack web applications and practical AI-powered automation.",brand:{name:"dilshanking7",portfolio:ORIGIN+"/",hub:ORIGIN+"/hub/",github:"https://github.com/dilshanking7"}}),request);
+   if (path === "/api/analytics/collect" && request.method === "POST") return await collectAnalytics(request,env);
    if (path === "/api/auth/google/start" && request.method === "GET") return googleStart(env);
    if (path === "/api/auth/google/callback" && request.method === "GET") return googleCallback(request,env);
    if (path === "/api/auth/email/request" && request.method === "POST") return cors(await magicRequest(request,env),request);
@@ -316,6 +346,10 @@ export default {
    }
    if (path === "/api/blogs" && request.method === "GET") return cors(await publicBlogs(env),request);
    const user = await currentUser(request,env);
+   if (path === "/api/analytics/summary" && request.method === "GET") {
+    if (!user || user.username !== "dilshanking7") return cors(json({error:"Owner access required."},403),request);
+    return cors(await analyticsSummary(env),request);
+   }
    if (path === "/api/blogs" && request.method === "POST") {
     if (!user) return cors(json({error:"Sign in required."},401),request);
     return cors(await createBlog(request,env,user),request);
