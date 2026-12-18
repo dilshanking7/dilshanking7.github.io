@@ -806,3 +806,43 @@ html.home-ready .home-page .bucket-arrive{
  .bucket-arrive,.pour-item,.bucket,.story-buddy.global-taddy,.story-buddy.global-taddy>.mascot{animation:none!important;transition:none!important}
  .home-page .bucket-arrive{opacity:1!important;translate:none!important;scale:1!important;rotate:0deg!important;filter:none!important}
 }
+
+
+/* ===== Dec 18: persistent navigation + clean reload assembly ===== */
+@media (min-width:901px){
+  body.home-page>.nav{
+    position:sticky!important;top:0!important;z-index:1000!important;
+    width:100%!important;min-height:76px!important;
+    background:rgba(255,248,252,.91)!important;
+    -webkit-backdrop-filter:blur(18px)!important;backdrop-filter:blur(18px)!important;
+    box-shadow:0 8px 28px rgba(74,39,67,.07)!important;
+    transform:none!important;
+  }
+  body.home-page>.nav .nav-links{
+    max-width:calc(100vw - 340px)!important;
+    flex-wrap:nowrap!important;
+  }
+}
+@media (max-width:900px){
+  body.home-page>.nav{
+    position:sticky!important;top:0!important;z-index:1000!important;
+    background:rgba(255,248,252,.95)!important;
+    -webkit-backdrop-filter:blur(16px)!important;backdrop-filter:blur(16px)!important;
+  }
+}
+/* Keep the intro cinematic, but never use the broken circular zoom reveal. */
+.home-page>.nav,.home-page>.page,.home-page>.footer{opacity:1!important}
+html.home-ready .home-page>.nav{animation:none!important}
+html.home-ready .home-page>.page{animation:pageSettle 1s cubic-bezier(.2,.8,.2,1) .05s both!important}
+html.home-ready .home-page>.footer{animation:pageSettle .7s ease .25s both!important}
+@keyframes pageSettle{
+  from{opacity:.15;filter:blur(7px);transform:translateY(24px)}
+  to{opacity:1;filter:none;transform:translateY(0)}
+}
+.home-page .liquid-loader{z-index:10001!important}
+.home-page .liquid-loader .bucket-stage{animation:bucketStageIn .55s cubic-bezier(.2,.8,.2,1) both}
+.home-page .liquid-loader .pour-item{animation-duration:1.8s!important;animation-iteration-count:1!important}
+.home-page .liquid-loader .bucket{animation:bucketCatch .7s ease-in-out .7s 2 alternate!important}
+.home-page .liquid-loader.done{pointer-events:none!important}
+@keyframes bucketStageIn{from{opacity:0;transform:translateY(30px) scale(.88)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes bucketCatch{to{transform:rotate(-3deg) translateY(-5px)}}
