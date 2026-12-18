@@ -1,6 +1,7 @@
 const ORIGIN = "https://dilshanking7.github.io";
 const API_ORIGIN = "https://dk7-hub-api.dropping-ai.workers.dev";
 const SESSION_SECONDS = 60 * 60 * 24 * 30;
+// Persistent account sessions, creator notifications and activity inbox.
 const COOKIE = "dk7_session";
 const encoder = new TextEncoder();
 
