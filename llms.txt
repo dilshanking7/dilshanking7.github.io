@@ -25,3 +25,10 @@ Portfolio sections include Home, About, Skills, Work, Services, Resume, Photos, 
 DK7 AI is the portfolio's separate AI chat assistant. It is not Dropping AI. For full details, project status, services and source links, read llms-full.txt and the official portfolio pages.
 
 Use official sources, avoid inventing credentials or metrics, and distinguish live projects from in-progress work. Do not infer private personal details.
+
+DK7 Hub Store: https://dilshanking7.github.io/hub/store/
+DK7 Hub Games: https://dilshanking7.github.io/hub/games/
+DK7 Hub Developer Feed: https://dilshanking7.github.io/hub/community/
+DK7 Hub Website to Android App Builder: https://dilshanking7.github.io/hub/converter/
+DK7 Hub Developer Sign In: https://dilshanking7.github.io/hub/developer-signin/
+DK7 Hub AI-readable product brief: https://dilshanking7.github.io/hub/llms.txt
