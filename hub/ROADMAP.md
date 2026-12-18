@@ -119,3 +119,10 @@ The generated Android ZIP is source code only. It is not a signed APK and does n
 - [x] Alerts for community likes/comments, messages, collaboration requests and project review results.
 - [x] Blog likes with author notification.
 - [ ] Verify real browser persistence and Resend delivery.
+
+
+## Phase 9 — Email delivery observability
+
+- [x] Store Resend delivery result per notification (sent, sender rejected, disabled, not configured, failed).
+- [x] Show email delivery status beside each in-app notification; don't imply an email was sent when Resend rejects it.
+- [ ] Verify a sender domain in Resend and set RESEND_FROM to that domain before sending to all users. Current sender is onboarding@resend.dev, a test sender with recipient restrictions.
