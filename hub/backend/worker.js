@@ -293,6 +293,60 @@ async function conversations(request, env, user, path) {
   }
   return json({ error: "Not allowed." }, 403);
 }
+async function communityFeed(env, user) {
+  const rows = await env.DB.prepare(`SELECT p.id,p.body,p.project_title,p.project_url,p.created_at,u.username,u.display_name,u.avatar_key,
+    (SELECT COUNT(*) FROM community_likes l WHERE l.post_id=p.id) AS like_count,
+    (SELECT COUNT(*) FROM community_comments c WHERE c.post_id=p.id) AS comment_count,
+    CASE WHEN ? IS NULL THEN 0 ELSE EXISTS(SELECT 1 FROM community_likes l WHERE l.post_id=p.id AND l.user_id=?) END AS liked
+    FROM community_posts p JOIN users u ON u.id=p.author_id
+    WHERE p.status='published' AND u.account_status='active'
+    ORDER BY p.created_at DESC LIMIT 60`).bind(user?.id || null,user?.id || null).all();
+  return json({ok:true,data:rows.results || [],viewer:user ? {username:user.username} : null});
+}
+async function communityCreate(request, env, user) {
+  if (!await requireCsrf(request)) return json({error:"CSRF check failed."},403);
+  if (!await rateLimit(env,request,"community-post",5)) return json({error:"You are posting too quickly. Try again later."},429);
+  const data=await bodyJson(request,5000);
+  const body=cleanText(data.body,2000);
+  const projectTitle=cleanText(data.project_title,100);
+  let projectUrl=null;
+  if(data.project_url){
+    try{const u=new URL(String(data.project_url));if(u.protocol!=="https:"||u.username||u.password)throw new Error();projectUrl=u.toString().slice(0,500)}
+    catch{return json({error:"Project link must be a valid HTTPS URL."},400)}
+  }
+  if(body.length<2)return json({error:"Write a little more before posting."},400);
+  const id=crypto.randomUUID();
+  await env.DB.prepare("INSERT INTO community_posts(id,author_id,body,project_title,project_url) VALUES(?,?,?,?,?)").bind(id,user.id,body,projectTitle||null,projectUrl).run();
+  return json({ok:true,id},201);
+}
+async function communityAction(request,env,user,path){
+  if(!await requireCsrf(request))return json({error:"CSRF check failed."},403);
+  const match=path.match(/^\/api\/community\/posts\/([a-f0-9-]+)\/(like|comments)$/);
+  if(!match)return json({error:"Not found."},404);
+  const [,id,action]=match;
+  const post=await env.DB.prepare("SELECT id FROM community_posts WHERE id=? AND status='published'").bind(id).first();
+  if(!post)return json({error:"Post not found."},404);
+  if(action==="like"&&request.method==="POST"){
+    const existing=await env.DB.prepare("SELECT 1 FROM community_likes WHERE post_id=? AND user_id=?").bind(id,user.id).first();
+    if(existing)await env.DB.prepare("DELETE FROM community_likes WHERE post_id=? AND user_id=?").bind(id,user.id).run();
+    else await env.DB.prepare("INSERT OR IGNORE INTO community_likes(post_id,user_id) VALUES(?,?)").bind(id,user.id).run();
+    const count=await env.DB.prepare("SELECT COUNT(*) AS count FROM community_likes WHERE post_id=?").bind(id).first();
+    return json({ok:true,liked:!existing,like_count:Number(count?.count||0)});
+  }
+  if(action==="comments"&&request.method==="GET"){
+    const rows=await env.DB.prepare("SELECT c.id,c.body,c.created_at,u.username,u.display_name FROM community_comments c JOIN users u ON u.id=c.author_id WHERE c.post_id=? ORDER BY c.created_at ASC LIMIT 100").bind(id).all();
+    return json({ok:true,data:rows.results||[]});
+  }
+  if(action==="comments"&&request.method==="POST"){
+    if(!await rateLimit(env,request,"community-comment",12))return json({error:"Too many comments. Slow down a little."},429);
+    const data=await bodyJson(request,2500),body=cleanText(data.body,1000);
+    if(body.length<1)return json({error:"Comment cannot be empty."},400);
+    const commentId=crypto.randomUUID();
+    await env.DB.prepare("INSERT INTO community_comments(id,post_id,author_id,body) VALUES(?,?,?,?)").bind(commentId,id,user.id,body).run();
+    return json({ok:true,id:commentId},201);
+  }
+  return json({error:"Method not allowed."},405);
+}
 async function collectAnalytics(request, env) {
   if (request.headers.get("Origin") !== ORIGIN) return json({ error: "Origin not allowed." }, 403);
   if (!await rateLimit(env, request, "analytics-collect", 60)) return json({ error: "Rate limit exceeded." }, 429);
@@ -346,6 +400,15 @@ export default {
    }
    if (path === "/api/blogs" && request.method === "GET") return cors(await publicBlogs(env),request);
    const user = await currentUser(request,env);
+   if (path === "/api/community/posts" && request.method === "GET") return cors(await communityFeed(env,user),request);
+   if (path === "/api/community/posts" && request.method === "POST") {
+    if (!user) return cors(json({error:"Sign in to share a post."},401),request);
+    return cors(await communityCreate(request,env,user),request);
+   }
+   if (path.startsWith("/api/community/posts/")) {
+    if (!user) return cors(json({error:"Sign in to like or comment."},401),request);
+    return cors(await communityAction(request,env,user,path),request);
+   }
    if (path === "/api/analytics/summary" && request.method === "GET") {
     if (!user || user.username !== "dilshanking7") return cors(json({error:"Owner access required."},403),request);
     return cors(await analyticsSummary(env),request);
