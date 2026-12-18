@@ -146,6 +146,24 @@
             "url": "https://dropping-ai.vercel.app/",
             "description": "Separate social automation product in development."
           }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "item": {
+            "@type": "CreativeWork",
+            "name": "Instagram Automation Agent",
+            "description": "Python and AI automation project in progress exploring content workflows, posting and assisted responses."
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "item": {
+            "@type": "CreativeWork",
+            "name": "Hinglish AI Voice Assistant",
+            "description": "Personal Python voice-assistant experiment involving speech recognition, spoken responses and local computer workflows."
+          }
         }
       ]
     }
