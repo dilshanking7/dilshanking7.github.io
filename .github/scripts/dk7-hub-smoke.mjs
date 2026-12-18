@@ -35,6 +35,14 @@ const authResponse=await get(`${base}/api/auth/me`,{headers:{Origin:origin,Accep
 await expect("anonymous session lookup",authResponse,200);
 const auth=await authResponse.json();
 if(auth.user!==null)throw new Error("Anonymous request unexpectedly returned a signed-in user.");
+const loginHistory=await get(`${base}/api/auth/login-history`,{headers:{Origin:origin,Accept:"application/json"}});
+await expect("private login history",loginHistory,401);
+const notificationInbox=await get(`${base}/api/notifications`,{headers:{Origin:origin,Accept:"application/json"}});
+await expect("private notification inbox",notificationInbox,401);
+const notificationSettings=await get(`${base}/api/me/notification-settings`,{headers:{Origin:origin,Accept:"application/json"}});
+await expect("private notification preferences",notificationSettings,401);
+const blogLike=await fetch(`${base}/api/blogs/not-a-real-slug/like`,{method:"POST",headers:{Origin:origin,"Content-Type":"application/json"}});
+await expect("unauthenticated blog like",blogLike,401);
 const configResponse=await get(`${base}/api/config`,{headers:{Origin:origin,Accept:"application/json"}});
 await expect("public auth configuration",configResponse,200);
 const blocked=await get(`${base}/api/health`,{headers:{Origin:"https://untrusted.example"}});
