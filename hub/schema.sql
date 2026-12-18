@@ -15,6 +15,8 @@ CREATE TABLE IF NOT EXISTS apps (
  category TEXT NOT NULL DEFAULT 'other', icon_key TEXT, source_url TEXT, demo_url TEXT,
  visibility TEXT NOT NULL DEFAULT 'public' CHECK(visibility IN ('public','unlisted','private')),
  status TEXT NOT NULL DEFAULT 'draft' CHECK(status IN ('draft','published','archived')),
+ review_status TEXT NOT NULL DEFAULT 'approved' CHECK(review_status IN ('pending','approved','rejected')),
+ submitted_at TEXT,
  created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),
  updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
 );
@@ -128,3 +130,45 @@ CREATE INDEX IF NOT EXISTS idx_uploads_owner_status ON upload_submissions(owner_
 CREATE INDEX IF NOT EXISTS idx_uploads_review_queue ON upload_submissions(status,created_at);
 CREATE INDEX IF NOT EXISTS idx_download_assets_public ON download_assets(status,platform,published_at DESC);
 CREATE INDEX IF NOT EXISTS idx_audit_events_created ON audit_events(created_at DESC);
+
+-- Privacy-first anonymous analytics (migration 0003).
+CREATE TABLE IF NOT EXISTS analytics_visitors (
+ visitor_hash TEXT PRIMARY KEY,
+ first_seen_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),
+ last_seen_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
+);
+CREATE TABLE IF NOT EXISTS analytics_pageviews (
+ id TEXT PRIMARY KEY,
+ visitor_hash TEXT NOT NULL REFERENCES analytics_visitors(visitor_hash) ON DELETE CASCADE,
+ path TEXT NOT NULL,
+ viewed_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),
+ day TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_analytics_pageviews_day ON analytics_pageviews(day);
+CREATE INDEX IF NOT EXISTS idx_analytics_pageviews_path_day ON analytics_pageviews(path,day);
+CREATE INDEX IF NOT EXISTS idx_analytics_pageviews_visitor ON analytics_pageviews(visitor_hash,day);
+
+-- Developer community feed (migration 0004).
+CREATE TABLE IF NOT EXISTS community_posts (
+ id TEXT PRIMARY KEY, author_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+ body TEXT NOT NULL CHECK(length(body) BETWEEN 1 AND 2000), project_title TEXT, project_url TEXT,
+ status TEXT NOT NULL DEFAULT 'published' CHECK(status IN ('published','hidden','removed')),
+ created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),
+ updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
+);
+CREATE TABLE IF NOT EXISTS community_likes (
+ post_id TEXT NOT NULL REFERENCES community_posts(id) ON DELETE CASCADE,
+ user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+ created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),
+ PRIMARY KEY(post_id,user_id)
+);
+CREATE TABLE IF NOT EXISTS community_comments (
+ id TEXT PRIMARY KEY, post_id TEXT NOT NULL REFERENCES community_posts(id) ON DELETE CASCADE,
+ author_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+ body TEXT NOT NULL CHECK(length(body) BETWEEN 1 AND 1000),
+ created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
+);
+CREATE INDEX IF NOT EXISTS idx_community_posts_feed ON community_posts(status,created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_community_posts_author ON community_posts(author_id,created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_community_likes_user ON community_likes(user_id,post_id);
+CREATE INDEX IF NOT EXISTS idx_community_comments_post ON community_comments(post_id,created_at);
