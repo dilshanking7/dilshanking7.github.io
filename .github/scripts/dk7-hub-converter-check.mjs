@@ -4,8 +4,9 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 
 const html = fs.readFileSync("hub/converter/index.html", "utf8");
-const inline = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
-  .map((match) => match[1].trim())
+const inline = [...html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)]
+  .filter((match) => !/\\bsrc\\s*=/.test(match[1]) && !/type=["']application\\/ld\\+json["']/i.test(match[1]))
+  .map((match) => match[2].trim())
   .filter(Boolean);
 if (inline.length !== 1) throw new Error("Expected exactly one inline Android builder script.");
 const temp = path.join(os.tmpdir(), "dk7-android-builder-check.js");
