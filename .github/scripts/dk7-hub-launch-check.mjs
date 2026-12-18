@@ -71,9 +71,18 @@ for (const path of ["/hub/store/","/hub/developer-signin/","/hub/games/","/hub/c
 }
 if (sitemap.includes(origin + "/hub/login/") || sitemap.includes(origin + "/hub/dashboard/")) throw new Error("Private routes must not be in the sitemap");
 console.log("PASS sitemap public routes and private-route exclusions");
-const profileResponse = await fetch(origin + "/ai-profile.json");
-if (!profileResponse.ok) throw new Error("AI profile JSON is unavailable");
-const aiProfile = await profileResponse.json();
-if (!Array.isArray(aiProfile["@graph"]) || !aiProfile["@graph"].some(x => x.name === "DK7 Hub")) throw new Error("AI profile JSON is invalid");
+let aiProfileReady = false;
+for (let attempt = 1; attempt <= 12; attempt++) {
+  try {
+    const profileResponse = await fetch(origin + "/ai-profile.json", { headers: { "cache-control": "no-cache" } });
+    if (profileResponse.ok) {
+      const aiProfile = await profileResponse.json();
+      aiProfileReady = Array.isArray(aiProfile["@graph"]) && aiProfile["@graph"].some(x => x.name === "DK7 Hub");
+    }
+  } catch {}
+  if (aiProfileReady) break;
+  await new Promise(resolve => setTimeout(resolve, 5000));
+}
+if (!aiProfileReady) throw new Error("AI-readable structured profile is unavailable or missing DK7 Hub data after deployment retries.");
 console.log("PASS AI-readable structured profile");
 
