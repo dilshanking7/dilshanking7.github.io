@@ -1,0 +1,37 @@
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { spawnSync } from "node:child_process";
+
+const html = fs.readFileSync("hub/converter/index.html", "utf8");
+const inline = [...html.matchAll(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/gi)]
+  .map((match) => match[1].trim())
+  .filter(Boolean);
+if (inline.length !== 1) throw new Error("Expected exactly one inline Android builder script.");
+const temp = path.join(os.tmpdir(), "dk7-android-builder-check.js");
+fs.writeFileSync(temp, inline[0]);
+const syntax = spawnSync(process.execPath, ["--check", temp], { encoding: "utf8" });
+fs.rmSync(temp, { force: true });
+if (syntax.status !== 0) {
+  process.stderr.write(syntax.stderr || syntax.stdout);
+  process.exit(syntax.status || 1);
+}
+const required = [
+  "app/build.gradle.kts",
+  "app/src/main/AndroidManifest.xml",
+  "MainActivity.java",
+  "SAFE_BROWSING_ENABLE",
+  "MIXED_CONTENT_NEVER_ALLOW",
+  "SslErrorHandler",
+  ".github/workflows/build-android.yml",
+  "review/app-listing.json",
+  "review/screenshots/",
+  'h!==baseHost&&!h.endsWith("." + baseHost)',
+  'if("top".equals(NAV_MODE))root.addView(nav,1)'
+];
+for (const token of required) {
+  if (!html.includes(token)) throw new Error("Android builder is missing required feature/check: " + token);
+}
+console.log("PASS Android builder inline JavaScript syntax");
+console.log("PASS native Android project and APK build workflow templates");
+console.log("PASS WebView safety, host allowlist, navigation and review package checks");
