@@ -293,6 +293,41 @@ async function conversations(request, env, user, path) {
   }
   return json({ error: "Not allowed." }, 403);
 }
+function safeHttpsUrl(value,max=500){
+  if(!value)return null;
+  try{const u=new URL(String(value));if(u.protocol!=="https:"||u.username||u.password||u.hostname==="localhost"||u.hostname.endsWith(".local"))return null;return u.toString().slice(0,max)}
+  catch{return null}
+}
+async function creatorApps(request,env,user){
+  if(request.method==="GET"){
+    const rows=await env.DB.prepare("SELECT id,slug,name,tagline,description,category,demo_url,status,review_status,submitted_at,created_at FROM apps WHERE owner_id=? ORDER BY created_at DESC LIMIT 50").bind(user.id).all();
+    return json({ok:true,data:rows.results||[]});
+  }
+  if(request.method!=="POST")return json({error:"Method not allowed."},405);
+  if(!await requireCsrf(request))return json({error:"CSRF check failed."},403);
+  if(!await rateLimit(env,request,"app-submit",5))return json({error:"Too many project submissions. Try later."},429);
+  const data=await bodyJson(request,8000);
+  const name=cleanText(data.name,80),tagline=cleanText(data.tagline,140),description=cleanText(data.description,2000),category=cleanText(data.category,30).toLowerCase()||"other";
+  const demoUrl=safeHttpsUrl(data.demo_url),sourceUrl=safeHttpsUrl(data.source_url);
+  if(name.length<2||description.length<15||!demoUrl)return json({error:"Add a project name, a useful description and a valid HTTPS website URL."},400);
+  if(!["web","ai","developer-tools","education","productivity","games","other"].includes(category))return json({error:"Choose a valid category."},400);
+  const base=name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,48)||"project";
+  const slug=base+"-"+randomHex(3),id=crypto.randomUUID();
+  await env.DB.prepare("INSERT INTO apps(id,owner_id,slug,name,tagline,description,category,source_url,demo_url,visibility,status,review_status,submitted_at) VALUES(?,?,?,?,?,?,?,?,?,'public','published','pending',datetime('now'))").bind(id,user.id,slug,name,tagline,description,category,sourceUrl,demoUrl).run();
+  await env.DB.prepare("INSERT INTO audit_events(id,actor_user_id,event_type,target_type,target_id,details_json) VALUES(?,?,?,?,?,?)").bind(crypto.randomUUID(),user.id,"app_submitted","app",id,JSON.stringify({slug,review_status:"pending"})).run();
+  return json({ok:true,id,slug,status:"pending_review",message:"Project submitted. It will appear publicly after review."},201);
+}
+async function reviewApp(request,env,user,path){
+  if(user.role!=="admin")return json({error:"Admin access required."},403);
+  if(!await requireCsrf(request))return json({error:"CSRF check failed."},403);
+  const m=path.match(/^\/api\/admin\/apps\/([a-f0-9-]+)\/review$/);if(!m)return json({error:"Not found."},404);
+  const data=await bodyJson(request,1000),decision=data.decision;
+  if(!["approved","rejected"].includes(decision))return json({error:"Choose approved or rejected."},400);
+  const row=await env.DB.prepare("SELECT id FROM apps WHERE id=?").bind(m[1]).first();if(!row)return json({error:"Project not found."},404);
+  await env.DB.prepare("UPDATE apps SET review_status=?,status=CASE WHEN ?='approved' THEN 'published' ELSE 'draft' END,updated_at=datetime('now') WHERE id=?").bind(decision,decision,m[1]).run();
+  await env.DB.prepare("INSERT INTO audit_events(id,actor_user_id,event_type,target_type,target_id,details_json) VALUES(?,?,?,?,?,?)").bind(crypto.randomUUID(),user.id,"app_reviewed","app",m[1],JSON.stringify({decision})).run();
+  return json({ok:true,decision});
+}
 async function communityFeed(env, user) {
   const rows = await env.DB.prepare(`SELECT p.id,p.body,p.project_title,p.project_url,p.created_at,u.username,u.display_name,u.avatar_key,
     (SELECT COUNT(*) FROM community_likes l WHERE l.post_id=p.id) AS like_count,
@@ -429,9 +464,17 @@ export default {
     await env.DB.prepare("INSERT INTO content_reports(id,reporter_id,target_type,target_id,reason) VALUES(?,?,?,?,?)").bind(crypto.randomUUID(),user.id,type,target,reason).run();
     return cors(json({ok:true,message:"Report received for review."},201),request);
    }
-   if (path === "/api/apps" || path === "/api/games" || path === "/api/uploads") return cors(json({error:"Creator publishing and file uploads are not enabled until private storage and review scanning are configured."},503),request);
+   if (path === "/api/apps") {
+    if (!user) return cors(json({error:"Sign in required."},401),request);
+    return cors(await creatorApps(request,env,user),request);
+   }
+   if (path.startsWith("/api/admin/apps/") && path.endsWith("/review")) {
+    if (!user) return cors(json({error:"Sign in required."},401),request);
+    return cors(await reviewApp(request,env,user,path),request);
+   }
+   if (path === "/api/games" || path === "/api/uploads") return cors(json({error:"Game bundles and file uploads remain disabled until private quarantine storage and malware review are configured."},503),request);
    if (path === "/api/projects" && request.method === "GET") {
-    const rows = await env.DB.prepare("SELECT id,slug,name,tagline,description,category,source_url,demo_url,status,created_at FROM apps WHERE status='published' AND visibility='public' ORDER BY created_at DESC LIMIT 100").all();
+    const rows = await env.DB.prepare("SELECT id,slug,name,tagline,description,category,source_url,demo_url,status,created_at FROM apps WHERE status='published' AND visibility='public' AND review_status='approved' ORDER BY created_at DESC LIMIT 100").all();
     return cors(json({ok:true,collection:"projects",count:rows.results.length,data:rows.results}),request);
    }
    if (path === "/api/games" && request.method === "GET") {
