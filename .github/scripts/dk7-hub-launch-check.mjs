@@ -71,7 +71,7 @@ for (const path of ["/hub/store/","/hub/developer-signin/","/hub/games/","/hub/c
 }
 if (sitemap.includes(origin + "/hub/login/") || sitemap.includes(origin + "/hub/dashboard/")) throw new Error("Private routes must not be in the sitemap");
 console.log("PASS sitemap public routes and private-route exclusions");
-const profileResponse = await fetch(origin + "/hub/ai-profile.json");
+const profileResponse = await fetch(origin + "/ai-profile.json");
 if (!profileResponse.ok) throw new Error("AI profile JSON is unavailable");
 const aiProfile = await profileResponse.json();
 if (!Array.isArray(aiProfile["@graph"]) || !aiProfile["@graph"].some(x => x.name === "DK7 Hub")) throw new Error("AI profile JSON is invalid");
