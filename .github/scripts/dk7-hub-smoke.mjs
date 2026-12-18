@@ -1,6 +1,34 @@
 const base = (process.env.DK7_API_BASE || "https://dk7-hub-api.dropping-ai.workers.dev").replace(/\/$/, "");
 const origin = "https://dilshanking7.github.io";
 
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+async function fetchWithRetry(url, options, label, attempts = 12) {
+  let lastResponse;
+  for (let attempt = 1; attempt <= attempts; attempt += 1) {
+    lastResponse = await fetch(url, options);
+    if (lastResponse.status !== 404) return lastResponse;
+
+    const body = await lastResponse.clone().text();
+    let transientWorkersDevNotReady = false;
+    try {
+      const payload = JSON.parse(body);
+      transientWorkersDevNotReady =
+        payload.error_code === 1042 ||
+        payload.error_name === "workers_dev_script_not_found";
+    } catch {
+      // A non-JSON 404 is not treated as a propagation delay.
+    }
+
+    if (!transientWorkersDevNotReady || attempt === attempts) {
+      throw new Error(`${label}: HTTP ${lastResponse.status}: ${body.slice(0, 300)}`);
+    }
+    console.log(`WAIT ${label}: workers.dev route is still propagating (attempt ${attempt}/${attempts}); retrying in 5s`);
+    await sleep(5000);
+  }
+  return lastResponse;
+}
+
 async function expect(label, response, expected) {
   if (response.status !== expected) {
     const body = await response.text();
@@ -9,7 +37,11 @@ async function expect(label, response, expected) {
   console.log(`PASS ${label}: HTTP ${expected}`);
 }
 
-const healthResponse = await fetch(`${base}/api/health`, { headers: { Origin: origin, Accept: "application/json" } });
+const healthResponse = await fetchWithRetry(
+  `${base}/api/health`,
+  { headers: { Origin: origin, Accept: "application/json" } },
+  "health endpoint"
+);
 await expect("health endpoint", healthResponse, 200);
 const health = await healthResponse.json();
 if (!health.ok || !health.database_connected) {
