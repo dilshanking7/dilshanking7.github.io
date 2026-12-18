@@ -1,0 +1,62 @@
+name: DK7 Hub JavaScript Quality Audit
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "hub/**"
+      - ".github/scripts/**"
+      - "package.json"
+      - "knip.json"
+      - ".github/workflows/dk7-hub-code-quality.yml"
+  pull_request:
+    paths:
+      - "hub/**"
+      - ".github/scripts/**"
+      - "package.json"
+      - "knip.json"
+      - ".github/workflows/dk7-hub-code-quality.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dk7-hub-code-quality
+  cancel-in-progress: false
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install no project dependencies
+        run: node --version && npm --version
+      - name: Knip unused-file and dependency analysis
+        run: npx --yes knip --no-progress
+      - name: jscpd duplicate-code report
+        run: npx --yes jscpd --min-lines 5 --min-tokens 50 --reporters console hub/
+      - name: Madge circular dependency check
+        run: npx --yes madge --circular hub/frontend/
+      - name: Check Vite bundle visualizer applicability
+        shell: bash
+        run: |
+          if [ -f vite.config.js ] || [ -f vite.config.ts ] || [ -f vite.config.mjs ] || [ -f vite.config.mts ]; then
+            npx --yes vite-bundle-visualizer
+          else
+            echo "SKIP: no Vite config or Vite build exists in this static HTML/JS project."
+          fi
+      - name: Check React Scan applicability
+        shell: bash
+        run: |
+          if grep -RIl --include='*.jsx' --include='*.tsx' --include='*.js' --include='*.ts' 'from ["'\''"]react["'\''"]\|require(["'\''"]react["'\''"])' hub/ >/dev/null; then
+            npx --yes react-scan init
+          else
+            echo "SKIP: no React application is present; react-scan init would add irrelevant React instrumentation."
+          fi
+      - name: JavaScript syntax and Android builder checks
+        run: npm run check:syntax && npm run check:builder
