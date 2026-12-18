@@ -691,8 +691,6 @@ html:not(.no-js) body{cursor:auto}
  .story-buddy.global-taddy{transform:translate3d(var(--climb-x,70vw),var(--climb-y,20vh),0) scale(.7)!important}
 }
 @media(prefers-reduced-motion:reduce){
- .bucket-arrive,.pour-item,.bucket,.story-buddy.global-taddy,.story-buddy.global-taddy>.mascot{animation:none!important;transition:none!important}
- .home-page .bucket-arrive{opacity:1!important;translate:none!important;scale:1!important;rotate:0deg!important;filter:none!important}
 }
 
 
