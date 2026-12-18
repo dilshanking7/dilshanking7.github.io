@@ -15,6 +15,7 @@
  const submit=form.querySelector("button");
  let widgetId=null;
  const show=(text,error=false)=>{message.textContent=text;message.classList.toggle("error",error);message.style.display="block"};
+ fetch(api+"/api/auth/me",{credentials:"include"}).then(r=>r.json()).then(d=>{if(d.user)location.replace("/hub/dashboard/")}).catch(()=>{});
  const params=new URLSearchParams(location.search);
  if(params.has("error")){
   const reason=params.get("error");
