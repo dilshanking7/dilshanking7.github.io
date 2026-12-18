@@ -31,6 +31,11 @@ const anonymousApps=await get(`${base}/api/apps`,{headers:{Origin:origin,Accept:
 await expect("private creator app list",anonymousApps,401);
 const anonymousAnalytics=await get(`${base}/api/analytics/summary`,{headers:{Origin:origin,Accept:"application/json"}});
 await expect("admin-only analytics",anonymousAnalytics,403);
+const anonymousAdminQueue=await get(`${base}/api/admin/apps?role=admin`,{headers:{Origin:origin,Accept:"application/json"}});
+await expect("admin moderation queue cannot be bypassed with URL parameters",anonymousAdminQueue,403);
+const anonymousReview=await fetch(`${base}/api/admin/apps/11111111-1111-4111-8111-111111111111/review?role=admin`,{method:"POST",headers:{Origin:origin,"Content-Type":"application/json"},body:JSON.stringify({decision:"approved",role:"admin"})});
+await expect("admin review mutation cannot be bypassed with URL or body role",anonymousReview,401);
+
 const authResponse=await get(`${base}/api/auth/me`,{headers:{Origin:origin,Accept:"application/json"}});
 await expect("anonymous session lookup",authResponse,200);
 const auth=await authResponse.json();
