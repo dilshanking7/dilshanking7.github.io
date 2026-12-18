@@ -23,7 +23,7 @@ function redirect(url, cookies = []) {
   return new Response(null, { status: 302, headers: h });
 }
 function cookie(name, value, maxAge, httpOnly = true, path = "/") {
-  return name + "=" + value + "; Path=" + path + "; Max-Age=" + maxAge + "; Secure; SameSite=Lax" + (httpOnly ? "; HttpOnly" : "");
+  return name + "=" + value + "; Path=" + path + "; Max-Age=" + maxAge + "; Secure; SameSite=None" + (httpOnly ? "; HttpOnly" : "");
 }
 function readCookie(request, name) {
   const raw = request.headers.get("cookie") || "";
@@ -95,7 +95,7 @@ async function currentUser(request, env) {
   const token = readCookie(request, COOKIE);
   if (!token) return null;
   const tokenHash = await hash(token);
-  return await env.DB.prepare("SELECT u.id,u.email,u.username,u.display_name,u.avatar_key,u.bio,u.role,u.account_status FROM auth_sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=? AND s.revoked_at IS NULL AND s.expires_at>datetime('now') AND u.account_status='active'").bind(tokenHash).first();
+  return await env.DB.prepare("SELECT u.id,u.email,u.username,u.display_name,u.avatar_key,u.bio,u.role,u.account_status FROM auth_sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=? AND s.revoked_at IS NULL AND julianday(s.expires_at)>julianday('now') AND u.account_status='active'").bind(tokenHash).first();
 }
 async function requireCsrf(request) {
   const cookieToken = readCookie(request, "dk7_csrf");
@@ -210,7 +210,7 @@ async function magicVerify(request, env) {
 async function logout(request, env) {
   const token = readCookie(request, COOKIE);
   if (token) await env.DB.prepare("UPDATE auth_sessions SET revoked_at=datetime('now') WHERE token_hash=?").bind(await hash(token)).run();
-  return json({ ok: true }, 200, { "set-cookie": cookie(COOKIE, "", 0) + ", " + cookie("dk7_csrf", "", 0, false) });
+  const response = json({ ok: true }); response.headers.append("set-cookie", cookie(COOKIE, "", 0)); response.headers.append("set-cookie", cookie("dk7_csrf", "", 0, false)); return response;
 }
 async function publicBlogs(env) {
   const rows = await env.DB.prepare("SELECT b.slug,b.title,b.excerpt,b.body_md,b.published_at,u.username,u.display_name FROM blogs b JOIN users u ON u.id=b.author_id WHERE b.status='published' ORDER BY b.published_at DESC LIMIT 50").all();
@@ -289,7 +289,8 @@ export default {
    if (path === "/api/auth/google/callback" && request.method === "GET") return googleCallback(request,env);
    if (path === "/api/auth/email/request" && request.method === "POST") return cors(await magicRequest(request,env),request);
    if (path === "/api/auth/email/verify" && request.method === "GET") return magicVerify(request,env);
-   if (path === "/api/auth/me" && request.method === "GET") return cors(json({ok:true,user:await currentUser(request,env)}),request);
+   if (path === "/api/auth/me" && request.method === "GET") return cors(json({ok:true,user:await currentUser(request,env),csrf_token:readCookie(request,"dk7_csrf")||null}),request);
+   if (path === "/api/config" && request.method === "GET") return cors(json({turnstile_site_key:env.TURNSTILE_SITE_KEY||""}),request);
    if (path === "/api/auth/logout" && request.method === "POST") {
     if (!await requireCsrf(request)) return cors(json({error:"CSRF check failed."},403),request);
     return cors(await logout(request,env),request);
