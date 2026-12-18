@@ -376,17 +376,13 @@ body{background:#f7f7f5!important;color:#241f2d}
 @media(max-width:640px){.hero-actions{justify-content:center!important}.hub-launch{width:min(100%,340px);justify-content:flex-start}.hero-actions>.btn{flex:1;min-width:135px;padding:12px 13px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){.hub-launch,.nav-hub-cta{transition:none}}
 
-/* DK7 underwater glass theme */
-body{background:linear-gradient(180deg,#eafaff,#e9f5ff 42%,#eafbf5)!important;position:relative}
-body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.4;background:radial-gradient(ellipse at 12% 18%,#35c2da3d,transparent 32%),radial-gradient(ellipse at 88% 34%,#6893f43b,transparent 30%),radial-gradient(ellipse at 42% 92%,#3dd3b43b,transparent 34%),repeating-linear-gradient(115deg,transparent 0 90px,#ffffff22 92px 94px,transparent 96px 180px);animation:waterDrift 22s ease-in-out infinite alternate}
-@keyframes waterDrift{to{transform:translate3d(1.5%,-1%,0) scale(1.03)}}
-.page,.nav,.footer{position:relative;z-index:1}.page{padding-left:clamp(18px,5vw,72px);padding-right:clamp(18px,5vw,72px)}.wrap{width:min(1160px,100%);margin-inline:auto}
-.story-section{background:linear-gradient(145deg,#cdf4ffbd,#eaf7ffb8 50%,#d3fff1c2)!important;border:1px solid #ffffffc9;box-shadow:inset 0 1px 0 #fff,0 18px 45px #2d82aa17;backdrop-filter:blur(10px)}
-.story-card,.card,.skill,.proj,.contact-card,.post,.article,.ph{background:linear-gradient(145deg,#ffffffd6,#e2f6ffb0)!important;border:1px solid #ffffffeb!important;box-shadow:0 8px 0 #3f8fae14,0 18px 38px #347da31a,inset 0 1px 0 #fff!important;backdrop-filter:blur(12px)}
-.story-title,.section-head h2,.eyebrow,.lead,.story-copy{text-align:center}.story-inner{display:flex;flex-direction:column;align-items:center;text-align:center}.story-cards{width:100%}.story-copy,.lead{margin-inline:auto}.section-head{max-width:850px;margin-inline:auto;text-align:center}.hero-copy{margin-inline:auto;text-align:center}.hero-actions{justify-content:center!important}
-.mascot-scene{--mx:0px;--my:0px;transform:translate3d(var(--mx),var(--my),0)}.mascot{transform-origin:50% 55%;filter:drop-shadow(0 18px 20px #2a91b42e);animation:mascotJelly 4.8s ease-in-out infinite}.mascot-body{border-radius:44% 56% 51% 49%/43% 43% 57% 57%;animation:jellySkin 3.2s ease-in-out infinite}.mascot-arm,.mascot-foot{transform-origin:50% 20%;animation:limbFloat 2.8s ease-in-out infinite}.mascot-arm.right,.mascot-foot.right{animation-delay:-1.2s}
+/* Mascot cursor-follow and soft jelly motion — retained as requested */
+.mascot-scene{--mx:0px;--my:0px;transform:translate3d(var(--mx),var(--my),0)}
+.mascot{transform-origin:50% 55%;animation:mascotJelly 4.8s ease-in-out infinite}
+.mascot-body{border-radius:44% 56% 51% 49%/43% 43% 57% 57%;animation:jellySkin 3.2s ease-in-out infinite}
+.mascot-arm,.mascot-foot{transform-origin:50% 20%;animation:limbFloat 2.8s ease-in-out infinite}
+.mascot-arm.right,.mascot-foot.right{animation-delay:-1.2s}
 @keyframes mascotJelly{0%,100%{translate:0 0;rotate:-2deg;scale:1 1}25%{translate:2px -7px;rotate:2deg;scale:1.035 .97}50%{translate:-2px -3px;rotate:-1deg;scale:.98 1.04}75%{translate:1px -8px;rotate:1deg;scale:1.025 .98}}
-@keyframes jellySkin{0%,100%{border-radius:44% 56% 51% 49%/43% 43% 57% 57%}33%{border-radius:54% 46% 45% 55%/50% 38% 62% 50%}66%{border-radius:48% 52% 58% 42%/39% 56% 44% 61%}}@keyframes limbFloat{0%,100%{rotate:0}50%{rotate:13deg}}
-@media(hover:hover) and (pointer:fine){.story-card,.card,.skill,.proj,.contact-card,.ph{transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s ease!important}}
-@media(max-width:600px){.page{padding:88px 16px 54px}.wrap{width:100%}.story-section{padding:62px 18px;min-height:auto}.story-copy,.lead{max-width:100%;font-size:15px;line-height:1.75}.section{padding:44px 4px}.section-head{padding-inline:8px}.story-cards,.grid2,.grid3{grid-template-columns:1fr}.nav-links{max-height:calc(100dvh - 90px);overflow:auto}.hero-actions{gap:10px}.hero-actions>.btn{min-width:0}}
-@media(prefers-reduced-motion:reduce){body:before,.mascot,.mascot-body,.mascot-arm,.mascot-foot{animation:none!important}}
+@keyframes jellySkin{0%,100%{border-radius:44% 56% 51% 49%/43% 43% 57% 57%}33%{border-radius:54% 46% 45% 55%/50% 38% 62% 50%}66%{border-radius:48% 52% 58% 42%/39% 56% 44% 61%}}
+@keyframes limbFloat{0%,100%{rotate:0}50%{rotate:13deg}}
+@media(prefers-reduced-motion:reduce){.mascot,.mascot-body,.mascot-arm,.mascot-foot{animation:none!important}}
