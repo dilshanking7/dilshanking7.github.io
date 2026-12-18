@@ -30,7 +30,7 @@ await expect("public games catalogue",gamesResponse,200);
 const anonymousApps=await get(`${base}/api/apps`,{headers:{Origin:origin,Accept:"application/json"}});
 await expect("private creator app list",anonymousApps,401);
 const anonymousAnalytics=await get(`${base}/api/analytics/summary`,{headers:{Origin:origin,Accept:"application/json"}});
-await expect("admin-only analytics",anonymousAnalytics,401);
+await expect("admin-only analytics",anonymousAnalytics,403);
 const authResponse=await get(`${base}/api/auth/me`,{headers:{Origin:origin,Accept:"application/json"}});
 await expect("anonymous session lookup",authResponse,200);
 const auth=await authResponse.json();
