@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f7faff">
-<meta name="description" content="DK7 Hub — discover apps, play browser games, read creator blogs and explore independent projects.">
+<meta name="description" content="DK7 Hub is an independent creator platform to discover web apps, play free browser games, explore developer projects, join the community and build Android app projects.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://dilshanking7.github.io/hub/">
 <link rel="alternate" type="text/plain" href="https://dilshanking7.github.io/hub/llms.txt" title="AI-readable project information">
 <meta property="og:title" content="DK7 Hub — Apps, Games & Creators">
-<meta property="og:description" content="Explore useful apps, play browser games and discover independent creators.">
-<title>DK7 Hub — Apps, Games & Creators</title>
+<meta property="og:description" content="Discover web apps, play free browser games, explore creators, join the developer feed and build Android app projects on DK7 Hub.">
+<meta property="og:url" content="https://dilshanking7.github.io/hub/"><meta property="og:site_name" content="DK7 Hub"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="DK7 Hub — Apps, Games, Developer Feed & Android Builder"><meta name="twitter:description" content="Discover web apps, play free browser games, explore creators and build Android app projects."><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://dilshanking7.github.io/hub/#website","url":"https://dilshanking7.github.io/hub/","name":"DK7 Hub","description":"Independent creator platform for web apps, browser games, developer projects and community.","publisher":{"@type":"Person","name":"Dilshan Ansari","url":"https://dilshanking7.github.io/"}},{"@type":"SoftwareApplication","@id":"https://dilshanking7.github.io/hub/#app","name":"DK7 Hub","applicationCategory":"DeveloperApplication","operatingSystem":"Any","url":"https://dilshanking7.github.io/hub/","description":"A web platform to discover independent projects, play browser games, read creator blogs and use a website-to-Android project builder.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"Organization","@id":"https://dilshanking7.github.io/hub/#organization","name":"DK7 Hub","url":"https://dilshanking7.github.io/hub/","sameAs":["https://github.com/dilshanking7/dilshanking7.github.io"]}]}</script><title>DK7 Hub — Web App Store, Browser Games & Developer Community</title>
 <link rel="stylesheet" href="./frontend/style.css">
 <script src="./frontend/config.js" defer></script><script src="./frontend/analytics.js" defer></script><script src="./frontend/app.js" defer></script>
 </head>
 <body>
 <header class="top">
  <a class="brand" href="./" aria-label="DK7 Hub home">DK7<span>HUB</span></a>
- <nav aria-label="Main navigation"><a href="./">Home</a><a href="./community/">Community</a><a href="./converter/">Web → App</a><a href="./code/">Code Studio</a><a href="./games/">Games</a><a href="./creators/">Creators</a><a href="./blog/">Blogs</a><a href="./login/">Login</a></nav>
+ <nav aria-label="Main navigation"><a href="./">Home</a><a href="./store/">Store</a><a href="./community/">Feed</a><a href="./converter/">Web → App</a><a href="./code/">Code Studio</a><a href="./games/">Games</a><a href="./creators/">Creators</a><a href="./blog/">Blogs</a><a href="./login/">Login</a></nav>
  <a class="profile" href="./login/">Creator login ↗</a>
 </header>
 <main data-hub>
@@ -30,7 +30,7 @@
 </section>
 
 <section class="catalogue" id="projects">
- <div class="section-head"><div><p class="eyebrow">APP & PROJECT STORE</p><h2>Find something useful.</h2><p class="section-copy">Browse approved creator listings without an account. Direct app and APK downloads are not enabled yet.</p></div><span class="count" id="projectCount">Loading…</span></div>
+ <div class="section-head"><div><p class="eyebrow">APP & PROJECT STORE</p><h2>Find something useful.</h2><p class="section-copy">Browse approved creator listings without an account. Public project links are available; downloadable APK and binary packages are not enabled yet.</p></div><span class="count" id="projectCount">Loading…</span></div>
  <div class="controls"><label class="search-label" for="projectSearch">Search projects</label><input id="projectSearch" type="search" placeholder="Try AI, social, school…"><label class="filter-label" for="categoryFilter">Category</label><select id="categoryFilter"><option value="">All categories</option></select></div>
  <div class="project-grid" id="projectGrid" aria-live="polite"></div><p class="empty" id="emptyState" hidden>No matching projects. Try another search or category.</p>
 </section>
@@ -42,7 +42,7 @@
   <div class="game-board" id="memoryBoard" aria-label="Memory matching game"></div>
   <div class="game-bottom"><span id="gameMessage" role="status" aria-live="polite">Ready? Find the matching pairs.</span><button class="primary game-restart" id="restartGame" type="button">Shuffle & play again ↻</button></div>
  </div>
- <p class="game-note">Guest progress stays in this browser only. Creating an account and cross-device game history are planned creator features.</p>
+ <p class="game-note">Guest progress stays in this browser only. Cross-device game history is not currently available.</p>
 </section>
 
 <section class="ecosystem" id="ecosystem"><p><a class="project-link" href="./creators/">Explore creator directory ↗</a></p>
@@ -57,7 +57,7 @@
 
 <section class="creator-access" id="creator-access">
  <div><p class="eyebrow">FOR BUILDERS & PUBLISHERS</p><h2>Want to publish something?</h2><p>Browsing and playing are open to everyone. Publishing, uploading apps, games or blog posts will require a verified creator account and moderation.</p></div>
- <a class="creator-lock" href="./login/"><span class="lock-icon" aria-hidden="true">✦</span><b>Open creator sign-in</b><small>Google OAuth and email sign-in are implemented; provider credentials still need final setup. Blog publishing is available after sign-in.</small><span class="coming-soon">APP / GAME UPLOADS NOT OPEN</span></a>
+ <a class="creator-lock" href="./login/"><span class="lock-icon" aria-hidden="true">✦</span><b>Open creator sign-in</b><small>Google sign-in is available. Creator accounts can publish blog posts and submit project listings for review.</small><span class="coming-soon">APP / GAME UPLOADS NOT OPEN</span></a>
 </section>
 <section class="ecosystem" id="stories"><p><a class="project-link" href="./blog/">Open Blog &amp; articles ↗</a></p><p class="eyebrow">WRITING & STORIES</p><h2>Creator blogs are opening.</h2><p class="section-copy">Read the articles currently published by creators. Sign in to manage your own posts. The blog catalogue is still in beta, so availability may be limited.</p></section>
 <footer>DK7 Hub · Public beta · An independent project by <a href="https://dilshanking7.github.io/">dilshanking7</a> · <a href="./privacy/">Privacy</a> · <a href="./terms/">Terms</a> · <a href="https://github.com/dilshanking7/dilshanking7.github.io/issues">Report a problem</a></footer>
