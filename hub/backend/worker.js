@@ -233,6 +233,7 @@ async function conversations(request, env, user, path) {
     return json({ ok: true, data: rows.results || [] });
   }
   if (path === "/api/conversations" && request.method === "POST") {
+    if (!await rateLimit(env,request,"conversation-request",8)) return json({error:"Too many requests. Try again later."},429);
     const data = await bodyJson(request, 6000), username = cleanText(data.username, 32).toLowerCase(), body = cleanText(data.message, 4000);
     const target = await env.DB.prepare("SELECT id FROM users WHERE username=? AND account_status='active'").bind(username).first();
     if (!target || target.id === user.id || !body) return json({ error: "Recipient or message is invalid." }, 400);
@@ -260,6 +261,7 @@ async function conversations(request, env, user, path) {
     return json({ ok: true, data: rows.results || [] });
   }
   if (action === "messages" && request.method === "POST" && conv.status === "accepted") {
+    if (!await rateLimit(env,request,"direct-message",20)) return json({error:"You are sending messages too quickly."},429);
     const data = await bodyJson(request, 5000), body = cleanText(data.message, 4000);
     if (!body) return json({ error: "Message cannot be empty." }, 400);
     await env.DB.prepare("INSERT INTO direct_messages(id,conversation_id,sender_id,body) VALUES(?,?,?,?)").bind(crypto.randomUUID(),id,user.id,body).run();
@@ -304,6 +306,14 @@ export default {
    if (path === "/api/conversations" || path.startsWith("/api/conversations/")) {
     if (!user) return cors(json({error:"Sign in required."},401),request);
     return cors(await conversations(request,env,user,path),request);
+   }
+   if (path === "/api/reports" && request.method === "POST") {
+    if (!user) return cors(json({error:"Sign in required."},401),request);
+    if (!await requireCsrf(request)) return cors(json({error:"CSRF check failed."},403),request);
+    const data = await bodyJson(request,5000), type = cleanText(data.target_type,20), target = cleanText(data.target_id,100), reason = cleanText(data.reason,500);
+    if (!["user","app","game","blog","message"].includes(type) || !target || reason.length < 8) return cors(json({error:"Please provide a valid report and reason."},400),request);
+    await env.DB.prepare("INSERT INTO content_reports(id,reporter_id,target_type,target_id,reason) VALUES(?,?,?,?,?)").bind(crypto.randomUUID(),user.id,type,target,reason).run();
+    return cors(json({ok:true,message:"Report received for review."},201),request);
    }
    if (path === "/api/apps" || path === "/api/games" || path === "/api/uploads") return cors(json({error:"Creator publishing and file uploads are not enabled until private storage and review scanning are configured."},503),request);
    if (path === "/api/projects" && request.method === "GET") {
