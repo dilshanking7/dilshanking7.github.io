@@ -3,7 +3,7 @@
 document.documentElement.classList.remove('no-js');
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.querySelectorAll('.year').forEach(function(e){e.textContent=new Date().getFullYear()});
-/* Clean landing: no artificial loader, bucket animation or delayed page assembly. */
+/* Clean landing: content appears directly without an intro overlay. */
 if(document.querySelector('.home-page'))document.documentElement.classList.add('home-ready');
 var bar=document.createElement('div');bar.className='scroll-progress';bar.setAttribute('aria-hidden','true');document.body.appendChild(bar);
 function update(){var max=document.documentElement.scrollHeight-innerHeight;bar.style.width=(max>0?Math.min(100,scrollY/max*100):0)+'%'}addEventListener('scroll',update,{passive:true});update();
