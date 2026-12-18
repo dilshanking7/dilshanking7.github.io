@@ -12,7 +12,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: dk7-hub-launch-checks
+  group: dk7-hub-launch-checks-final
   cancel-in-progress: false
 jobs:
   launch-check:
