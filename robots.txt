@@ -4,4 +4,71 @@ Disallow: /hub/backend/
 Disallow: /hub/schema.sql
 Disallow: /hub/shared/
 
+# Search and answer crawlers — public portfolio content is intentionally crawlable.
+User-agent: Googlebot
+Allow: /
+Disallow: /hub/backend/
+Disallow: /hub/schema.sql
+Disallow: /hub/shared/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /hub/backend/
+Disallow: /hub/schema.sql
+Disallow: /hub/shared/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /hub/backend/
+Disallow: /hub/schema.sql
+Disallow: /hub/shared/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /hub/backend/
+Disallow: /hub/schema.sql
+Disallow: /hub/shared/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /hub/backend/
+Disallow: /hub/schema.sql
+Disallow: /hub/shared/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /hub/backend/
+Disallow: /hub/schema.sql
+Disallow: /hub/shared/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /hub/backend/
+Disallow: /hub/schema.sql
+Disallow: /hub/shared/
+
+User-agent: Claude-User
+Allow: /
+Disallow: /hub/backend/
+Disallow: /hub/schema.sql
+Disallow: /hub/shared/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /hub/backend/
+Disallow: /hub/schema.sql
+Disallow: /hub/shared/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /hub/backend/
+Disallow: /hub/schema.sql
+Disallow: /hub/shared/
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /hub/backend/
+Disallow: /hub/schema.sql
+Disallow: /hub/shared/
+
 Sitemap: https://dilshanking7.github.io/sitemap.xml
