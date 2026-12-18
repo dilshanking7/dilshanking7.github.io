@@ -1,0 +1,38 @@
+name: DK7 Hub Public Launch Checks
+on:
+  push:
+    branches: [main]
+    paths:
+      - "hub/**"
+      - ".github/scripts/dk7-hub-launch-check.mjs"
+      - ".github/scripts/dk7-hub-converter-check.mjs"
+      - ".github/scripts/dk7-hub-smoke.mjs"
+      - ".github/workflows/dk7-hub-launch-check.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dk7-hub-launch-checks
+  cancel-in-progress: false
+jobs:
+  launch-check:
+    name: Public pages, builder and API checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check Worker JavaScript syntax
+        run: node --check hub/backend/worker.js
+      - name: Check frontend JavaScript syntax
+        run: node --check hub/frontend/app.js
+      - name: Check Android builder source generation
+        run: node .github/scripts/dk7-hub-converter-check.mjs
+      - name: Check public Pages and API
+        run: node .github/scripts/dk7-hub-launch-check.mjs
+      - name: Check API security boundaries
+        env:
+          DK7_API_BASE: https://dk7-hub-api.dropping-ai.workers.dev
+        run: node .github/scripts/dk7-hub-smoke.mjs
