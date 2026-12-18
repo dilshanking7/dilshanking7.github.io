@@ -407,3 +407,5 @@ h2{font-size:clamp(34px,6vw,76px);line-height:.98;letter-spacing:-.06em}h3{font-
 /* Small mitosis mascots retain the same face proportions at compact size */
 .mini-jelly .mascot{width:240px!important;height:270px!important;left:0!important;top:0!important;transform:scale(.42)!important;transform-origin:top left!important}
 .hero-art>.mascot-scene{visibility:hidden!important;opacity:0!important}
+
+.mini-jelly{animation:none!important;will-change:transform}
