@@ -456,6 +456,11 @@ export default {
     await env.DB.prepare("UPDATE users SET display_name=?,bio=?,updated_at=datetime('now') WHERE id=?").bind(displayName,bio,user.id).run();
     return cors(json({ok:true,profile:{username:user.username,display_name:displayName,bio}}),request);
    }
+   if (path === "/api/admin/apps" && request.method === "GET") {
+    if (!user || user.role !== "admin") return cors(json({error:"Admin access required."},403),request);
+    const rows=await env.DB.prepare("SELECT a.id,a.slug,a.name,a.description,a.category,a.demo_url,a.source_url,a.submitted_at,u.username,u.display_name FROM apps a JOIN users u ON u.id=a.owner_id WHERE a.review_status='pending' ORDER BY a.submitted_at ASC LIMIT 100").all();
+    return cors(json({ok:true,data:rows.results||[]}),request);
+   }
    if (path === "/api/analytics/summary" && request.method === "GET") {
     if (!user || user.role !== "admin") return cors(json({error:"Admin access required."},403),request);
     return cors(await analyticsSummary(env),request);
