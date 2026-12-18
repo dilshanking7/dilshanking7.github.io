@@ -1,5 +1,5 @@
 name = "dk7-hub-api"
-main = "backend/build/worker/shim.mjs"
+main = "backend/worker.js"
 compatibility_date = "2026-12-17"
 workers_dev = true
 
