@@ -2,6 +2,12 @@ name: Deploy DK7 Hub API
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'hub/**'
+      - '.github/scripts/dk7-hub-smoke.mjs'
+      - '.github/workflows/dk7-hub-deploy.yml'
 
 permissions:
   contents: read
