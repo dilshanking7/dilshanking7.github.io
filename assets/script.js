@@ -18,33 +18,7 @@ document.querySelectorAll('.skill').forEach(function(el){el.classList.add('in')}
 var stack=document.getElementById('stack'),dots=document.getElementById('stackDots');if(stack&&dots){var imgs=(stack.getAttribute('data-imgs')||'').split(',').filter(Boolean),cards=[],buttons=[],current=0;imgs.forEach(function(src,i){var card=document.createElement('div');card.className='stack-card';var img=document.createElement('img');img.src=src.trim();img.alt='Dilshan Ansari photo '+(i+1);img.loading='lazy';card.appendChild(img);stack.appendChild(card);cards.push(card);var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Show photo '+(i+1));b.addEventListener('click',function(){current=i;render()});dots.appendChild(b);buttons.push(b)});function render(){cards.forEach(function(c,i){var off=(i-current+imgs.length)%imgs.length;if(off>imgs.length/2)off-=imgs.length;c.style.opacity=String(Math.max(.1,1-Math.abs(off)*.25));c.style.transform='translateX('+(off*58)+'px) translateZ('+(-Math.abs(off)*80)+'px) rotateY('+(-off*4)+'deg) scale('+(1-Math.abs(off)*.06)+')';c.style.zIndex=String(20-Math.abs(off));c.classList.toggle('active',off===0)});buttons.forEach(function(b,i){b.classList.toggle('active',i===current)})}render();if(!reduce)setInterval(function(){if(!document.hidden&&stack.getBoundingClientRect().top<innerHeight&&stack.getBoundingClientRect().bottom>0){current=(current+1)%imgs.length;render()}},3800)}
 var video=document.querySelector('video');if(video){video.preload='metadata';if(!reduce){var play=function(){var p=video.play();if(p&&p.catch)p.catch(function(){})};if(video.readyState>=2)play();else video.addEventListener('canplay',play,{once:true})}}
 
-/* Smooth cursor follower, glossy dart pointer, underwater mitosis and kinetic type */
-var sourceMascot=document.querySelector('.mascot');
-var finePointer=matchMedia('(hover:hover) and (pointer:fine)').matches;
-if(sourceMascot&&finePointer&&!reduce){
-  var follower=document.createElement('div');follower.className='mascot-follower';follower.setAttribute('aria-hidden','true');
-  var mascotCopy=sourceMascot.cloneNode(true);follower.appendChild(mascotCopy);document.body.appendChild(follower);
-  var pointer=document.createElement('div');pointer.className='dk7-pointer';pointer.setAttribute('aria-hidden','true');
-  pointer.innerHTML='<svg viewBox="0 0 40 48" role="presentation"><defs><linearGradient id="dk7Blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".22" stop-color="#b9f1ff"/><stop offset=".58" stop-color="#48c7f4"/><stop offset="1" stop-color="#0879c7"/></linearGradient><linearGradient id="dk7Edge" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#126aa9"/></linearGradient></defs><path d="M4 3 Q2 1 2 6 L2 37 Q2 42 6 38 L12 32 L19 44 Q21 48 25 45 L30 42 Q33 40 30 36 L24 26 L34 22 Q39 20 34 17 Z" fill="url(#dk7Blue)" stroke="url(#dk7Edge)" stroke-width="1.5"/><path d="M6 7 Q5 5 7 7 L28 18 Q31 20 27 21 L18 24 L9 32 Q7 34 7 30 Z" fill="#ffffff" opacity=".58"/><path d="M17 30 L23 41 Q24 43 26 41 L27 40" fill="none" stroke="#ffffff" stroke-opacity=".78" stroke-width="1.4" stroke-linecap="round"/></svg>';
-document.body.appendChild(pointer);
-var px=innerWidth*.72,py=innerHeight*.42,tx=px,ty=py,vx=0,vy=0,raf=0,scrollSpin=0,lastScroll=scrollY;addEventListener('scroll',function(){scrollSpin+=Math.min(55,Math.abs(scrollY-lastScroll)*.85);lastScroll=scrollY},{passive:true});
-function move(e){tx=e.clientX;ty=e.clientY;pointer.classList.add('is-visible')}
-document.addEventListener('pointermove',move,{passive:true});
-document.addEventListener('pointerdown',function(){pointer.classList.add('is-pressing')});
-document.addEventListener('pointerup',function(){pointer.classList.remove('is-pressing')});
-function animateFollower(){
-  var dx=tx-px,dy=ty-py;vx=(vx+dx*.105)*.76;vy=(vy+dy*.105)*.76;px+=vx;py+=vy;
-  var angle=Math.max(-18,Math.min(18,Math.atan2(vy,vx)*180/Math.PI));scrollSpin*=.91;
-  follower.style.transform='translate3d('+(px-120)+'px,'+(py-135)+'px,0) rotate('+(angle*.18+scrollSpin)+'deg) scale(.72)';
-  var mx=Math.max(-1,Math.min(1,dx/180)),my=Math.max(-1,Math.min(1,dy/180));
-  mascotCopy.style.transform='translate(-50%,-50%) rotateX('+(-my*12)+'deg) rotateY('+(mx*18)+'deg) scale('+(1+Math.min(.05,Math.hypot(dx,dy)/1800))+')';
-  mascotCopy.querySelector('.mascot-face').style.transform='translateZ(46px) translate('+(-mx*5)+'px,'+(-my*4)+'px)';
-  pointer.style.transform='translate3d('+(tx+7)+'px,'+(ty+5)+'px,0) rotate('+(Math.atan2(vy,vx)*180/Math.PI*.12)+'deg)';
-  follower.classList.add('ready');raf=requestAnimationFrame(animateFollower);
-}
-animateFollower();
-}
- 
+/* Friendly mascots stay independent from the user's cursor. */
 /* Underwater bottom scenes, bubbles and pastel mini-mascot split */
 var underwaterSections=[].slice.call(document.querySelectorAll('.story-section.blue,.story-section.peach'));
 underwaterSections.forEach(function(section){section.classList.add('underwater-zone');for(var b=0;b<9;b++){var bubble=document.createElement('i');bubble.className='water-bubble';bubble.style.setProperty('--left',(6+b*10)+'%');bubble.style.setProperty('--size',(10+(b%4)*8)+'px');bubble.style.setProperty('--duration',(10+(b%5)*2)+'s');bubble.style.setProperty('--delay',(-b*1.7)+'s');section.appendChild(bubble)}});
@@ -61,11 +35,15 @@ if(underwaterSections.length&&'IntersectionObserver'in window){var splitObserver
 /* Soft water lens follows the pointer only over submerged sections */
 if(finePointer&&!reduce){var lens=document.createElement('div');lens.className='water-lens';lens.setAttribute('aria-hidden','true');document.body.appendChild(lens);document.addEventListener('pointermove',function(e){lens.style.transform='translate3d('+(e.clientX-64)+'px,'+(e.clientY-64)+'px,0)';var over=underwaterSections.some(function(s){var r=s.getBoundingClientRect();return e.clientY>=r.top&&e.clientY<=r.bottom});lens.classList.toggle('active',over)},{passive:true})}
 
-/* Character-level magnetic shimmer on headings */
+/* Headings reveal naturally as they enter the viewport; no cursor attraction. */
 function splitHeading(el){if(el.dataset.kinetic==='1')return;el.dataset.kinetic='1';var walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),nodes=[],n;while(n=walker.nextNode())nodes.push(n);nodes.forEach(function(node){var frag=document.createDocumentFragment();Array.from(node.nodeValue).forEach(function(ch){var span=document.createElement('span');span.className='kinetic-char';span.textContent=ch;frag.appendChild(span)});node.parentNode.replaceChild(frag,node)})}
-var kineticHeads=[].slice.call(document.querySelectorAll('.hero h1,.story-title,.section-head h2'));
-kineticHeads.forEach(splitHeading);
-if(finePointer&&!reduce){var kineticRaf=0;document.addEventListener('pointermove',function(e){if(kineticRaf)return;kineticRaf=requestAnimationFrame(function(){kineticRaf=0;document.querySelectorAll('.kinetic-char').forEach(function(ch){var r=ch.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,d=Math.hypot(e.clientX-cx,e.clientY-cy),near=Math.max(0,1-d/105);ch.style.setProperty('--char-y',(-near*7)+'px');ch.style.setProperty('--char-scale',(1+near*.12));ch.classList.toggle('is-near',near>.12)})})},{passive:true})}
+document.querySelectorAll('.hero h1,.story-title,.section-head h2').forEach(splitHeading);
+
+/* A friendly buddy appears beside each story and swings along with its text. */
+var buddySource=document.querySelector('.hero-art .mascot');
+if(buddySource){document.querySelectorAll('.story-section').forEach(function(section,index){var buddy=document.createElement('div');buddy.className='story-buddy';buddy.setAttribute('aria-hidden','true');buddy.appendChild(buddySource.cloneNode(true));section.appendChild(buddy);buddy.style.setProperty('--buddy-delay',(-index*.35)+'s')});}
+function updateScrollPlay(){var vh=innerHeight;document.querySelectorAll('.story-buddy').forEach(function(buddy){var section=buddy.parentElement,r=section.getBoundingClientRect(),progress=Math.max(0,Math.min(1,(vh-r.top)/(vh+r.height)));buddy.style.setProperty('--buddy-swing',(Math.sin(progress*Math.PI*2)*9)+'deg');buddy.style.setProperty('--buddy-drop',(progress*34)+'px');buddy.classList.toggle('buddy-active',r.bottom>0&&r.top<vh)});}
+addEventListener('scroll',updateScrollPlay,{passive:true});addEventListener('resize',updateScrollPlay);updateScrollPlay();
 
 /* Animated wallet-style photo viewer */
 var galleryImgs=[].slice.call(document.querySelectorAll('.ph img'));
