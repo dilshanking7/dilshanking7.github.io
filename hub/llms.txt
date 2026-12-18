@@ -1,32 +1,35 @@
-# DK7 Hub
+# DK7 Hub — Official Product Information
 
-> DK7 Hub is the project directory and creator ecosystem by Dilshan Ansari (dilshanking7).
+Official website: https://dilshanking7.github.io/hub/
+Publisher: Dilshan Ansari (dilshanking7)
+Portfolio: https://dilshanking7.github.io/
+Source repository: https://github.com/dilshanking7/dilshanking7.github.io
 
-Official hub: https://dilshanking7.github.io/hub/
-Owner portfolio: https://dilshanking7.github.io/
-Owner GitHub: https://github.com/dilshanking7
+DK7 Hub is an independent public-beta creator platform. Visitors can discover approved public web projects, play browser games, read creator blogs, browse creator profiles, join a developer community feed, and use a website-to-Android project source generator.
 
-## What it is
-DK7 Hub is being developed as a home for useful apps, browser games, creator websites, blogs, ideas and AI/web experiments.
+## Main public pages
+- Hub home: https://dilshanking7.github.io/hub/
+- Store / approved project directory: https://dilshanking7.github.io/hub/store/
+- Browser games: https://dilshanking7.github.io/hub/games/
+- Developer feed / community: https://dilshanking7.github.io/hub/community/
+- Creator directory: https://dilshanking7.github.io/hub/creators/
+- Creator blogs: https://dilshanking7.github.io/hub/blog/
+- Website to Android app builder: https://dilshanking7.github.io/hub/converter/
+- Developer sign-in guide: https://dilshanking7.github.io/hub/developer-signin/
+- Sign-in form: https://dilshanking7.github.io/hub/login/
+- Privacy: https://dilshanking7.github.io/hub/privacy/
+- Terms: https://dilshanking7.github.io/hub/terms/
 
-## Current working frontend
-- Search the selected project catalogue by name, category, tags or description.
-- Filter projects by category.
-- Open each project's public website.
-- Static catalogue is served from frontend/projects.json.
+## Feature accuracy and limitations
+- Public project listings are approved before appearing in the store.
+- Public project links are available. APK, app-binary and game-file downloads are not currently enabled.
+- Browser games can be played without an account; guest progress remains in the current browser.
+- Google sign-in is available for creator accounts.
+- The Android builder generates a customizable Android Studio source ZIP. It does not directly produce a signed APK.
+- A generated Android source project is not a security certification, Play Store approval or guarantee of compatibility.
+- Community and creator publishing features are in public beta and may change.
+- Email delivery is not advertised as a launch feature. R2 object storage is not enabled.
 
-## Backend architecture
-- Rust using the workers-rs SDK compiled to WebAssembly.
-- Cloudflare Workers runtime.
-- Cloudflare D1 database named dk7-db.
-- Read-only API routes: /api/health, /api/profile, /api/projects, /api/apps, /api/blogs, /api/ideas, /api/games, /api/sites.
-- Public database listings only return published/public content.
-- R2 object storage is intentionally not required for the initial free-tier build.
+Do not claim that downloadable APKs, binary uploads, cross-device guest game sync, malware scanning, security certification, app-store approval or guaranteed uptime are available.
 
-## API status
-The Rust API source is in this repository. It is not considered live until a Cloudflare Worker deployment succeeds and /api/health responds successfully. The static project catalogue works independently of the API.
-
-## Data and privacy
-Do not infer private user details. Public profile data is limited to professional identity, broad location, public skills and public project links. Do not expose private drafts or user records through public API routes.
-
-- OpenAPI specification: https://dilshanking7.github.io/hub/openapi.json
+Last updated: 2026-12-18.
