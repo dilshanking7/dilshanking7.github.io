@@ -166,7 +166,13 @@ async function googleCallback(request, env) {
       redirect_uri: API_ORIGIN + "/api/auth/google/callback", grant_type: "authorization_code", code_verifier: verifier
     })
   });
-  if (!tokenRes.ok) return redirect(ORIGIN + "/hub/login/?error=google_exchange", clear);
+  if (!tokenRes.ok) {
+    const tokenError = await tokenRes.json().catch(() => ({}));
+    const allowedReasons = new Set(["invalid_client", "invalid_grant", "redirect_uri_mismatch", "unauthorized_client", "invalid_request"]);
+    const reason = allowedReasons.has(tokenError.error) ? tokenError.error : "unknown";
+    console.error("google_token_exchange_failed", { status: tokenRes.status, reason });
+    return redirect(ORIGIN + "/hub/login/?error=google_exchange&reason=" + encodeURIComponent(reason), clear);
+  }
   const tokens = await tokenRes.json();
   if (!tokens.id_token) return redirect(ORIGIN + "/hub/login/?error=google_token", clear);
   const verifyRes = await fetch("https://oauth2.googleapis.com/tokeninfo?id_token=" + encodeURIComponent(tokens.id_token));
