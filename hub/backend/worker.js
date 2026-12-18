@@ -129,7 +129,7 @@ async function finishLogin(env, userId) {
   ]);
 }
 async function googleStart(env) {
-  if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) return json({ error: "Google sign-in is not configured. The Hub administrator must add both Google OAuth credentials in Cloudflare Worker secrets." }, 503);
+  if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) return redirect(ORIGIN + "/hub/login/?error=google_not_configured");
   const state = randomHex(24), verifier = randomHex(48);
   const challenge = await hash(verifier);
   const url = new URL("https://accounts.google.com/o/oauth2/v2/auth");
