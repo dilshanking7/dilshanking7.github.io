@@ -46,7 +46,7 @@ async function pkceChallenge(verifier) {
   const bytes = new Uint8Array(digest);
   let binary = "";
   for (const byte of bytes) binary += String.fromCharCode(byte);
-  return btoa(binary).replace(/\\+/g, "-").replace(/\\//g, "_").replace(/=+$/g, "");
+  return btoa(binary).replaceAll("+", "-").replaceAll("/", "_").replaceAll("=", "");
 }
 function validOrigin(request) {
   const origin = request.headers.get("Origin");
