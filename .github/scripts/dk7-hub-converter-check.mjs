@@ -23,11 +23,14 @@ const required = [
   "SAFE_BROWSING_ENABLE",
   "MIXED_CONTENT_NEVER_ALLOW",
   "SslErrorHandler",
+  "SplashScreen.installSplashScreen",
+  "appIcon.setImageResource",
+  "const navCode=mode===",
   ".github/workflows/build-android.yml",
   "review/app-listing.json",
   "review/screenshots/",
   'h!==baseHost&&!h.endsWith("."+baseHost)',
-  'if("top".equals(NAV_MODE))root.addView(nav,1)'
+  'root.addView(nav,1)'
 ];
 for (const token of required) {
   if (!html.includes(token)) throw new Error("Android builder is missing required feature/check: " + token);
