@@ -76,3 +76,32 @@ Release gate: isolation tests prove game content cannot access Hub session or pr
 ## Immediate next action
 
 Provider credentials are present in the Cloudflare Worker and the automated deployment + API/security smoke test passed on 2026-12-18. Next release gate is browser-based end-to-end verification of Google OAuth and Resend magic-link sign-in, including session persistence with third-party cookies. Do not mark authentication production-ready until both flows are completed in a real browser.
+
+
+## Phase 6 — Analytics, community and creator workspaces (implementation added; deploy verification pending)
+
+- [x] Privacy-first anonymous page-view collector and D1 analytics tables.
+- [x] Owner-only analytics summary endpoint with page and daily aggregates.
+- [x] Instrument portfolio, Hub, login, creators, blog, games, community and creator workspace pages.
+- [x] Publish a privacy notice describing analytics and account/community data.
+- [x] Add a light professional dashboard with separate profile, publishing, messaging, analytics and moderation pages.
+- [x] Add profile display-name and bio editing API.
+- [x] Add developer community feed with text posts, optional HTTPS project links, likes and comments.
+- [x] Add rate limits and CSRF checks for community mutations.
+- [x] Add website project submissions with pending-review state and owner moderation actions.
+- [x] Add a browser-side Android Studio WebView project ZIP generator with HTTPS-only navigation and Safe Browsing configuration.
+- [ ] Deploy the latest Worker and run live API smoke tests for analytics, community, profile, project submissions and moderation.
+- [ ] Run real browser tests for feed posting, comments, likes and cross-session messaging.
+- [ ] Add abuse reporting and moderation tools for community posts/comments.
+
+## Phase 7 — Native app builds and public file distribution
+
+- [x] Generate a downloadable Android Studio source project from a website URL.
+- [ ] Build APK/AAB in an isolated Android build pipeline.
+- [ ] Configure app signing and secure key custody.
+- [ ] Enable private R2 quarantine after storage/billing configuration is confirmed.
+- [ ] Scan uploads in an isolated environment; require human review before public release.
+- [ ] Publish approved APKs with checksums, versions, release notes and takedown controls.
+- [ ] Add user-facing download history and project release management.
+
+The generated Android ZIP is source code only. It is not a signed APK and does not automatically publish a binary. Keep binary uploads/downloads disabled until the release pipeline and quarantine controls pass their release gates.
