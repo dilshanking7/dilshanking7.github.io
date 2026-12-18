@@ -10,6 +10,7 @@
 - [x] Rust read-only API source, D1 catalogue and security headers
 - [x] Creator security schema migration applied to D1
 - [x] Pinned Wrangler CLI deployment workflow and post-deploy smoke tests
+- [x] Implement JavaScript Worker and API smoke-test coverage
 - [ ] Deploy Worker and pass API smoke tests
 
 ## Phase 1 — Complete public catalogue
@@ -23,17 +24,16 @@ Release gate: every download must have publisher, version, checksum, review stat
 
 ## Phase 2 — Secure creator accounts
 
-D1 schema groundwork is in place: auth identities, one-time challenges, hashed sessions, rate-limit buckets and audit events.
-
-Implementation still required:
-- Turnstile widget and server-side Siteverify validation for signup/login.
-- Email magic-link delivery or a vetted OAuth provider.
-- Verify email before enabling publishing.
-- Secure, HttpOnly, SameSite cookies; store only hashed session tokens.
-- Short session lifetime, rotation, revocation and logout-all-sessions.
-- CSRF protection, exact origin checks and server-side authorization.
-- Per-email and IP-derived rate limits, resend cooldowns and abuse audit logs.
-- Suspended account handling and least-privilege admin moderation.
+- [x] Implement Google OAuth authorization-code flow with state and PKCE.
+- [x] Implement email magic-link flow with single-use hashed tokens.
+- [x] Add server-side Turnstile Siteverify validation.
+- [x] Add hashed, revocable seven-day sessions and logout.
+- [x] Add CSRF token and strict origin checks for writes.
+- [x] Add IP-derived sign-in rate limiting.
+- [x] Add creator dashboard and blog draft/publish API.
+- [ ] Configure Google, Resend and Turnstile credentials.
+- [ ] Complete real Google and email sign-in E2E tests.
+- [ ] Add per-email rate limiting, session rotation and admin moderation.
 
 No public signup/login endpoint should be enabled before the complete flow passes tests. Turnstile is one layer, not a guarantee that all bots or attacks are stopped.
 
@@ -60,10 +60,12 @@ Release gate: isolation tests prove game content cannot access Hub session or pr
 
 ## Phase 5 — Blogs, ideas and community
 
-- Author drafts, previews, publish/unpublish and edit history.
-- Sanitize Markdown output; never render raw user HTML.
-- Comments and idea submissions require verified accounts and rate limits.
-- Moderation, spam controls, reporting and account suspension.
+- [x] Add blog draft/publish endpoint.
+- [x] Add conversation requests, accept, direct messages and user blocks at API level.
+- [x] Add D1 content-report storage.
+- [ ] Build full messaging inbox and conversation UI.
+- [ ] Add blog editing, preview, revision history and safe Markdown rendering.
+- [ ] Add report-review moderation dashboard, spam controls and message rate limits.
 
 ## Free-tier and cost policy
 
@@ -73,4 +75,4 @@ Release gate: isolation tests prove game content cannot access Hub session or pr
 
 ## Immediate next action
 
-Run **Actions → Deploy DK7 Hub Rust API → Run workflow**. The workflow now installs pinned Wrangler v4 explicitly, builds the Rust Worker from hub/backend, deploys, then tests the live API. Share only the failed step's sanitized error if it fails.
+Configure provider credentials using [AUTH_SETUP.md](./AUTH_SETUP.md), then run **Actions → Deploy DK7 Hub API → Run workflow**. The workflow now installs pinned Wrangler v4 explicitly, builds the Rust Worker from hub/backend, deploys, then tests the live API. Share only the failed step's sanitized error if it fails.
