@@ -453,7 +453,6 @@ html.home-ready .home-page>.footer{animation-delay:.52s}
 
 /* Keep the original Taddy visible in the hero; only the mouse-follow clone is gone. */
 .home-page .hero-art>.mascot-scene{visibility:visible!important;opacity:1!important}
-.home-page .liquid-loader .loader-jelly,.home-page .liquid-loader .loader-caption{opacity:0!important}
 
 /* Contrast fix: hero promise must read instantly on the pink panel. */
 .home-page .hero h1{color:#302334!important;text-shadow:0 2px 0 #ffffff30}
@@ -486,7 +485,6 @@ a,button,[role="button"]{cursor:pointer}
 @media(max-width:900px){.story-buddy{left:auto;right:0;top:auto;bottom:0;scale:.7;transform-origin:bottom right}.story-buddy.buddy-active{transform:translateY(calc(-1 * var(--buddy-pull,0px))) rotate(var(--buddy-swing,0deg)) scale(.7)}.buddy-rope{display:none}}
 @media(max-width:600px){.story-buddy{right:-25px;bottom:-30px;scale:.52;opacity:.8}.story-buddy>.mascot{transform:translate(-50%,-50%) scale(.58)}}
 
-.home-page 
 .home-page .liquid-loader:before{content:"";position:absolute;width:min(340px,70vw);height:min(340px,70vw);border-radius:42% 58% 51% 49%;background:radial-gradient(circle at 30% 24%,#fff 0 5%,#ffffff88 12%,transparent 30%),linear-gradient(145deg,#ffb8cc,#ed8fb8 48%,#c4a3ed);box-shadow:inset -22px -24px 40px #8a4c7830,inset 16px 16px 28px #fff9,0 30px 80px #a9568540;animation:loaderCore 1.3s ease-in-out infinite alternate;transition:transform .8s cubic-bezier(.16,1,.3,1),opacity .5s}
 .home-page .liquid-loader:after{content:"DILSHAN · DIGITAL WORLD";position:absolute;top:calc(50% + min(190px,36vw));font:700 11px var(--display);letter-spacing:.22em;color:#814b69;opacity:.8}
 .home-page .liquid-loader.done:before{transform:scale(9);opacity:0}
@@ -547,40 +545,6 @@ html:not(.no-js) body{cursor:auto}
  .story-buddy.global-taddy{right:-12px!important;scale:.58}
  .home-page .hero h1{font-size:clamp(2.25rem,10vw,3.35rem)}
  .home-page .hero h1 .line{white-space:normal}
-}
-/* No page flash: intro overlay covers the first paint, then the page blooms outward. */
-.home-page>.nav,.home-page>.page,.home-page>.footer{opacity:0}
-html.home-ready .home-page>.nav{animation:navBloom .75s cubic-bezier(.16,1,.3,1) .05s both}
-html.home-ready .home-page>.page{animation:homeAssemble 1.25s cubic-bezier(.16,1,.3,1) .12s both}
-html.home-ready .home-page>.footer{animation:navBloom .7s ease .4s both}
-.home-page 
-.home-page .liquid-loader:before{
- content:"";position:absolute;width:min(270px,58vw);height:min(270px,58vw);border-radius:50%;
- border:1px solid #ffb5d34d;box-shadow:0 0 0 18px #f9a7cb0b,0 0 0 42px #f9a7cb08,0 0 90px #ff86bf35;
- animation:loaderPulse 1.8s ease-in-out infinite
-}
-.home-page .liquid-loader .loader-jelly{
- display:grid!important;place-items:center;width:76px;height:76px;border-radius:27px;
- color:#ffe3f0;font:500 48px var(--display);background:linear-gradient(145deg,#ffb5d2,#d783bd 55%,#a78ae8);
- box-shadow:0 14px 50px #f18cbd65,inset 0 2px 12px #fff9;
- animation:loaderSpin 2.2s cubic-bezier(.6,.05,.3,.95) infinite
-}
-.home-page .liquid-loader .loader-jelly span{display:block;animation:loaderSymbol 2.2s linear infinite}
-.home-page .liquid-loader .loader-caption{
- display:block!important;position:absolute;top:calc(50% + 105px);font:700 10px var(--display);
- letter-spacing:.28em;color:#f7c9df;opacity:.8
-}
-.home-page .liquid-loader:after{display:none!important}
-.home-page .liquid-loader.done:before{transform:scale(5);opacity:0;transition:transform .8s ease,opacity .6s ease}
-.home-page .liquid-loader.done .loader-jelly{transform:scale(2.8) rotate(90deg);opacity:0;transition:transform .7s ease,opacity .5s ease}
-@keyframes loaderPulse{50%{transform:scale(1.13);opacity:.55}}
-@keyframes loaderSpin{50%{border-radius:50%;transform:rotate(180deg) scale(.92)}}
-@keyframes loaderSymbol{to{transform:rotate(360deg)}}
-@keyframes navBloom{from{opacity:0;filter:blur(12px);transform:translateY(-18px) scale(.96)}to{opacity:1;filter:none;transform:none}}
-@keyframes homeAssemble{
- 0%{opacity:0;filter:blur(20px);transform:scale(.72);clip-path:circle(0% at 50% 48%)}
- 58%{opacity:1;filter:blur(3px);clip-path:circle(72% at 50% 48%)}
- 100%{opacity:1;filter:none;transform:none;clip-path:circle(150% at 50% 48%)}
 }
 /* Keep all desktop nav items together in the visual centre. */
 @media(min-width:901px){
@@ -678,7 +642,7 @@ html.home-ready .home-page>.footer{animation:navBloom .7s ease .4s both}
 }
 
 
-/* ===== Clean navigation, fuller hero and bucket-to-page entrance ===== */
+/* ===== Clean navigation and fuller hero ===== */
 /* Navigation labels (not the hero copy) sit on the true horizontal centre. */
 @media(min-width:901px){
  .home-page>.nav{position:relative!important;display:flex!important;justify-content:center!important;padding-left:0!important;padding-right:0!important;min-height:76px}
@@ -801,13 +765,6 @@ html.home-ready .home-page>.footer{animation:pageSettle .7s ease .25s both!impor
   from{opacity:.15;filter:blur(7px);transform:translateY(24px)}
   to{opacity:1;filter:none;transform:translateY(0)}
 }
-.home-page 
-.home-page .liquid-loader .bucket-stage{animation:bucketStageIn .55s cubic-bezier(.2,.8,.2,1) both}
-.home-page .liquid-loader .pour-item{animation-duration:1.8s!important;animation-iteration-count:1!important}
-.home-page .liquid-loader .bucket{animation:bucketCatch .7s ease-in-out .7s 2 alternate!important}
-.home-page 
-@keyframes bucketStageIn{from{opacity:0;transform:translateY(30px) scale(.88)}to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes bucketCatch{to{transform:rotate(-3deg) translateY(-5px)}}
 
 
 /* ===== Final navigation correction: fixed, single-line, crisp ===== */
