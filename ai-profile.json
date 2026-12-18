@@ -166,6 +166,35 @@
           }
         }
       ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://dilshanking7.github.io/hub/#organization",
+      "name": "DK7 Hub",
+      "url": "https://dilshanking7.github.io/hub/",
+      "description": "Independent creator platform for web apps, browser games, developer projects and community.",
+      "founder": {
+        "@type": "Person",
+        "name": "Dilshan Ansari",
+        "url": "https://dilshanking7.github.io/"
+      },
+      "sameAs": [
+        "https://github.com/dilshanking7/dilshanking7.github.io"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://dilshanking7.github.io/hub/#software",
+      "name": "DK7 Hub",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "url": "https://dilshanking7.github.io/hub/",
+      "description": "Discover independent web projects, play browser games, read creator blogs, join a developer community and generate Android Studio source projects.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
     }
   ]
 }
