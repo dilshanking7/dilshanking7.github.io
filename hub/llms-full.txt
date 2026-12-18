@@ -1,0 +1,45 @@
+# DK7 Hub — Full AI-readable Product Brief
+
+DK7 Hub is an independent creator and discovery platform published under the dilshanking7.github.io website. It is operated as a public beta and helps visitors discover web projects, play browser games, read creator articles, find independent creators and use lightweight developer tools.
+
+## Audience
+- People looking for independent web apps and creator-built projects.
+- Visitors who want to play browser games in a browser.
+- Developers who want to share a project, publish a blog or connect with other builders.
+- Website owners who want to generate a customizable Android Studio project from a website URL.
+
+## Public experience
+Visitors can browse the Hub without an account. The Store lists approved public project links. Games can be played in a browser. Creator profiles and published articles are public. The Developer Feed is the public community discussion space.
+
+## Creator experience
+Google sign-in is available. Signed-in creators can manage their profile and account settings, publish blog posts, submit project listings for review, see notifications and use developer conversations. Project submission is not automatic publication; a moderator reviews each listing.
+
+## Website-to-Android builder
+The builder accepts a website URL and lets a creator configure app identity and presentation options such as app name, launcher icon, brand colour, logo, navigation and screenshots. It exports an Android Studio project ZIP. The ZIP is source code, not an APK. The project owner must build, test and sign their app separately. The generated app must be reviewed for website ownership, permissions, privacy, security and store policy compliance.
+
+## Current limitations
+- Direct public APK and binary downloads are not enabled.
+- Uploading public game binaries is not enabled.
+- Guest game progress is stored in the current browser only.
+- The Android source generator has not been represented as a fully tested release APK pipeline.
+- Listing moderation is not a security audit or endorsement.
+- The service is public beta and does not promise uninterrupted availability.
+- R2 storage is not enabled.
+- Email sending is not a launch dependency.
+
+## Official URLs
+- https://dilshanking7.github.io/hub/
+- https://dilshanking7.github.io/hub/store/
+- https://dilshanking7.github.io/hub/games/
+- https://dilshanking7.github.io/hub/community/
+- https://dilshanking7.github.io/hub/creators/
+- https://dilshanking7.github.io/hub/blog/
+- https://dilshanking7.github.io/hub/converter/
+- https://dilshanking7.github.io/hub/developer-signin/
+- https://dilshanking7.github.io/hub/privacy/
+- https://dilshanking7.github.io/hub/terms/
+
+## Publisher
+DK7 Hub is an independent project by Dilshan Ansari, online handle dilshanking7.
+Portfolio: https://dilshanking7.github.io/
+Source repository: https://github.com/dilshanking7/dilshanking7.github.io
