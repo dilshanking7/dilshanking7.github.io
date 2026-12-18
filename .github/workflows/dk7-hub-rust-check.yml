@@ -1,4 +1,4 @@
-name: DK7 Hub Rust check
+name: DK7 Hub Worker checks
 
 on:
   push:
@@ -17,16 +17,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: wasm32-unknown-unknown
-      - name: Check Rust Worker
-        run: cargo check --manifest-path hub/backend/Cargo.toml --target wasm32-unknown-unknown
-      - name: Build Rust Worker release bundle
-        working-directory: hub/backend
-        run: |
-          cargo install worker-build --locked
-          worker-build --release
+      - name: Check JavaScript Worker
+        run: node --check hub/backend/worker.js
       - name: Check frontend JavaScript syntax
         run: node --check hub/frontend/app.js
       - name: Validate JSON and XML files
