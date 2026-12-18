@@ -1,6 +1,6 @@
 const ORIGIN = "https://dilshanking7.github.io";
 const API_ORIGIN = "https://dk7-hub-api.dropping-ai.workers.dev";
-const SESSION_SECONDS = 60 * 60 * 24 * 7;
+const SESSION_SECONDS = 60 * 60 * 24 * 30;
 const COOKIE = "dk7_session";
 const encoder = new TextEncoder();
 
@@ -91,10 +91,11 @@ async function verifyTurnstile(env, token, request) {
   const result = await res.json();
   return result.success === true && (!result.hostname || result.hostname === "dilshanking7.github.io");
 }
-async function createSession(env, userId) {
+async function createSession(env, userId, provider, userAgent = "") {
   const raw = randomHex(32), tokenHash = await hash(raw);
   const expires = new Date(Date.now() + SESSION_SECONDS * 1000).toISOString();
   await env.DB.prepare("INSERT INTO auth_sessions(token_hash,user_id,expires_at,last_seen_at) VALUES(?,?,?,datetime('now'))").bind(tokenHash, userId, expires).run();
+  await env.DB.prepare("INSERT INTO auth_login_events(id,user_id,provider,user_agent) VALUES(?,?,?,?)").bind(crypto.randomUUID(),userId,provider,cleanText(userAgent,240)).run();
   const csrf = randomHex(24);
   return { raw, csrf, expires };
 }
@@ -102,13 +103,20 @@ async function currentUser(request, env) {
   const token = readCookie(request, COOKIE);
   if (!token) return null;
   const tokenHash = await hash(token);
-  return await env.DB.prepare("SELECT u.id,u.email,u.username,u.display_name,u.avatar_key,u.bio,u.role,u.account_status FROM auth_sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=? AND s.revoked_at IS NULL AND julianday(s.expires_at)>julianday('now') AND u.account_status='active'").bind(tokenHash).first();
+  const user=await env.DB.prepare("SELECT u.id,u.email,u.username,u.display_name,u.avatar_key,u.bio,u.role,u.account_status,u.email_notifications FROM auth_sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=? AND s.revoked_at IS NULL AND julianday(s.expires_at)>julianday('now') AND u.account_status='active'").bind(tokenHash).first();
+  if(user)await env.DB.prepare("UPDATE auth_sessions SET last_seen_at=datetime('now') WHERE token_hash=?").bind(tokenHash).run();return user;
 }
 async function requireCsrf(request) {
   const cookieToken = readCookie(request, "dk7_csrf");
   const headerToken = request.headers.get("X-DK7-CSRF") || "";
   return Boolean(cookieToken && headerToken && cookieToken.length === headerToken.length && cookieToken === headerToken && request.headers.get("Origin") === ORIGIN);
 }
+function escapeHtml(s){return String(s||"").replace(/[&<>\"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'\"':"&quot;","'":"&#39;"}[c]));}
+function notificationHref(s){s=String(s||"");return s.startsWith("/")&&!s.startsWith("//")&&!s.includes("\\")?s.slice(0,300):"/hub/dashboard/notifications/";}
+async function notifyUser(env,id,type,title,message,href="/hub/dashboard/notifications/"){try{const u=await env.DB.prepare("SELECT email,email_notifications,account_status FROM users WHERE id=?").bind(id).first();if(!u||u.account_status!=="active")return;href=notificationHref(href);await env.DB.prepare("INSERT INTO notifications(id,user_id,type,title,message,href) VALUES(?,?,?,?,?,?)").bind(crypto.randomUUID(),id,cleanText(type,40),cleanText(title,120),cleanText(message,500),href).run();if(!u.email_notifications||!env.RESEND_API_KEY||!env.RESEND_FROM)return;const resp=await fetch("https://api.resend.com/emails",{method:"POST",headers:{authorization:"Bearer "+env.RESEND_API_KEY,"content-type":"application/json"},body:JSON.stringify({from:env.RESEND_FROM,to:[u.email],subject:"DK7 Hub · "+cleanText(title,100),html:"<div style='font-family:Arial,sans-serif'><h2>DK7 Hub</h2><h3>"+escapeHtml(title)+"</h3><p>"+escapeHtml(message)+"</p><p><a href='"+ORIGIN+href+"'>Open dashboard</a></p></div>"})});if(!resp.ok)console.error("notification_email_failed",resp.status);}catch(e){console.error("notification_failed",String(e).slice(0,160));}}
+async function loginHistory(env,user){const q=await env.DB.prepare("SELECT provider,user_agent,created_at FROM auth_login_events WHERE user_id=? ORDER BY created_at DESC LIMIT 20").bind(user.id).all();return json({ok:true,data:q.results||[]});}
+async function notificationList(env,user){const q=await env.DB.prepare("SELECT id,type,title,message,href,created_at,read_at FROM notifications WHERE user_id=? ORDER BY created_at DESC LIMIT 50").bind(user.id).all();return json({ok:true,data:q.results||[]});}
+async function notificationSettings(request,env,user){if(request.method==="GET")return json({ok:true,email_notifications:Boolean(user.email_notifications)});if(!await requireCsrf(request))return json({error:"CSRF check failed."},403);const d=await bodyJson(request,1000),on=d.email_notifications===true;await env.DB.prepare("UPDATE users SET email_notifications=? WHERE id=?").bind(on?1:0,user.id).run();return json({ok:true,email_notifications:on});}
 function usernameFrom(email) {
   const base = (email.split("@")[0] || "creator").toLowerCase().replace(/[^a-z0-9_]/g, "").slice(0, 18) || "creator";
   return base + "_" + randomHex(3);
@@ -128,8 +136,8 @@ async function upsertVerifiedUser(env, email, name, provider, subject) {
   await env.DB.prepare("INSERT INTO auth_identities(id,user_id,provider,provider_subject,verified_at) VALUES(?,?,?,?,datetime('now'))").bind(crypto.randomUUID(),userId,provider,subject).run();
   return userId;
 }
-async function finishLogin(env, userId) {
-  const session = await createSession(env, userId);
+async function finishLogin(env, userId, provider, userAgent = "") {
+  const session = await createSession(env, userId, provider, userAgent);
   return redirect(ORIGIN + "/hub/dashboard/", [
     cookie(COOKIE, session.raw, SESSION_SECONDS, true, "/"),
     cookie("dk7_csrf", session.csrf, SESSION_SECONDS, false, "/")
@@ -189,7 +197,7 @@ async function googleCallback(request, env) {
     return redirect(ORIGIN + "/hub/login/?error=google_claims", clear);
   }
   const userId = await upsertVerifiedUser(env, claims.email, claims.name || claims.email.split("@")[0], "google", claims.sub);
-  const response = await finishLogin(env, userId);
+  const response = await finishLogin(env, userId, "google", request.headers.get("User-Agent") || "");
   for (const c of clear) response.headers.append("set-cookie", c);
   return response;
 }
@@ -222,7 +230,7 @@ async function magicVerify(request, env) {
   const challenge = await env.DB.prepare("UPDATE auth_challenges SET consumed_at=datetime('now') WHERE token_hash=? AND consumed_at IS NULL AND expires_at>datetime('now') RETURNING email").bind(tokenHash).first();
   if (!challenge?.email) return redirect(ORIGIN + "/hub/login/?error=expired_link");
   const userId = await upsertVerifiedUser(env, challenge.email, challenge.email.split("@")[0], "email_magic_link", challenge.email);
-  return finishLogin(env, userId);
+  return finishLogin(env, userId, "email_magic_link", request.headers.get("User-Agent") || "");
 }
 async function logout(request, env) {
   const token = readCookie(request, COOKIE);
@@ -230,9 +238,9 @@ async function logout(request, env) {
   const response = json({ ok: true }); response.headers.append("set-cookie", cookie(COOKIE, "", 0)); response.headers.append("set-cookie", cookie("dk7_csrf", "", 0, false)); return response;
 }
 async function publicBlogs(env) {
-  const rows = await env.DB.prepare("SELECT b.slug,b.title,b.excerpt,b.body_md,b.published_at,u.username,u.display_name FROM blogs b JOIN users u ON u.id=b.author_id WHERE b.status='published' ORDER BY b.published_at DESC LIMIT 50").all();
-  return json({ ok: true, data: rows.results || [] });
+  const rows = await env.DB.prepare("SELECT b.slug,b.title,b.excerpt,b.body_md,b.published_at,u.username,u.display_name,(SELECT COUNT(*) FROM blog_likes l WHERE l.blog_id=b.id) AS like_count FROM blogs b JOIN users u ON u.id=b.author_id WHERE b.status='published' ORDER BY b.published_at DESC LIMIT 50").all();return json({ok:true,data:rows.results||[]});
 }
+async function blogLike(request,env,user,path){if(request.method!=="POST"||!await requireCsrf(request))return json({error:"CSRF check failed."},403);const m=path.match(/^\\/api\\/blogs\\/([a-z0-9-]+)\\/like$/);if(!m)return json({error:"Not found."},404);const b=await env.DB.prepare("SELECT id,author_id,title FROM blogs WHERE slug=? AND status='published'").bind(m[1]).first();if(!b)return json({error:"Article not found."},404);const old=await env.DB.prepare("SELECT 1 FROM blog_likes WHERE blog_id=? AND user_id=?").bind(b.id,user.id).first();if(old)await env.DB.prepare("DELETE FROM blog_likes WHERE blog_id=? AND user_id=?").bind(b.id,user.id).run();else{await env.DB.prepare("INSERT OR IGNORE INTO blog_likes(blog_id,user_id) VALUES(?,?)").bind(b.id,user.id).run();if(b.author_id!==user.id)await notifyUser(env,b.author_id,"blog_like","Your blog received a like","@"+user.username+" liked: "+b.title,"/hub/blog/");}const n=await env.DB.prepare("SELECT COUNT(*) AS count FROM blog_likes WHERE blog_id=?").bind(b.id).first();return json({ok:true,liked:!old,like_count:Number(n?.count||0)});}
 async function createBlog(request, env, user) {
   if (!await requireCsrf(request)) return json({ error: "CSRF check failed." }, 403);
   const data = await bodyJson(request, 30000);
@@ -261,6 +269,7 @@ async function conversations(request, env, user, path) {
     const conv = await env.DB.prepare("SELECT id,status FROM conversations WHERE requester_id=? AND recipient_id=?").bind(user.id,target.id).first();
     if (conv.status === "blocked" || conv.status === "closed") return json({ error: "Conversation is unavailable." }, 403);
     await env.DB.prepare("INSERT INTO direct_messages(id,conversation_id,sender_id,body) VALUES(?,?,?,?)").bind(crypto.randomUUID(),conv.id,user.id,body).run();
+    await notifyUser(env,target.id,"message_request","New collaboration request","@"+user.username+" sent you a collaboration request.","/hub/dashboard/messages/");
     return json({ ok: true, conversation_id: conv.id, status: conv.status }, 201);
   }
   const match = path.match(/^\/api\/conversations\/([a-f0-9-]+)\/(accept|messages|block)$/);
@@ -283,6 +292,7 @@ async function conversations(request, env, user, path) {
     if (!body) return json({ error: "Message cannot be empty." }, 400);
     await env.DB.prepare("INSERT INTO direct_messages(id,conversation_id,sender_id,body) VALUES(?,?,?,?)").bind(crypto.randomUUID(),id,user.id,body).run();
     await env.DB.prepare("UPDATE conversations SET updated_at=datetime('now') WHERE id=?").bind(id).run();
+    const recipientId=conv.requester_id===user.id?conv.recipient_id:conv.requester_id;await notifyUser(env,recipientId,"direct_message","New direct message","@"+user.username+" sent you a message.","/hub/dashboard/messages/");
     return json({ ok: true }, 201);
   }
   if (action === "block" && request.method === "POST") {
@@ -323,8 +333,9 @@ async function reviewApp(request,env,user,path){
   const m=path.match(/^\/api\/admin\/apps\/([a-f0-9-]+)\/review$/);if(!m)return json({error:"Not found."},404);
   const data=await bodyJson(request,1000),decision=data.decision;
   if(!["approved","rejected"].includes(decision))return json({error:"Choose approved or rejected."},400);
-  const row=await env.DB.prepare("SELECT id FROM apps WHERE id=?").bind(m[1]).first();if(!row)return json({error:"Project not found."},404);
+  const row=await env.DB.prepare("SELECT id,owner_id,name FROM apps WHERE id=?").bind(m[1]).first();if(!row)return json({error:"Project not found."},404);
   await env.DB.prepare("UPDATE apps SET review_status=?,status=CASE WHEN ?='approved' THEN 'published' ELSE 'draft' END,updated_at=datetime('now') WHERE id=?").bind(decision,decision,m[1]).run();
+  await notifyUser(env,row.owner_id,decision+"_project",decision==="approved"?"Your project was approved":"Your project was not approved",row.name+" review status: "+decision+".","/hub/dashboard/publish/");
   await env.DB.prepare("INSERT INTO audit_events(id,actor_user_id,event_type,target_type,target_id,details_json) VALUES(?,?,?,?,?,?)").bind(crypto.randomUUID(),user.id,"app_reviewed","app",m[1],JSON.stringify({decision})).run();
   return json({ok:true,decision});
 }
@@ -364,7 +375,7 @@ async function communityAction(request,env,user,path){
   if(action==="like"&&request.method==="POST"){
     const existing=await env.DB.prepare("SELECT 1 FROM community_likes WHERE post_id=? AND user_id=?").bind(id,user.id).first();
     if(existing)await env.DB.prepare("DELETE FROM community_likes WHERE post_id=? AND user_id=?").bind(id,user.id).run();
-    else await env.DB.prepare("INSERT OR IGNORE INTO community_likes(post_id,user_id) VALUES(?,?)").bind(id,user.id).run();
+    else {await env.DB.prepare("INSERT OR IGNORE INTO community_likes(post_id,user_id) VALUES(?,?)").bind(id,user.id).run();const owner=await env.DB.prepare("SELECT author_id,body FROM community_posts WHERE id=?").bind(id).first();if(owner&&owner.author_id!==user.id)await notifyUser(env,owner.author_id,"community_like","Your post got a like","@"+user.username+" liked your community post.","/hub/community/");}
     const count=await env.DB.prepare("SELECT COUNT(*) AS count FROM community_likes WHERE post_id=?").bind(id).first();
     return json({ok:true,liked:!existing,like_count:Number(count?.count||0)});
   }
@@ -378,6 +389,7 @@ async function communityAction(request,env,user,path){
     if(body.length<1)return json({error:"Comment cannot be empty."},400);
     const commentId=crypto.randomUUID();
     await env.DB.prepare("INSERT INTO community_comments(id,post_id,author_id,body) VALUES(?,?,?,?)").bind(commentId,id,user.id,body).run();
+    const owner=await env.DB.prepare("SELECT author_id FROM community_posts WHERE id=?").bind(id).first();if(owner&&owner.author_id!==user.id)await notifyUser(env,owner.author_id,"community_comment","New comment on your post","@"+user.username+" commented: "+body.slice(0,150),"/hub/community/");
     return json({ok:true,id:commentId},201);
   }
   return json({error:"Method not allowed."},405);
@@ -435,6 +447,10 @@ export default {
    }
    if (path === "/api/blogs" && request.method === "GET") return cors(await publicBlogs(env),request);
    const user = await currentUser(request,env);
+    if(path==="/api/auth/login-history"&&request.method==="GET"){if(!user)return cors(json({error:"Sign in required."},401),request);return cors(await loginHistory(env,user),request);}
+    if(path==="/api/me/notification-settings"&&(request.method==="GET"||request.method==="PATCH")){if(!user)return cors(json({error:"Sign in required."},401),request);return cors(await notificationSettings(request,env,user),request);}
+    if(path==="/api/notifications"&&request.method==="GET"){if(!user)return cors(json({error:"Sign in required."},401),request);return cors(await notificationList(env,user),request);}
+    if(path.startsWith("/api/blogs/")&&path.endsWith("/like")){if(!user)return cors(json({error:"Sign in to like blogs."},401),request);return cors(await blogLike(request,env,user,path),request);}
    if (path === "/api/community/posts" && request.method === "GET") return cors(await communityFeed(env,user),request);
    if (path === "/api/community/posts" && request.method === "POST") {
     if (!user) return cors(json({error:"Sign in to share a post."},401),request);
