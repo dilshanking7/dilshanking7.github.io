@@ -1,0 +1,11 @@
+{
+  "name": "dk7-hub-static",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Static DK7 Hub frontend and Cloudflare Worker source checks",
+  "scripts": {
+    "check:syntax": "node --check hub/backend/worker.js && node --check hub/frontend/app.js && node --check .github/scripts/dk7-hub-smoke.mjs",
+    "check:builder": "node .github/scripts/dk7-hub-converter-check.mjs"
+  }
+}
