@@ -9,7 +9,9 @@ DK7 Hub is the public discovery and creator platform inside the portfolio reposi
 - A built-in Memory Match browser game can be played without login.
 - Guest best score is saved in local browser storage on that device only.
 - Public project links are open to visitors. Approved downloadable files will also be public without login.
-- Creator registration, publishing, file uploads, APK/EXE downloads and cloud-synced game history are not enabled yet.
+- Google/email sign-in code and blog draft/publish API are deployed; provider credentials still need configuration before sign-in works.
+- App/game binary uploads and public package downloads remain disabled until private storage and file review are ready.
+- Guest game history is local to the current browser; account-synced game progress is not connected yet.
 
 ## Current catalogue
 
@@ -30,9 +32,9 @@ The Worker now uses the native JavaScript runtime with D1. The pinned Wrangler w
 1. In GitHub repository **Settings → Secrets and variables → Actions**, confirm a repository secret named CLOUDFLARE_API_TOKEN exists.
 2. The token must have Workers Scripts: Edit and D1: Read on the account that owns dk7-db.
 3. Never paste the token into chat or commit it into the repository.
-4. Open GitHub **Actions → Deploy DK7 Hub Rust API**.
+4. Open GitHub **Actions → Deploy DK7 Hub API**.
 5. Choose the main branch and click **Run workflow**.
-6. Confirm the Rust build, deployment and **Verify deployed API and security boundaries** steps all pass.
+6. Confirm JavaScript validation, deployment and **Verify deployed API and security boundaries** steps all pass.
 7. If it fails, share only the failed step's error text, with all secrets hidden.
 
 The workflow checks the health and profile endpoints, D1 connectivity, anonymous session lookup, origin rejection, unauthenticated publishing rejection, credentialed CORS and security headers. A successful deployment is not assumed until this workflow is green.
@@ -41,14 +43,14 @@ The workflow checks the health and profile endpoints, D1 connectivity, anonymous
 
 Migration `0002_creator_security_foundation.sql` has been applied to D1. It adds tables for identity providers, one-time auth challenges, hashed sessions, rate-limit buckets, upload quarantine metadata, moderated download assets, game progress and audit events. User rows now have email verification and account status fields.
 
-These are database foundations only. The Worker now implements Google OAuth, email magic links, Turnstile verification, secure sessions, logout, blog drafts/publishing and developer conversation APIs. Provider credentials and the Turnstile widget still need to be configured before real sign-in can work. See [AUTH_SETUP.md](./AUTH_SETUP.md). Do not advertise account creation as available until real provider sign-in passes live tests.
+The Worker implements Google OAuth, email magic links, Turnstile verification, secure sessions, logout, blog drafts/publishing and developer conversation APIs. Provider credentials and the Turnstile widget still need to be configured before real sign-in can work. See [AUTH_SETUP.md](./AUTH_SETUP.md). Do not advertise account creation as available until real provider sign-in passes live tests.
 
 Implemented account flow:
-- Cloudflare Turnstile verified server-side for signup/login and other abuse-sensitive actions.
-- Email magic-link verification (or a vetted OAuth provider); no plaintext password storage.
-- Short-lived, hashed, revocable sessions in Secure, HttpOnly, SameSite cookies.
-- CSRF protection, strict origin checks, per-email and per-IP-derived rate limits, resend cooldowns and audit events.
-- Suspended accounts cannot publish or upload; role checks happen server-side on every write.
+- Cloudflare Turnstile is verified server-side on email sign-in requests.
+- Google OAuth uses state and PKCE; email magic links are single-use and expire after 10 minutes.
+- Short-lived, hashed, revocable sessions use Secure, HttpOnly, SameSite cookies.
+- Mutations require exact Origin and a double-submit CSRF token.
+- Sign-in and messaging requests use IP-derived rate limits; per-email limits, session rotation and admin moderation remain to be added.
 
 A CAPTCHA alone cannot stop every bot or a determined attacker. Server-side validation, rate limiting, email verification and authorization are all required.
 
@@ -62,7 +64,7 @@ Public approved downloads will not require a visitor account. Publishing and man
 
 - Guest play is open.
 - Guest score/history is currently stored locally in that browser.
-- An account will allow game progress to sync across devices after login is implemented.
+- Cross-device progress sync remains a future integration.
 - Submitted games will run on a separate origin in a restrictive sandboxed iframe, never in the Hub page's origin.
 
 ## Product roadmap
@@ -71,4 +73,4 @@ See [ROADMAP.md](./ROADMAP.md) for phases, security release gates and the next i
 
 ## Community messaging
 
-D1 now includes conversations, direct messages, user blocks and content reports. The Worker supports message requests, accept, send, read and block endpoints. A complete messaging interface, report-review dashboard and message rate limits remain release tasks.
+D1 now includes conversations, direct messages, user blocks and content reports. The Worker supports message requests, accept, send, read and block endpoints. A messaging inbox and chat interface are now present in the creator dashboard. Report-review dashboard and stronger abuse/moderation tooling remain release tasks.
