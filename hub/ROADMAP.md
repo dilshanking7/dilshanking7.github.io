@@ -105,3 +105,7 @@ Provider credentials are present in the Cloudflare Worker and the automated depl
 - [ ] Add user-facing download history and project release management.
 
 The generated Android ZIP is source code only. It is not a signed APK and does not automatically publish a binary. Keep binary uploads/downloads disabled until the release pipeline and quarantine controls pass their release gates.
+
+- [x] Add sandboxed browser Code Studio with HTML/CSS/JavaScript editing, local drafts and project ZIP export.
+- [x] Deploy latest Worker source directly through Cloudflare content upload; latest deployment is at 100% traffic and all existing Worker bindings/secrets remain present.
+- [ ] Complete external browser E2E checks after GitHub Pages finishes publishing the latest static pages.
