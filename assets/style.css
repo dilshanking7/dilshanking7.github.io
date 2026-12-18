@@ -846,3 +846,79 @@ html.home-ready .home-page>.footer{animation:pageSettle .7s ease .25s both!impor
 .home-page .liquid-loader.done{pointer-events:none!important}
 @keyframes bucketStageIn{from{opacity:0;transform:translateY(30px) scale(.88)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes bucketCatch{to{transform:rotate(-3deg) translateY(-5px)}}
+
+
+/* ===== Final navigation correction: fixed, single-line, crisp ===== */
+body>.nav{
+  position:fixed!important;top:0!important;left:0!important;right:0!important;
+  z-index:10000!important;width:100%!important;min-height:68px!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  gap:0!important;padding:8px 0!important;margin:0!important;
+  border:0!important;border-bottom:1px solid rgba(58,35,57,.12)!important;
+  border-radius:0!important;background:rgba(255,250,253,.99)!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  box-shadow:0 5px 18px rgba(49,27,48,.07)!important;
+  transform:none!important;filter:none!important;
+}
+body>.nav .brand{
+  position:absolute!important;left:clamp(12px,2.2vw,34px)!important;
+  top:50%!important;transform:translateY(-50%)!important;
+  white-space:nowrap!important;flex-shrink:0!important;
+}
+body>.nav .nav-links{
+  position:static!important;left:auto!important;right:auto!important;top:auto!important;
+  transform:none!important;display:flex!important;flex-direction:row!important;
+  align-items:center!important;justify-content:center!important;
+  gap:0!important;width:auto!important;max-width:calc(100vw - 310px)!important;
+  overflow:visible!important;white-space:nowrap!important;flex-wrap:nowrap!important;
+  padding:0!important;margin:0 auto!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+body>.nav .nav-links a{
+  flex:0 0 auto!important;white-space:nowrap!important;
+  font-size:clamp(8px,.72vw,10.5px)!important;
+  line-height:1.2!important;letter-spacing:-.015em!important;
+  padding:8px clamp(2px,.32vw,5px)!important;border-radius:7px!important;
+}
+body>.nav .nav-cta{
+  position:absolute!important;right:clamp(12px,2.2vw,34px)!important;
+  top:50%!important;transform:translateY(-50%)!important;
+  white-space:nowrap!important;margin:0!important;
+  font-size:10px!important;padding:9px 12px!important;
+}
+body>.nav .nav-toggle{display:none!important}
+html.home-ready body>.nav{animation:none!important;opacity:1!important}
+@media(min-width:901px) and (max-width:1120px){
+  body>.nav .brand{left:10px!important}
+  body>.nav .brand-logo{width:30px!important;height:30px!important}
+  body>.nav .brand{font-size:13px!important;gap:6px!important}
+  body>.nav .nav-links{max-width:calc(100vw - 230px)!important}
+  body>.nav .nav-links a{font-size:8.5px!important;padding:7px 2px!important}
+  body>.nav .nav-cta{right:8px!important;font-size:8px!important;padding:8px 7px!important}
+}
+@media(max-width:900px){
+  body>.nav{
+    min-height:60px!important;height:60px!important;
+    justify-content:space-between!important;padding:7px 14px!important;
+  }
+  body>.nav .brand{position:static!important;transform:none!important;font-size:14px!important}
+  body>.nav .brand-logo{width:32px!important;height:32px!important}
+  body>.nav .nav-cta{display:none!important}
+  body>.nav .nav-toggle{
+    display:flex!important;position:static!important;transform:none!important;
+    width:42px!important;height:42px!important;flex-shrink:0!important;
+  }
+  body>.nav .nav-links{
+    position:fixed!important;top:60px!important;left:10px!important;right:10px!important;
+    display:none!important;flex-direction:column!important;align-items:stretch!important;
+    gap:3px!important;width:auto!important;max-width:none!important;max-height:calc(100dvh - 75px)!important;
+    overflow:auto!important;white-space:normal!important;flex-wrap:nowrap!important;
+    padding:12px!important;margin:0!important;border:1px solid rgba(58,35,57,.12)!important;
+    border-radius:18px!important;background:#fffafd!important;
+    box-shadow:0 14px 35px rgba(49,27,48,.14)!important;
+  }
+  body>.nav .nav-links.open{display:flex!important}
+  body>.nav .nav-links a{font-size:14px!important;padding:10px 12px!important}
+}
+@media(prefers-reduced-motion:reduce){body>.nav,body>.nav *{transition:none!important}}
