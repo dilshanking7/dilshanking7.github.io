@@ -27,15 +27,15 @@ if(sourceMascot&&finePointer&&!reduce){
   var pointer=document.createElement('div');pointer.className='dk7-pointer';pointer.setAttribute('aria-hidden','true');
   pointer.innerHTML='<svg viewBox="0 0 40 48" role="presentation"><defs><linearGradient id="dk7Blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".22" stop-color="#b9f1ff"/><stop offset=".58" stop-color="#48c7f4"/><stop offset="1" stop-color="#0879c7"/></linearGradient><linearGradient id="dk7Edge" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#126aa9"/></linearGradient></defs><path d="M4 3 Q2 1 2 6 L2 37 Q2 42 6 38 L12 32 L19 44 Q21 48 25 45 L30 42 Q33 40 30 36 L24 26 L34 22 Q39 20 34 17 Z" fill="url(#dk7Blue)" stroke="url(#dk7Edge)" stroke-width="1.5"/><path d="M6 7 Q5 5 7 7 L28 18 Q31 20 27 21 L18 24 L9 32 Q7 34 7 30 Z" fill="#ffffff" opacity=".58"/><path d="M17 30 L23 41 Q24 43 26 41 L27 40" fill="none" stroke="#ffffff" stroke-opacity=".78" stroke-width="1.4" stroke-linecap="round"/></svg>';
 document.body.appendChild(pointer);
-var px=innerWidth*.72,py=innerHeight*.42,tx=px,ty=py,vx=0,vy=0,raf=0,faceX=0,faceY=0;
+var px=innerWidth*.72,py=innerHeight*.42,tx=px,ty=py,vx=0,vy=0,raf=0,scrollSpin=0,lastScroll=scrollY;addEventListener('scroll',function(){scrollSpin+=Math.min(55,Math.abs(scrollY-lastScroll)*.85);lastScroll=scrollY},{passive:true});
 function move(e){tx=e.clientX;ty=e.clientY;pointer.classList.add('is-visible')}
 document.addEventListener('pointermove',move,{passive:true});
 document.addEventListener('pointerdown',function(){pointer.classList.add('is-pressing')});
 document.addEventListener('pointerup',function(){pointer.classList.remove('is-pressing')});
 function animateFollower(){
   var dx=tx-px,dy=ty-py;vx=(vx+dx*.105)*.76;vy=(vy+dy*.105)*.76;px+=vx;py+=vy;
-  var angle=Math.max(-18,Math.min(18,Math.atan2(vy,vx)*180/Math.PI));
-  follower.style.transform='translate3d('+(px-120)+'px,'+(py-135)+'px,0) rotate('+angle*.18+'deg) scale(.72)';
+  var angle=Math.max(-18,Math.min(18,Math.atan2(vy,vx)*180/Math.PI));scrollSpin*=.91;
+  follower.style.transform='translate3d('+(px-120)+'px,'+(py-135)+'px,0) rotate('+(angle*.18+scrollSpin)+'deg) scale(.72)';
   var mx=Math.max(-1,Math.min(1,dx/180)),my=Math.max(-1,Math.min(1,dy/180));
   mascotCopy.style.transform='translate(-50%,-50%) rotateX('+(-my*12)+'deg) rotateY('+(mx*18)+'deg) scale('+(1+Math.min(.05,Math.hypot(dx,dy)/1800))+')';
   mascotCopy.querySelector('.mascot-face').style.transform='translateZ(46px) translate('+(-mx*5)+'px,'+(-my*4)+'px)';
