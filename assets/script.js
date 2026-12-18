@@ -1,10 +1,11 @@
 // Jelly World — accessible, lightweight portfolio interactions
 (function(){'use strict';
 document.documentElement.classList.remove('no-js');
+if(document.querySelector('.home-page'))document.documentElement.classList.add('home-assembling');
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.querySelectorAll('.year').forEach(function(e){e.textContent=new Date().getFullYear()});
 var loader=document.createElement('div');loader.className='liquid-loader';loader.setAttribute('aria-hidden','true');loader.innerHTML='<div class="loader-jelly"></div><span class="loader-caption">HELLO, HUMAN</span>';document.body.appendChild(loader);
-var done=false;function hide(){if(done)return;done=true;loader.classList.add('done');setTimeout(function(){loader.remove()},800)}if(document.readyState==='complete')setTimeout(hide,300);else addEventListener('load',function(){setTimeout(hide,300)},{once:true});setTimeout(hide,5000);
+var done=false;function hide(){if(done)return;done=true;if(document.querySelector('.home-page'))document.documentElement.classList.add('home-ready');loader.classList.add('done');setTimeout(function(){loader.remove()},800)}if(document.readyState==='complete')setTimeout(hide,300);else addEventListener('load',function(){setTimeout(hide,300)},{once:true});setTimeout(hide,5000);
 var bar=document.createElement('div');bar.className='scroll-progress';bar.setAttribute('aria-hidden','true');document.body.appendChild(bar);
 function update(){var max=document.documentElement.scrollHeight-innerHeight;bar.style.width=(max>0?Math.min(100,scrollY/max*100):0)+'%'}addEventListener('scroll',update,{passive:true});update();
 var toggle=document.getElementById('navToggle'),links=document.getElementById('navLinks');if(toggle&&links){toggle.addEventListener('click',function(){var open=links.classList.toggle('open');toggle.classList.toggle('open',open);toggle.setAttribute('aria-expanded',String(open))});links.addEventListener('click',function(e){if(e.target.closest('a')){links.classList.remove('open');toggle.classList.remove('open');toggle.setAttribute('aria-expanded','false')}});addEventListener('resize',function(){if(innerWidth>900){links.classList.remove('open');toggle.classList.remove('open');toggle.setAttribute('aria-expanded','false')}})}
