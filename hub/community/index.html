@@ -25,7 +25,7 @@ textarea,input{width:100%;border:1px solid #dfe5f0;border-radius:13px;padding:13
 <script>
 (()=>{const API="https://dk7-hub-api.dropping-ai.workers.dev";let csrf=null,me=null;
 const el=id=>document.getElementById(id);
-async function req(path,method="GET",data){const r=await fetch(API+path,{method,credentials:"include",headers:{"Accept":"application/json",...(data?{"Content-Type":"application/json","X-DK7-CSRF":csrf||""}:{})},body:data?JSON.stringify(data):undefined});const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||"Request failed");return d}
+async function req(path,method="GET",data){const r=await fetch(API+path,{method,credentials:"include",headers:{"Accept":"application/json","X-DK7-CSRF":csrf||"",...(data?{"Content-Type":"application/json"}:{})},body:data?JSON.stringify(data):undefined});const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||"Request failed");return d}
 function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function ago(v){const t=Date.parse(v);if(!t)return "";const n=Math.max(1,Math.floor((Date.now()-t)/60000));return n<60?n+"m ago":n<1440?Math.floor(n/60)+"h ago":Math.floor(n/1440)+"d ago"}
 async function load(){const d=await req("/api/community/posts");el("feed").replaceChildren();if(!d.data?.length){el("feed").innerHTML='<div class="card muted">No posts yet. Be the first developer to share a project.</div>';return}
