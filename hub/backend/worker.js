@@ -489,7 +489,7 @@ export default {
     if (!user) return cors(json({error:"Sign in required."},401),request);
     return cors(await reviewApp(request,env,user,path),request);
    }
-   if (path === "/api/games" || path === "/api/uploads") return cors(json({error:"Game bundles and file uploads remain disabled until private quarantine storage and malware review are configured."},503),request);
+   if ((path === "/api/games" && request.method !== "GET") || path === "/api/uploads") return cors(json({error:"Game bundle uploads and file uploads remain disabled until private quarantine storage and malware review are configured."},503),request);
    if (path === "/api/projects" && request.method === "GET") {
     const rows = await env.DB.prepare("SELECT id,slug,name,tagline,description,category,source_url,demo_url,status,created_at FROM apps WHERE status='published' AND visibility='public' AND review_status='approved' ORDER BY created_at DESC LIMIT 100").all();
     return cors(json({ok:true,collection:"projects",count:rows.results.length,data:rows.results}),request);
