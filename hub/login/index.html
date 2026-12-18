@@ -17,7 +17,7 @@
  const params=new URLSearchParams(location.search);
  if(params.has("error")){
   const reason=params.get("error");
-  const messages={google_not_configured:"Google sign-in is not connected yet. The Hub administrator must add the Google OAuth Client ID and Client Secret in Cloudflare.",oauth_state:"Google sign-in expired or could not be verified. Please try again.",google_exchange:"Google did not accept the sign-in exchange. Check OAuth client ID, secret and callback URL.",google_token:"Google did not return an identity token.",google_verify:"Google identity verification failed.",google_claims:"Google account details could not be verified.",invalid_link:"This sign-in link is invalid.",expired_link:"This sign-in link has expired or has already been used."};
+  const messages={google_not_configured:"Google sign-in is not connected yet. The Hub administrator must add the Google OAuth Client ID and Client Secret in Cloudflare.",oauth_state:"Google sign-in expired or could not be verified. Please try again.",google_exchange:"Google token exchange failed ("+(params.get("reason")||"unknown")+"). Check the matching OAuth Client ID/Secret and exact callback URL.",google_token:"Google did not return an identity token.",google_verify:"Google identity verification failed.",google_claims:"Google account details could not be verified.",invalid_link:"This sign-in link is invalid.",expired_link:"This sign-in link has expired or has already been used."};
   show(messages[reason]||"Sign-in could not be completed. Please try again.",true);
  }
  if(params.has("verify")) location.replace(api+"/api/auth/email/verify?token="+encodeURIComponent(params.get("verify")));
