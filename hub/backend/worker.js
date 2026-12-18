@@ -444,8 +444,20 @@ export default {
     if (!user) return cors(json({error:"Sign in to like or comment."},401),request);
     return cors(await communityAction(request,env,user,path),request);
    }
+   if (path === "/api/me/profile" && request.method === "GET") {
+    if (!user) return cors(json({error:"Sign in required."},401),request);
+    return cors(json({ok:true,profile:{username:user.username,display_name:user.display_name,bio:user.bio||"",email:user.email,role:user.role}}),request);
+   }
+   if (path === "/api/me/profile" && request.method === "PATCH") {
+    if (!user) return cors(json({error:"Sign in required."},401),request);
+    if (!await requireCsrf(request)) return cors(json({error:"CSRF check failed."},403),request);
+    const data=await bodyJson(request,3000),displayName=cleanText(data.display_name,80),bio=cleanText(data.bio,280);
+    if(displayName.length<2)return cors(json({error:"Display name must be at least 2 characters."},400),request);
+    await env.DB.prepare("UPDATE users SET display_name=?,bio=?,updated_at=datetime('now') WHERE id=?").bind(displayName,bio,user.id).run();
+    return cors(json({ok:true,profile:{username:user.username,display_name:displayName,bio}}),request);
+   }
    if (path === "/api/analytics/summary" && request.method === "GET") {
-    if (!user || user.username !== "dilshanking7") return cors(json({error:"Owner access required."},403),request);
+    if (!user || user.role !== "admin") return cors(json({error:"Admin access required."},403),request);
     return cors(await analyticsSummary(env),request);
    }
    if (path === "/api/blogs" && request.method === "POST") {
