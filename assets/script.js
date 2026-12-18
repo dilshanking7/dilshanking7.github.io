@@ -20,6 +20,10 @@ var stack=document.getElementById('stack'),dots=document.getElementById('stackDo
 var video=document.querySelector('video');if(video){video.preload='metadata';if(!reduce){var play=function(){var p=video.play();if(p&&p.catch)p.catch(function(){})};if(video.readyState>=2)play();else video.addEventListener('canplay',play,{once:true})}}
 
 /* Friendly mascots stay independent from the user's cursor. */
+/* Shared mascot source and pointer capability (native cursor remains visible). */
+var sourceMascot=document.querySelector('.hero-art .mascot');
+var finePointer=matchMedia('(hover:hover) and (pointer:fine)').matches;
+
 /* Underwater bottom scenes, bubbles and pastel mini-mascot split */
 var underwaterSections=[].slice.call(document.querySelectorAll('.story-section.blue,.story-section.peach'));
 underwaterSections.forEach(function(section){section.classList.add('underwater-zone');for(var b=0;b<9;b++){var bubble=document.createElement('i');bubble.className='water-bubble';bubble.style.setProperty('--left',(6+b*10)+'%');bubble.style.setProperty('--size',(10+(b%4)*8)+'px');bubble.style.setProperty('--duration',(10+(b%5)*2)+'s');bubble.style.setProperty('--delay',(-b*1.7)+'s');section.appendChild(bubble)}});
@@ -40,11 +44,25 @@ if(finePointer&&!reduce){var lens=document.createElement('div');lens.className='
 function splitHeading(el){if(el.dataset.kinetic==='1')return;el.dataset.kinetic='1';var walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),nodes=[],n;while(n=walker.nextNode())nodes.push(n);nodes.forEach(function(node){var frag=document.createDocumentFragment();Array.from(node.nodeValue).forEach(function(ch){var span=document.createElement('span');span.className='kinetic-char';span.textContent=ch;frag.appendChild(span)});node.parentNode.replaceChild(frag,node)})}
 document.querySelectorAll('.hero h1,.story-title,.section-head h2').forEach(splitHeading);
 
-/* A friendly buddy appears beside each story and swings along with its text. */
-var buddySource=document.querySelector('.hero-art .mascot');
-if(buddySource){document.querySelectorAll('.story-section').forEach(function(section,index){var buddy=document.createElement('div');buddy.className='story-buddy';buddy.setAttribute('aria-hidden','true');buddy.appendChild(buddySource.cloneNode(true));section.appendChild(buddy);buddy.style.setProperty('--buddy-delay',(-index*.35)+'s')});}
-function updateScrollPlay(){var vh=innerHeight;document.querySelectorAll('.story-buddy').forEach(function(buddy){var section=buddy.parentElement,r=section.getBoundingClientRect(),progress=Math.max(0,Math.min(1,(vh-r.top)/(vh+r.height)));buddy.style.setProperty('--buddy-swing',(Math.sin(progress*Math.PI*2)*9)+'deg');buddy.style.setProperty('--buddy-drop',(progress*34)+'px');buddy.classList.toggle('buddy-active',r.bottom>0&&r.top<vh)});}
+/* Taddy grabs each story heading, dangles below it and bounces as the page scrolls. */
+if(sourceMascot){
+ document.querySelectorAll('.story-section').forEach(function(section,index){
+  var title=section.querySelector('.story-title');if(!title)return;
+  var buddy=document.createElement('div');buddy.className='story-buddy';buddy.setAttribute('aria-hidden','true');
+  var rope=document.createElement('span');rope.className='buddy-rope';
+  var hands=document.createElement('span');hands.className='buddy-grip';
+  buddy.appendChild(rope);buddy.appendChild(hands);buddy.appendChild(sourceMascot.cloneNode(true));section.appendChild(buddy);
+  buddy.style.setProperty('--buddy-delay',(-index*.32)+'s');
+ });
+}
+var buddyLastScroll=scrollY,buddyVelocity=0,buddySoundReady=false,buddyAudio=null;
+function buddySound(){if(reduce)return;try{buddyAudio=buddyAudio||new(window.AudioContext||window.webkitAudioContext)();if(buddyAudio.state==='suspended')buddyAudio.resume();var o=buddyAudio.createOscillator(),g=buddyAudio.createGain();o.type='sine';o.frequency.setValueAtTime(620,buddyAudio.currentTime);o.frequency.exponentialRampToValueAtTime(880,buddyAudio.currentTime+.09);o.frequency.exponentialRampToValueAtTime(520,buddyAudio.currentTime+.2);g.gain.setValueAtTime(.0001,buddyAudio.currentTime);g.gain.exponentialRampToValueAtTime(.035,buddyAudio.currentTime+.035);g.gain.exponentialRampToValueAtTime(.0001,buddyAudio.currentTime+.24);o.connect(g);g.connect(buddyAudio.destination);o.start();o.stop(buddyAudio.currentTime+.25)}catch(_){}}
+function updateScrollPlay(){var vh=innerHeight,delta=scrollY-buddyLastScroll;buddyLastScroll=scrollY;buddyVelocity=Math.max(-24,Math.min(24,delta));document.querySelectorAll('.story-buddy').forEach(function(buddy){var section=buddy.parentElement,title=section.querySelector('.story-title'),r=section.getBoundingClientRect(),tr=title.getBoundingClientRect(),progress=Math.max(0,Math.min(1,(vh-r.top)/(vh+r.height)));var pull=Math.max(0,Math.min(1,(vh-r.top)/(vh*.72)));buddy.style.setProperty('--buddy-pull',(pull*42)+'px');buddy.style.setProperty('--buddy-swing',(Math.sin(progress*9)*11+buddyVelocity*.65)+'deg');buddy.style.setProperty('--buddy-bounce',(Math.abs(buddyVelocity)*.7)+'px');buddy.style.setProperty('--buddy-x',Math.max(0,Math.min(innerWidth-210,tr.right-150))+'px');buddy.classList.toggle('buddy-active',r.bottom>80&&r.top<vh-50)});}
 addEventListener('scroll',updateScrollPlay,{passive:true});addEventListener('resize',updateScrollPlay);updateScrollPlay();
+var lastBuddySound=0;addEventListener('scroll',function(){var now=Date.now();if(Math.abs(scrollY-buddyLastScroll)>90&&now-lastBuddySound>1400){lastBuddySound=now;buddySound()}},{passive:true});
+
+/* Taddy notices the pointer nearby, looks at it, waves and playfully hops in place. */
+if(finePointer&&sourceMascot&&!reduce){var mouseX=-999,mouseY=-999;document.addEventListener('pointermove',function(e){mouseX=e.clientX;mouseY=e.clientY;document.querySelectorAll('.story-buddy,.hero-art .mascot-scene').forEach(function(host){var rect=host.getBoundingClientRect(),cx=rect.left+rect.width/2,cy=rect.top+rect.height/2,near=Math.max(0,1-Math.hypot(mouseX-cx,mouseY-cy)/210);host.style.setProperty('--mouse-near',near.toFixed(2));host.style.setProperty('--look-x',Math.max(-8,Math.min(8,(mouseX-cx)/24))+'deg');host.style.setProperty('--look-y',Math.max(-6,Math.min(6,(mouseY-cy)/28))+'px');host.classList.toggle('mouse-play',near>.08)})},{passive:true});}
 
 /* Animated wallet-style photo viewer */
 var galleryImgs=[].slice.call(document.querySelectorAll('.ph img'));
