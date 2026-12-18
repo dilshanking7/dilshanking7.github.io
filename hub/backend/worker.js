@@ -229,7 +229,7 @@ async function createBlog(request, env, user) {
 async function conversations(request, env, user, path) {
   if (!await requireCsrf(request)) return json({ error: "CSRF check failed." }, 403);
   if (request.method === "GET") {
-    const rows = await env.DB.prepare("SELECT c.id,c.status,c.updated_at,CASE WHEN c.requester_id=? THEN u2.username ELSE u1.username END AS other_username,CASE WHEN c.requester_id=? THEN u2.display_name ELSE u1.display_name END AS other_name FROM conversations c JOIN users u1 ON u1.id=c.requester_id JOIN users u2 ON u2.id=c.recipient_id WHERE c.requester_id=? OR c.recipient_id=? ORDER BY c.updated_at DESC LIMIT 50").bind(user.id,user.id,user.id,user.id).all();
+    const rows = await env.DB.prepare("SELECT c.id,c.status,c.updated_at,CASE WHEN c.requester_id=? THEN u2.username ELSE u1.username END AS other_username,CASE WHEN c.requester_id=? THEN u2.display_name ELSE u1.display_name END AS other_name,CASE WHEN c.recipient_id=? THEN 1 ELSE 0 END AS can_accept FROM conversations c JOIN users u1 ON u1.id=c.requester_id JOIN users u2 ON u2.id=c.recipient_id WHERE c.requester_id=? OR c.recipient_id=? ORDER BY c.updated_at DESC LIMIT 50").bind(user.id,user.id,user.id,user.id,user.id).all();
     return json({ ok: true, data: rows.results || [] });
   }
   if (path === "/api/conversations" && request.method === "POST") {
