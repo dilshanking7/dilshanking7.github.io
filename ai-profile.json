@@ -1,20 +1,153 @@
 {
- "@context":"https://schema.org",
- "@type":"Person",
- "name":"Dilshan Ansari",
- "alternateName":["dilshanking7","DK7"],
- "url":"https://dilshanking7.github.io/",
- "mainEntityOfPage":"https://dilshanking7.github.io/",
- "jobTitle":"Full-Stack Developer & AI Automation Builder",
- "description":"Dilshan Ansari, known as dilshanking7, is an independent developer building websites, full-stack web applications and practical AI-powered automation.",
- "address":{"@type":"PostalAddress","addressLocality":"Dhanbad","addressRegion":"Jharkhand","addressCountry":"IN"},
- "knowsAbout":["Web development","Full-stack development","Python","Django","JavaScript","Node.js","MongoDB","REST APIs","WebRTC","AI automation","Database design","Deployment"],
- "sameAs":["https://github.com/dilshanking7","https://www.linkedin.com/in/dilshanking7/"],
- "subjectOf":[
-  {"@type":"SoftwareApplication","name":"Smart Janta","url":"https://smart-janta.onrender.com/","description":"School portal for notices, attendance, results, study resources and communication."},
-  {"@type":"SoftwareApplication","name":"JustYou","url":"https://justyou.onrender.com/","description":"Browser-based video chat and social experience using peer-to-peer WebRTC."},
-  {"@type":"WebSite","name":"Deen-e-Islam","url":"https://deen-e-islam.onrender.com/"},
-  {"@type":"SoftwareApplication","name":"IndiaSite","url":"https://indiasite.vercel.app/","description":"Social feed product concept."},
-  {"@type":"SoftwareApplication","name":"Dropping AI","url":"https://dropping-ai.vercel.app/","description":"In-development social automation product concept."}
- ]
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://dilshanking7.github.io/#person",
+      "name": "Dilshan Ansari",
+      "alternateName": [
+        "dilshanking7",
+        "DK7"
+      ],
+      "url": "https://dilshanking7.github.io/",
+      "mainEntityOfPage": "https://dilshanking7.github.io/profile.html",
+      "jobTitle": "Full-Stack Developer & AI Automation Builder",
+      "description": "Independent developer building websites, full-stack web applications, backend APIs and practical automation projects.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Dhanbad",
+        "addressRegion": "Jharkhand",
+        "addressCountry": "IN"
+      },
+      "email": "indiasite13@gmail.com",
+      "sameAs": [
+        "https://github.com/dilshanking7",
+        "https://www.linkedin.com/in/dilshanking7/"
+      ],
+      "knowsAbout": [
+        "Web development",
+        "Full-stack development",
+        "Python",
+        "Django",
+        "JavaScript",
+        "Node.js",
+        "HTML",
+        "CSS",
+        "MongoDB",
+        "SQLite",
+        "PostgreSQL",
+        "Firebase",
+        "REST APIs",
+        "Google Sheets API",
+        "WebRTC",
+        "AI automation",
+        "Voice assistants",
+        "Git",
+        "GitHub",
+        "Linux",
+        "Deployment"
+      ],
+      "subjectOf": {
+        "@id": "https://dilshanking7.github.io/#projects"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://dilshanking7.github.io/#website",
+      "url": "https://dilshanking7.github.io/",
+      "name": "Dilshan Ansari — dilshanking7 Portfolio",
+      "publisher": {
+        "@id": "https://dilshanking7.github.io/#person"
+      },
+      "hasPart": [
+        {
+          "@type": "WebPage",
+          "name": "About",
+          "url": "https://dilshanking7.github.io/about.html"
+        },
+        {
+          "@type": "WebPage",
+          "name": "Skills",
+          "url": "https://dilshanking7.github.io/skills.html"
+        },
+        {
+          "@type": "WebPage",
+          "name": "Projects",
+          "url": "https://dilshanking7.github.io/projects.html"
+        },
+        {
+          "@type": "WebPage",
+          "name": "Services",
+          "url": "https://dilshanking7.github.io/services.html"
+        },
+        {
+          "@type": "WebPage",
+          "name": "Resume",
+          "url": "https://dilshanking7.github.io/resume.html"
+        },
+        {
+          "@type": "WebPage",
+          "name": "DK7 Hub",
+          "url": "https://dilshanking7.github.io/hub/"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://dilshanking7.github.io/#projects",
+      "name": "Selected projects by Dilshan Ansari",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "Smart Janta",
+            "url": "https://smart-janta.onrender.com/",
+            "description": "School portal for notices, attendance, results, study material and communication."
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "JustYou",
+            "url": "https://justyou.onrender.com/",
+            "description": "Peer-to-peer WebRTC video chat and social experience."
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "WebSite",
+            "name": "Deen-e-Islam",
+            "url": "https://deen-e-islam.onrender.com/",
+            "description": "Mobile-friendly Islamic companion and reading website."
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "IndiaSite",
+            "url": "https://indiasite.vercel.app/",
+            "description": "Social feed product experiment for connecting, posting and sharing."
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "Dropping AI",
+            "url": "https://dropping-ai.vercel.app/",
+            "description": "Separate social automation product in development."
+          }
+        }
+      ]
+    }
+  ]
 }
