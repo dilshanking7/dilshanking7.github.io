@@ -450,3 +450,7 @@ html.home-ready .home-page>.footer{animation-delay:.52s}
 @media(max-width:900px){.story-buddy{right:2%;top:auto;bottom:12px;transform:scale(.68);transform-origin:bottom right}.story-buddy.buddy-active{transform:translateY(var(--buddy-drop,0px)) scale(.68) rotate(var(--buddy-swing,0deg))}}
 @media(max-width:600px){.story-buddy{right:-20px;bottom:0;scale:.58;opacity:.78}.story-buddy>.mascot{transform:translate(-50%,-50%) scale(.58)}}
 @media(prefers-reduced-motion:reduce){.story-buddy,.story-buddy>.mascot,.story-buddy .mascot-arm,.story-buddy .mascot-foot,.kinetic-char{animation:none!important;transition:none!important}}
+
+/* Keep the original Taddy visible in the hero; only the mouse-follow clone is gone. */
+.home-page .hero-art>.mascot-scene{visibility:visible!important;opacity:1!important}
+.home-page .liquid-loader .loader-jelly,.home-page .liquid-loader .loader-caption{opacity:0!important}
