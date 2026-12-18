@@ -1,21 +1,10 @@
 // Jelly World — accessible, lightweight portfolio interactions
 (function(){'use strict';
 document.documentElement.classList.remove('no-js');
-if(document.querySelector('.home-page'))document.documentElement.classList.add('home-assembling');
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.querySelectorAll('.year').forEach(function(e){e.textContent=new Date().getFullYear()});
-/* Bucket-style intro: the page elements are staged, then land in place. */
-var loader=document.createElement('div');
-loader.className='liquid-loader';
-loader.setAttribute('aria-hidden','true');
-loader.innerHTML='<div class="bucket-stage"><div class="pour-item item-a">DILSHAN</div><div class="pour-item item-b">✦ TADDY</div><div class="pour-item item-c">WEB · AI</div><div class="pour-item item-d">✳</div><div class="bucket"><span></span></div><div class="bucket-caption">A LITTLE WORLD IS LOADING</div></div>';
-document.body.appendChild(loader);
-var assemblyTargets=[].slice.call(document.querySelectorAll('.home-page>.nav,.home-page>.page .hero-kicker,.home-page>.page .eyebrow,.home-page>.page h1,.home-page>.page .lead,.home-page>.page .hero-bottom,.home-page>.page .hero-actions,.home-page>.page .scroll-cue,.home-page>.page .story-section,.home-page>.page .section-head,.home-page>.page .proj,.home-page>.page .footer'));
-assemblyTargets.forEach(function(el,i){el.classList.add('bucket-arrive');el.style.setProperty('--arrival-order',i)});
-var done=false;
-function hide(){if(done)return;done=true;if(document.querySelector('.home-page'))document.documentElement.classList.add('home-ready');loader.classList.add('done');setTimeout(function(){loader.remove()},900)}
-if(document.readyState==='complete')setTimeout(hide,2250);else addEventListener('load',function(){setTimeout(hide,2250)},{once:true});
-setTimeout(hide,7000);
+/* Clean landing: no artificial loader, bucket animation or delayed page assembly. */
+if(document.querySelector('.home-page'))document.documentElement.classList.add('home-ready');
 var bar=document.createElement('div');bar.className='scroll-progress';bar.setAttribute('aria-hidden','true');document.body.appendChild(bar);
 function update(){var max=document.documentElement.scrollHeight-innerHeight;bar.style.width=(max>0?Math.min(100,scrollY/max*100):0)+'%'}addEventListener('scroll',update,{passive:true});update();
 var toggle=document.getElementById('navToggle'),links=document.getElementById('navLinks');if(toggle&&links){toggle.addEventListener('click',function(){var open=links.classList.toggle('open');toggle.classList.toggle('open',open);toggle.setAttribute('aria-expanded',String(open))});links.addEventListener('click',function(e){if(e.target.closest('a')){links.classList.remove('open');toggle.classList.remove('open');toggle.setAttribute('aria-expanded','false')}});addEventListener('resize',function(){if(innerWidth>900){links.classList.remove('open');toggle.classList.remove('open');toggle.setAttribute('aria-expanded','false')}})}
