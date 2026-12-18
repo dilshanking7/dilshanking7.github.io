@@ -1,7 +1,6 @@
 {
   "$schema": "https://unpkg.com/knip@latest/schema.json",
   "entry": [
-    "hub/backend/worker.js",
     "hub/frontend/*.js",
     ".github/scripts/*.mjs"
   ],
