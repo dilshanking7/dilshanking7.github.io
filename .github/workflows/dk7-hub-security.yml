@@ -17,6 +17,9 @@ on:
     paths:
       - "hub/backend/**"
       - "hub/frontend/**"
+      - "hub/converter/**"
+      - "hub/index.html"
+      - "hub/terms/**"
       - "hub/wrangler.toml"
       - ".github/workflows/dk7-hub-security.yml"
       - ".github/scripts/**"
