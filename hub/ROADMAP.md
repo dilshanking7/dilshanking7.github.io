@@ -109,3 +109,13 @@ The generated Android ZIP is source code only. It is not a signed APK and does n
 - [x] Add sandboxed browser Code Studio with HTML/CSS/JavaScript editing, local drafts and project ZIP export.
 - [x] Deploy latest Worker source directly through Cloudflare content upload; latest deployment is at 100% traffic and all existing Worker bindings/secrets remain present.
 - [ ] Complete external browser E2E checks after GitHub Pages finishes publishing the latest static pages.
+
+
+## Phase 8 — Account continuity and notifications
+
+- [x] Secure login cookie extended to 30 days; closing a browser does not sign the user out.
+- [x] Record login provider, timestamp and browser user-agent in persistent history.
+- [x] In-app notifications and optional Resend email alerts.
+- [x] Alerts for community likes/comments, messages, collaboration requests and project review results.
+- [x] Blog likes with author notification.
+- [ ] Verify real browser persistence and Resend delivery.
