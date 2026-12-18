@@ -129,7 +129,7 @@ async function finishLogin(env, userId) {
   ]);
 }
 async function googleStart(env) {
-  if (!env.GOOGLE_CLIENT_ID) return json({ error: "Google sign-in is not configured yet." }, 503);
+  if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) return json({ error: "Google sign-in is not configured. The Hub administrator must add both Google OAuth credentials in Cloudflare Worker secrets." }, 503);
   const state = randomHex(24), verifier = randomHex(48);
   const challenge = await hash(verifier);
   const url = new URL("https://accounts.google.com/o/oauth2/v2/auth");
@@ -181,12 +181,13 @@ async function googleCallback(request, env) {
   return response;
 }
 async function magicRequest(request, env) {
+  if (!env.TURNSTILE_SITE_KEY || !env.TURNSTILE_SECRET_KEY) return json({ error: "Email sign-in is not ready: bot-protection settings are missing." }, 503);
+  if (!env.RESEND_API_KEY || !env.RESEND_FROM) return json({ error: "Email sign-in is not ready: the verified email sender is not configured." }, 503);
   if (!await rateLimit(env, request, "magic-request", 5)) return json({ ok: true, message: "If the address can be used, a sign-in link will arrive shortly." });
   const data = await bodyJson(request, 5000);
   const email = cleanText(data.email, 254).toLowerCase();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: "Enter a valid email address." }, 400);
   if (!await verifyTurnstile(env, data.turnstileToken, request)) return json({ error: "Bot verification failed. Please try again." }, 400);
-  if (!env.RESEND_API_KEY || !env.RESEND_FROM) return json({ error: "Email sign-in is not configured yet." }, 503);
   const token = randomHex(32), tokenHash = await hash(token), expires = new Date(Date.now() + 10 * 60 * 1000).toISOString();
   await env.DB.prepare("INSERT INTO auth_challenges(id,email,purpose,token_hash,expires_at) VALUES(?,?,'login',?,?)").bind(crypto.randomUUID(),email,tokenHash,expires).run();
   const link = ORIGIN + "/hub/login/?verify=" + encodeURIComponent(token);
@@ -195,7 +196,10 @@ async function magicRequest(request, env) {
     headers: { authorization: "Bearer " + env.RESEND_API_KEY, "content-type": "application/json" },
     body: JSON.stringify({ from: env.RESEND_FROM, to: [email], subject: "Your DK7 Hub sign-in link", html: "<p>Use this one-time link to sign in to DK7 Hub. It expires in 10 minutes.</p><p><a href=\"" + link + "\">Sign in to DK7 Hub</a></p><p>If you did not request this, you can ignore this email.</p>" })
   });
-  if (!send.ok) return json({ error: "Could not send sign-in email. Please try later." }, 502);
+  if (!send.ok) {
+    await env.DB.prepare("DELETE FROM auth_challenges WHERE token_hash=? AND consumed_at IS NULL").bind(tokenHash).run();
+    return json({ error: "Email provider rejected the message. Check the verified sender domain and Resend account restrictions." }, 502);
+  }
   return json({ ok: true, message: "If the address can be used, a sign-in link will arrive shortly." });
 }
 async function magicVerify(request, env) {
@@ -284,7 +288,7 @@ export default {
   try {
    if (path === "/api/health" && request.method === "GET") {
     const row = await env.DB.prepare("SELECT 1 AS database_ok").first();
-    return cors(json({ok:true,service:"DK7 Hub API",runtime:"Cloudflare Workers JavaScript",database:"Cloudflare D1",database_connected:!!row,auth_ready:!!(env.GOOGLE_CLIENT_ID&&env.GOOGLE_CLIENT_SECRET&&env.RESEND_API_KEY&&env.TURNSTILE_SECRET_KEY),version:"1.0.0"}),request);
+    return cors(json({ok:true,service:"DK7 Hub API",runtime:"Cloudflare Workers JavaScript",database:"Cloudflare D1",database_connected:!!row,auth_ready:!!(env.GOOGLE_CLIENT_ID&&env.GOOGLE_CLIENT_SECRET&&env.RESEND_API_KEY&&env.RESEND_FROM&&env.TURNSTILE_SITE_KEY&&env.TURNSTILE_SECRET_KEY),google_ready:!!(env.GOOGLE_CLIENT_ID&&env.GOOGLE_CLIENT_SECRET),email_ready:!!(env.RESEND_API_KEY&&env.RESEND_FROM&&env.TURNSTILE_SITE_KEY&&env.TURNSTILE_SECRET_KEY),version:"1.1.0"}),request);
    }
    if (path === "/api/profile" && request.method === "GET") return cors(json({name:"Dilshan Ansari",handle:"dilshanking7",title:"Full-Stack Developer & AI Automation Builder",location:"Dhanbad, Jharkhand, India",bio:"Independent developer building websites, full-stack web applications and practical AI-powered automation.",brand:{name:"dilshanking7",portfolio:ORIGIN+"/",hub:ORIGIN+"/hub/",github:"https://github.com/dilshanking7"}}),request);
    if (path === "/api/auth/google/start" && request.method === "GET") return googleStart(env);
@@ -292,7 +296,7 @@ export default {
    if (path === "/api/auth/email/request" && request.method === "POST") return cors(await magicRequest(request,env),request);
    if (path === "/api/auth/email/verify" && request.method === "GET") return magicVerify(request,env);
    if (path === "/api/auth/me" && request.method === "GET") return cors(json({ok:true,user:await currentUser(request,env),csrf_token:readCookie(request,"dk7_csrf")||null}),request);
-   if (path === "/api/config" && request.method === "GET") return cors(json({turnstile_site_key:env.TURNSTILE_SITE_KEY||""}),request);
+   if (path === "/api/config" && request.method === "GET") return cors(json({turnstile_site_key:env.TURNSTILE_SITE_KEY||"",google_ready:!!(env.GOOGLE_CLIENT_ID&&env.GOOGLE_CLIENT_SECRET),email_ready:!!(env.RESEND_API_KEY&&env.RESEND_FROM&&env.TURNSTILE_SITE_KEY&&env.TURNSTILE_SECRET_KEY)}),request);
    if (path === "/api/auth/logout" && request.method === "POST") {
     if (!await requireCsrf(request)) return cors(json({error:"CSRF check failed."},403),request);
     return cors(await logout(request,env),request);
