@@ -11,7 +11,7 @@
 - [x] Creator security schema migration applied to D1
 - [x] Pinned Wrangler CLI deployment workflow and post-deploy smoke tests
 - [x] Implement JavaScript Worker and API smoke-test coverage
-- [ ] Deploy Worker and pass API smoke tests
+- [x] Deploy Worker and pass API smoke tests (GitHub Actions run 50239087438 passed on 2026-12-18)
 
 ## Phase 1 — Complete public catalogue
 
@@ -31,7 +31,7 @@ Release gate: every download must have publisher, version, checksum, review stat
 - [x] Add CSRF token and strict origin checks for writes.
 - [x] Add IP-derived sign-in rate limiting.
 - [x] Add creator dashboard and blog draft/publish API.
-- [ ] Configure Google, Resend and Turnstile credentials.
+- [x] Configure Google, Resend and Turnstile credentials in Cloudflare Worker.
 - [ ] Complete real Google and email sign-in E2E tests.
 - [ ] Add per-email rate limiting, session rotation and admin moderation.
 
@@ -75,4 +75,4 @@ Release gate: isolation tests prove game content cannot access Hub session or pr
 
 ## Immediate next action
 
-Configure provider credentials using [AUTH_SETUP.md](./AUTH_SETUP.md), then run **Actions → Deploy DK7 Hub API → Run workflow**. The workflow now installs pinned Wrangler v4 explicitly, builds the Rust Worker from hub/backend, deploys, then tests the live API. Share only the failed step's sanitized error if it fails.
+Provider credentials are present in the Cloudflare Worker and the automated deployment + API/security smoke test passed on 2026-12-18. Next release gate is browser-based end-to-end verification of Google OAuth and Resend magic-link sign-in, including session persistence with third-party cookies. Do not mark authentication production-ready until both flows are completed in a real browser.
