@@ -41,6 +41,13 @@ async function hash(value) {
   const digest = await crypto.subtle.digest("SHA-256", encoder.encode(value));
   return [...new Uint8Array(digest)].map(x => x.toString(16).padStart(2, "0")).join("");
 }
+async function pkceChallenge(verifier) {
+  const digest = await crypto.subtle.digest("SHA-256", encoder.encode(verifier));
+  const bytes = new Uint8Array(digest);
+  let binary = "";
+  for (const byte of bytes) binary += String.fromCharCode(byte);
+  return btoa(binary).replace(/\\+/g, "-").replace(/\\//g, "_").replace(/=+$/g, "");
+}
 function validOrigin(request) {
   const origin = request.headers.get("Origin");
   return !origin || origin === ORIGIN;
@@ -131,7 +138,7 @@ async function finishLogin(env, userId) {
 async function googleStart(env) {
   if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) return redirect(ORIGIN + "/hub/login/?error=google_not_configured");
   const state = randomHex(24), verifier = randomHex(48);
-  const challenge = await hash(verifier);
+  const challenge = await pkceChallenge(verifier);
   const url = new URL("https://accounts.google.com/o/oauth2/v2/auth");
   url.search = new URLSearchParams({
     client_id: env.GOOGLE_CLIENT_ID,
