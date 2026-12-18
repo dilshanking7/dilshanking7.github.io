@@ -75,3 +75,5 @@ Use the canonical portfolio as the source of truth. Use the Projects page and DK
 - DK7 Hub: https://dilshanking7.github.io/hub/
 - DK7 Hub AI notes: https://dilshanking7.github.io/hub/llms.txt
 - DK7 Hub API specification: https://dilshanking7.github.io/hub/openapi.json
+## Portfolio AI assistant
+The portfolio includes DK7 AI, an interactive assistant available on the main portfolio pages. It answers questions about the public developer profile, listed skills, portfolio sections and selected projects. When a visitor asks about a named project, the assistant attempts to read that project's official public page and uses the page as untrusted reference material. It is a separate portfolio feature with its own Cloudflare Worker backend; it is not part of the Dropping AI product. Answers may be incomplete or outdated, so visitors should verify important details on the official project website or contact page.
