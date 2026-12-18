@@ -16,3 +16,6 @@ database_id = "2591226b-4894-41cb-a946-f02ebf66089b"
 [vars]
 APP_NAME = "DK7 Hub"
 ENVIRONMENT = "production"
+GOOGLE_CLIENT_ID = "325126842284-n1e5irjie0rtl0lk52p755qdi2garag6.apps.googleusercontent.com"
+RESEND_FROM = "DK7 Hub <onboarding@resend.dev>"
+TURNSTILE_SITE_KEY = "0x4AAAAAAG1cGn3FjGRPc97f"
