@@ -355,7 +355,7 @@ async function communityCreate(request, env, user) {
   return json({ok:true,id},201);
 }
 async function communityAction(request,env,user,path){
-  if(!await requireCsrf(request))return json({error:"CSRF check failed."},403);
+  if(request.method!=="GET" && !await requireCsrf(request))return json({error:"CSRF check failed."},403);
   const match=path.match(/^\/api\/community\/posts\/([a-f0-9-]+)\/(like|comments)$/);
   if(!match)return json({error:"Not found."},404);
   const [,id,action]=match;
@@ -441,7 +441,7 @@ export default {
     return cors(await communityCreate(request,env,user),request);
    }
    if (path.startsWith("/api/community/posts/")) {
-    if (!user) return cors(json({error:"Sign in to like or comment."},401),request);
+    if (request.method !== "GET" && !user) return cors(json({error:"Sign in to like or comment."},401),request);
     return cors(await communityAction(request,env,user,path),request);
    }
    if (path === "/api/me/profile" && request.method === "GET") {
