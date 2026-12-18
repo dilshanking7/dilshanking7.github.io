@@ -54,3 +54,8 @@ Prefer the official portfolio pages and linked project websites for current stat
 - Structured profile: https://dilshanking7.github.io/ai-profile.json
 
 For a more detailed, public-only overview, read: https://dilshanking7.github.io/llms-full.txt
+## Portfolio AI assistant
+- DK7 AI is the interactive assistant available on portfolio pages.
+- It answers questions about public profile details, portfolio sections, skills and projects.
+- It can read an allowlisted project's public website when asked about that project.
+- DK7 AI is a separate portfolio feature and is not part of the Dropping AI product.
