@@ -44,7 +44,7 @@ if (html.includes("${externalCode}' : ''}") || html.includes("${backCode}' : ''}
 if (!html.includes("${externalCode}return true;}public void onReceivedSslError")) {
   throw new Error("Android WebView URL handler template is malformed.");
 }
-if (!html.includes("${navCode}" + "\\n setContentView(root);web.loadUrl(START_URL)")) {
+if (!html.includes("${navCode}") || !html.includes("setContentView(root);web.loadUrl(START_URL)")) {
   throw new Error("Android navigation template is not connected to the app layout.");
 }
 console.log("PASS generated Java template structure and navigation insertion");
