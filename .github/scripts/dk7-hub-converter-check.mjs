@@ -26,7 +26,7 @@ const required = [
   ".github/workflows/build-android.yml",
   "review/app-listing.json",
   "review/screenshots/",
-  'h!==baseHost&&!h.endsWith("." + baseHost)',
+  'h!==baseHost&&!h.endsWith("."+baseHost)',
   'if("top".equals(NAV_MODE))root.addView(nav,1)'
 ];
 for (const token of required) {
