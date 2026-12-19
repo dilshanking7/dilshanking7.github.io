@@ -259,6 +259,17 @@ var clickAudio=null,lastTap=0;document.addEventListener('click',function(e){if(r
   }, {passive:true});
   if (window.visualViewport) window.visualViewport.addEventListener('resize', resizeAll, {passive:true});
 
+  if ('ResizeObserver' in window){
+    var roTimer = 0;
+    var ro = new ResizeObserver(function(){
+      clearTimeout(roTimer);
+      roTimer = setTimeout(resizeAll, 120);
+    });
+    if (hero) ro.observe(hero);
+    var bgEl = document.querySelector('.glassworm-bg');
+    if (bgEl) ro.observe(bgEl);
+  }
+
   if (!reduceMotion) requestAnimationFrame(frame);
 
   var reveals = document.querySelectorAll('.scroll-in');
