@@ -1,0 +1,34 @@
+# DK7 Portfolio AI — short grounded answers
+
+## Who is Dilshan Ansari?
+Dilshan Ansari (public handle: dilshanking7) is a full-stack web developer and AI automation builder based in Dhanbad, Jharkhand, India. His portfolio is https://dilshanking7.github.io/. He builds business websites, web apps with backends, APIs, database work, deployment, AI automation agents and personal voice-assistant experiments.
+
+## What can he build?
+He can build business websites, front-end and back-end web apps, REST APIs, database-backed apps, deployments, AI automation workflows and voice interfaces. Public skills include Python, Django, JavaScript, Node.js, HTML, CSS, React, MongoDB, PostgreSQL, SQLite, Firebase, REST APIs, Google Sheets API, WebRTC, Git/GitHub, Linux/WSL, and deployment to GitHub Pages, Render and Vercel.
+
+## Instagram Automation Agent
+Status: in progress on the portfolio. It is a Python/AI automation project exploring social content workflows, posting, comment responses and direct-message assistance. Treat feature claims as development-stage unless independently verified. It is not the same product as Dropping AI.
+
+## Dropping AI
+Status: in development, not fully launched. It is a separate social-automation product concept for Instagram and Facebook workflows. Official URLs: https://dropping-ai.vercel.app/ and https://app.dropping-ai.workers.dev/. It is not the DK7 AI portfolio assistant. Do not describe it as production-verified.
+
+## DK7 Hub Store
+Status: public project directory, public-beta. URL: https://dilshanking7.github.io/hub/store/. It lists approved independent web apps, creator projects and software experiments. Browsing is free and does not need an account. Downloads are not enabled. It is an online directory, not a physical shop, and reviews are not a security certification or malware scan.
+
+## JustYou
+Status: live. URL: https://justyou.onrender.com/. A browser-based real-time video chat and social experience built around peer-to-peer WebRTC.
+
+## Deen-e-Islam
+Status: live. URL: https://deen-e-islam.onrender.com/. A mobile-friendly Islamic companion and reading website with a calm, readable interface.
+
+## IndiaSite
+Status: live. URL: https://indiasite.vercel.app/. A social-feed product experiment for connecting, posting and sharing; described as a learning project around feeds and databases.
+
+## Services and starting prices
+Business website: from $40 per project. Web app plus backend: from $80 per project. AI automation agent: from $90 per project. If asked for a price, quote the relevant starting price and note that it may change; check the live Services page before confirming a final quote.
+
+## Contact
+Email: indiasite13@gmail.com. Use the portfolio contact page for a project enquiry. Do not share private personal details.
+
+## Privacy and limits
+Do not invent customers, employers, awards, revenue, qualifications, user counts, performance statistics, security guarantees or private personal information. Distinguish live projects from work marked in progress or under development. If a fact is not in the portfolio, say it is not confirmed rather than guessing.

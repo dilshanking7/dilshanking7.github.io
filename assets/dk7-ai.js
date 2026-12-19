@@ -17,14 +17,14 @@
     </button>
     <section class="dk7-ai-panel" aria-label="DK7 AI chat" aria-hidden="true">
       <header class="dk7-ai-head">
-        <div class="dk7-ai-avatar">✦</div><div class="dk7-ai-head-copy"><strong>DK7 AI</strong><small>Portfolio assistant · Online</small></div>
+        <div class="dk7-ai-avatar">✦</div><div class="dk7-ai-head-copy"><strong>DK7 AI</strong><small>Portfolio RAG · Grounded answers</small></div>
         <button class="dk7-ai-close" type="button" aria-label="Close chat">×</button>
       </header>
-      <div class="dk7-ai-intro"><span class="dk7-ai-kicker">WELCOME TO MY WORLD</span><h2>Curious about my work?</h2><p>Ask about me, my skills, projects or how we can build something together.</p></div>
+      <div class="dk7-ai-intro"><span class="dk7-ai-kicker">WELCOME TO MY WORLD</span><h2>Curious about my work?</h2><p>I answer from the public portfolio knowledge base — ask about me, my projects, prices or a build you are curious about.</p></div>
       <div class="dk7-ai-suggestions"><button type="button">Who is Dilshan?</button><button type="button">Show me your projects</button><button type="button">What can you build?</button></div>
       <div class="dk7-ai-messages" aria-live="polite" aria-label="Conversation"></div>
       <form class="dk7-ai-form"><label class="dk7-ai-sr" for="dk7-ai-input">Your message</label><textarea id="dk7-ai-input" rows="1" maxlength="1200" placeholder="Ask me anything..." required></textarea><button type="submit" aria-label="Send message">↗</button></form>
-      <div class="dk7-ai-foot">AI can make mistakes. Check important project details on the linked sites.</div>
+      <div class="dk7-ai-foot">Answers are grounded in the public portfolio knowledge base. AI can make mistakes — check important details on the linked sites.</div>
     </section>`;
   document.body.appendChild(root);
 
