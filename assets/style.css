@@ -771,8 +771,12 @@ html.home-ready body>.nav,html.home-ready body>.page,html.home-ready body>.foote
 /* Buttons: one consistent size, with a comfortable minimum height. */
 .btn { min-height: 44px; font-size: 12px; }
 .home-page .hero-actions .btn { font-size: 13px; }
-/* Footer links: easy to tap without changing the footer layout much. */
-.footer a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; margin: 0 -6px; }
+/* Footer links: easy to tap on touch screens. */
+@media (max-width: 1100px) {
+  .footer a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; margin: 0 -6px; }
+}
+/* Current page in the nav. */
+body > .nav .nav-links a[aria-current="page"] { color: #fff; background: #28222f; }
 /* Keyboard focus for the main navigation. */
 body > .nav .nav-links a:focus-visible,
 body > .nav .nav-cta:focus-visible,
