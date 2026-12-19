@@ -14,6 +14,8 @@
   --soft-muted: #8b776d;
   --yellow: #ffd447;
   --yellow-deep: #f0b53f;
+  --lilac: #e9e4ff;
+  --lilac-deep: #c9bcff;
   --coral: #ff7a6b;
   --coral-deep: #d94f45;
   --mint: #8fe3c0;
@@ -438,7 +440,7 @@ h4 {
   padding: clamp(48px, 7vw, 92px) clamp(24px, 6vw, 90px);
   overflow: hidden;
   isolation: isolate;
-  background-color: var(--yellow);
+  background-color: var(--lilac);
   background-image:
     linear-gradient(to right, rgba(36, 26, 23, .08) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(36, 26, 23, .08) 1px, transparent 1px);
@@ -1795,10 +1797,20 @@ h4 {
 .contact-card,
 .post,
 .article,
-.scroll-in {
+.scroll-in,
+.step,
+.stat-strip > *,
+.hero-actions,
+.role-switch,
+.hero-bottom,
+.scroll-cue {
   opacity: 1;
   transform: none;
-  transition: opacity .8s ease, transform .8s cubic-bezier(.2, .8, .2, 1), box-shadow .45s ease;
+  transition:
+    opacity .9s cubic-bezier(.2, .8, .2, 1),
+    transform .9s cubic-bezier(.2, .8, .2, 1),
+    box-shadow .45s ease;
+  transition-delay: var(--d, var(--reveal-delay, 0ms));
 }
 
 .fade.pre,
@@ -1810,9 +1822,15 @@ h4 {
 .article.pre,
 .story-section.pre,
 .story-card.pre,
-.scroll-in.pre {
+.scroll-in.pre,
+.step.pre,
+.stat-strip > *.pre,
+.hero-actions.pre,
+.role-switch.pre,
+.hero-bottom.pre,
+.scroll-cue.pre {
   opacity: 0;
-  transform: translate3d(0, 36px, 0);
+  transform: translate3d(0, 52px, 0);
 }
 
 .fade.pre.in,
@@ -1824,9 +1842,59 @@ h4 {
 .article.pre.in,
 .story-section.pre.in,
 .story-card.pre.in,
-.scroll-in.pre.in {
+.scroll-in.pre.in,
+.step.pre.in,
+.hero-actions.pre.in,
+.role-switch.pre.in,
+.hero-bottom.pre.in,
+.scroll-cue.pre.in {
   opacity: 1;
   transform: none;
+}
+
+/* Hero entrance + a small scroll cue movement. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-kicker,
+  .hero h1,
+  .hero .lead,
+  .role-switch,
+  .hero-actions,
+  .hero-bottom,
+  .scroll-cue {
+    animation: heroRise .9s cubic-bezier(.2, .8, .2, 1) both;
+  }
+
+  .hero h1 { animation-delay: .08s; }
+  .hero .lead { animation-delay: .16s; }
+  .role-switch { animation-delay: .22s; }
+  .hero-actions { animation-delay: .28s; }
+  .hero-bottom { animation-delay: .34s; }
+  .scroll-cue { animation: heroRise .9s cubic-bezier(.2, .8, .2, 1) .38s both, cueBob 2.4s ease-in-out 1.4s infinite; }
+
+  .scroll-cue i {
+    transform-origin: center;
+    animation: cueLine 2.4s ease-in-out 1.4s infinite;
+  }
+}
+
+.story-art,
+.hero-art {
+  translate: 0 var(--parallax, 0px);
+}
+
+@keyframes heroRise {
+  from { opacity: 0; transform: translate3d(0, 28px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes cueBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+}
+
+@keyframes cueLine {
+  0%, 100% { transform: scaleX(.45); opacity: .55; }
+  50% { transform: scaleX(1); opacity: 1; }
 }
 
 /* ---------- about intro ---------- */

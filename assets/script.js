@@ -65,8 +65,19 @@
 
   /* Scroll reveals: hidden only when JS marks .pre, so no-JS stays readable. */
   var revealTargets = document.querySelectorAll(
-    ".fade, .story-section, .story-card, .proj, .card, .skill, .contact-card, .post, .article, .scroll-in"
+    ".fade, .story-section, .story-card, .proj, .card, .skill, .contact-card, .post, .article, .scroll-in, .step, .stat-strip > *, .hero-actions, .role-switch, .hero-bottom, .scroll-cue"
   );
+  var revealAll = function () {
+    revealTargets.forEach(function (el) { el.classList.add("in", "visible"); });
+  };
+
+  /* Small stagger inside grids so groups arrive as a set, not one block. */
+  document.querySelectorAll(".story-cards, .grid2, .grid3, .steps, .stat-strip").forEach(function (group) {
+    Array.prototype.forEach.call(group.children, function (el, i) {
+      if (i < 6) el.style.setProperty("--reveal-delay", (i * 70) + "ms");
+    });
+  });
+
   if ("IntersectionObserver" in window && !reduce) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
@@ -75,11 +86,39 @@
           io.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
+    }, { threshold: 0.08, rootMargin: "0px 0px -8% 0px" });
+
     revealTargets.forEach(function (el) { el.classList.add("pre"); io.observe(el); });
+
+    /* Reveal what is already visible on load; avoids a blank hero or first section. */
+    requestAnimationFrame(function () {
+      revealTargets.forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight * 0.92 && r.bottom > 0) {
+          el.classList.add("in", "visible");
+          io.unobserve(el);
+        }
+      });
+    });
   } else {
-    revealTargets.forEach(function (el) { el.classList.add("in", "visible"); });
+    revealAll();
   }
+
+  /* Very light parallax for the decorative story orbs. */
+  var parallaxEls = document.querySelectorAll(".story-art");
+  var tickParallax = function () {
+    if (reduce) return;
+    parallaxEls.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > window.innerHeight) return;
+      var center = r.top + r.height / 2;
+      var offset = (center - window.innerHeight / 2) / window.innerHeight;
+      el.style.setProperty("--parallax", (offset * -14).toFixed(2) + "px");
+    });
+  };
+  window.addEventListener("scroll", tickParallax, { passive: true });
+  window.addEventListener("resize", tickParallax);
+  tickParallax();
 
   /* Home hero role switcher: short, real answers, no typing gimmick. */
   document.querySelectorAll(".role-switch button").forEach(function (button) {
