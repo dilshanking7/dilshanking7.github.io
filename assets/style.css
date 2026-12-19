@@ -795,3 +795,74 @@ body > .nav .brand:focus-visible {
 .dk7-ai-head-copy small { font-size: 12px; }
 .dk7-ai-foot { font-size: 11px; }
 .dk7-ai-launcher { min-height: 48px; }
+
+/* ===== Glassworm water field + scroll motion ===== */
+.glassworm-hero{
+  position:absolute; inset:0; z-index:0; overflow:hidden;
+  pointer-events:none; opacity:.96; will-change:transform;
+}
+.glassworm-hero canvas{display:block;width:100%;height:100%}
+/* The legacy direct-child rule would make these relative; force the intended layering. */
+.home-page .hero > .glassworm-hero{position:absolute!important; z-index:0}
+.home-page .hero > .hero-wave{position:absolute!important; z-index:2}
+.home-page .hero-copy{position:relative;z-index:3}
+.hero-wave{
+  position:absolute; left:0; right:0; bottom:-1px; height:clamp(110px,16vw,190px);
+  z-index:2; pointer-events:none; opacity:.96;
+}
+.hero-wave svg{width:100%;height:100%;display:block;overflow:visible}
+.hero-wave .wave-back{fill:#dff6ff;opacity:.72}
+.hero-wave .wave-front{fill:#fbfeff;opacity:.96}
+.hero-wave .wave-highlight{fill:none;stroke:#ffffffd9;stroke-width:2;stroke-linecap:round}
+.glassworm-bg{
+  position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.28; will-change:transform;
+}
+.glassworm-bg canvas{display:block;width:100%;height:100%}
+body>.page,body>.footer{position:relative;z-index:1}
+
+/* Scroll reveals: hidden only when JS adds .pre, so no-JS stays readable. */
+.scroll-in{
+  opacity:1; transform:none;
+  transition:opacity .85s cubic-bezier(.2,.8,.2,1),transform .95s cubic-bezier(.2,.8,.2,1);
+}
+.scroll-in.pre{opacity:0; transform:translate3d(0,38px,0)}
+.scroll-in.pre.in{opacity:1; transform:none; transition-delay:var(--d,0ms)}
+
+@media (prefers-reduced-motion: no-preference){
+  .home-page .hero-copy > *:not(h1){
+    animation:heroRise .9s cubic-bezier(.2,.8,.2,1) both;
+  }
+  .home-page .hero-copy > *:not(h1):nth-child(1){animation-delay:.05s}
+  .home-page .hero-copy > *:not(h1):nth-child(2){animation-delay:.12s}
+  .home-page .hero-copy > *:not(h1):nth-child(3){animation-delay:.2s}
+  .home-page .hero-copy > *:not(h1):nth-child(4){animation-delay:.28s}
+  .home-page .hero-copy > *:not(h1):nth-child(5){animation-delay:.36s}
+  .home-page .hero-copy > *:not(h1):nth-child(6){animation-delay:.44s}
+  .home-page .hero-copy > *:not(h1):nth-child(7){animation-delay:.52s}
+  .hero-wave .wave-front{animation:waveDrift 10s ease-in-out infinite alternate}
+  .hero-wave .wave-highlight{animation:waveDrift 10s ease-in-out infinite alternate-reverse}
+}
+@keyframes heroRise{
+  from{opacity:0; transform:translate3d(0,28px,0)}
+  to{opacity:1; transform:none}
+}
+@keyframes waveDrift{
+  from{transform:translate3d(-2%,0,0)}
+  to{transform:translate3d(2%,0,0)}
+}
+@media (prefers-reduced-motion: reduce){
+  .glassworm-hero,.glassworm-bg{opacity:.62; will-change:auto}
+  .hero-wave .wave-front,.hero-wave .wave-highlight{animation:none}
+  .scroll-in.pre{opacity:1; transform:none}
+  .home-page .hero-copy > *:not(h1){animation:none; opacity:1; transform:none}
+}
+@media (max-width:900px){
+  .glassworm-hero{opacity:.72}
+  .home-page .glassworm-bg{display:none}
+  .glassworm-bg{opacity:.18}
+  .hero-wave{height:110px}
+}
+@media (max-width:600px){
+  .glassworm-hero{opacity:.62}
+  .hero-wave{height:90px}
+}
