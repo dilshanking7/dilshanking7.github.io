@@ -2076,7 +2076,7 @@ h4 {
 html, body,
 a, button, input, textarea, select,
 [role="button"], [contenteditable="true"] {
-  cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2728%27%20height%3D%2728%27%20viewBox%3D%270%200%2028%2028%27%3E%3Cpath%20d%3D%27M14%202%20L26%2025%20L14%2019%20L2%2025%20Z%27%20fill%3D%27%23111%27%20stroke%3D%27%23fff%27%20stroke-width%3D%272%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E") 14 2, auto;
+  cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2740%27%20height%3D%2740%27%20viewBox%3D%270%200%2040%2040%27%3E%3Cpath%20d%3D%27M20%204%20L34%2030%20L22%2023%20L8%2030%20Z%27%20fill%3D%27%23111%27%20stroke%3D%27%23111%27%20stroke-width%3D%272.5%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27%20transform%3D%27rotate%28-20%2020%2020%29%27%2F%3E%3C%2Fsvg%3E") 14.5 5, auto;
 }
 
 /* ---------- responsive ---------- */
