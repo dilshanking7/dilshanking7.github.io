@@ -741,3 +741,47 @@ html.home-ready body>.nav,html.home-ready body>.page,html.home-ready body>.foote
  .home-page>.page{padding-top:88px!important}
 }
 @media(prefers-reduced-motion:reduce){body>.nav,body>.nav *{transition:none!important}}
+
+/* ===== Final polish: readable navigation + 44px touch targets ===== */
+/* Desktop nav: the 13 links stay on one row but get a real font size and hit area. */
+@media (min-width: 1351px) {
+  body > .nav .nav-links { gap: 3px; }
+  body > .nav .nav-links a {
+    font-size: 12px;
+    padding: 10px 9px;
+    line-height: 1;
+  }
+  body > .nav .nav-cta { font-size: 11px; padding: 11px 15px; }
+}
+@media (min-width: 1101px) and (max-width: 1350px) {
+  body > .nav .nav-links a { font-size: 11px; padding: 10px 6px; }
+}
+/* Mobile/tablet menu: 44px rows, larger label, comfortable spacing. */
+@media (max-width: 1100px) {
+  body > .nav .nav-links a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 15px;
+    padding: 11px 14px;
+  }
+  body > .nav .nav-toggle { width: 44px; height: 44px; }
+  body > .nav .brand { min-height: 44px; }
+}
+/* Buttons: one consistent size, with a comfortable minimum height. */
+.btn { min-height: 44px; font-size: 12px; }
+.home-page .hero-actions .btn { font-size: 13px; }
+/* Footer links: easy to tap without changing the footer layout much. */
+.footer a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; margin: 0 -6px; }
+/* Keyboard focus for the main navigation. */
+body > .nav .nav-links a:focus-visible,
+body > .nav .nav-cta:focus-visible,
+body > .nav .brand:focus-visible {
+  outline: 2px solid #ff7596;
+  outline-offset: 3px;
+}
+/* AI assistant: slightly larger text and touch targets in the popover. */
+.dk7-ai-suggestions button { min-height: 44px; padding: 11px 14px; font-size: 12px; }
+.dk7-ai-head-copy small { font-size: 12px; }
+.dk7-ai-foot { font-size: 11px; }
+.dk7-ai-launcher { min-height: 48px; }
