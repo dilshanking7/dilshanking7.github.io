@@ -12,19 +12,19 @@
   const root = document.createElement("div");
   root.id = "dk7-ai-root";
   root.innerHTML = `
-    <button class="dk7-ai-launcher" type="button" aria-label="Chat with DK7 AI" aria-expanded="false">
-      <span class="dk7-ai-launcher-spark">✦</span><span class="dk7-ai-launcher-label">Ask DK7 AI</span><span class="dk7-ai-launcher-dot"></span>
+    <button class="dk7-ai-launcher" type="button" aria-label="Chat with Dilshan" aria-expanded="false">
+      <span class="dk7-ai-launcher-spark">✦</span><span class="dk7-ai-launcher-label">Ask Dilshan</span><span class="dk7-ai-launcher-dot"></span>
     </button>
-    <section class="dk7-ai-panel" aria-label="DK7 AI chat" aria-hidden="true">
+    <section class="dk7-ai-panel" aria-label="Dilshan chat" aria-hidden="true">
       <header class="dk7-ai-head">
-        <div class="dk7-ai-avatar">✦</div><div class="dk7-ai-head-copy"><strong>DK7 AI</strong><small>Portfolio RAG · Grounded answers</small></div>
+        <div class="dk7-ai-avatar">✦</div><div class="dk7-ai-head-copy"><strong>Dilshan</strong><small>Portfolio RAG · aapke saath</small></div>
         <button class="dk7-ai-close" type="button" aria-label="Close chat">×</button>
       </header>
-      <div class="dk7-ai-intro"><span class="dk7-ai-kicker">WELCOME TO MY WORLD</span><h2>Curious about my work?</h2><p>I answer from the public portfolio knowledge base — ask about me, my projects, prices or a build you are curious about.</p></div>
-      <div class="dk7-ai-suggestions"><button type="button">Who is Dilshan?</button><button type="button">Show me your projects</button><button type="button">What can you build?</button></div>
+      <div class="dk7-ai-intro"><span class="dk7-ai-kicker">WELCOME TO MY WORLD</span><h2>Hii, main Dilshan hoon</h2><p>Tum meri kaam, projects, prices ya build ke baare mein poochho — main yahin hoon.</p></div>
+      <div class="dk7-ai-suggestions"><button type="button">Who are you?</button><button type="button">Show me your projects</button><button type="button">What can you build?</button></div>
       <div class="dk7-ai-messages" aria-live="polite" aria-label="Conversation"></div>
-      <form class="dk7-ai-form"><label class="dk7-ai-sr" for="dk7-ai-input">Your message</label><textarea id="dk7-ai-input" rows="1" maxlength="1200" placeholder="Ask me anything..." required></textarea><button type="submit" aria-label="Send message">↗</button></form>
-      <div class="dk7-ai-foot">Answers are grounded in the public portfolio knowledge base. AI can make mistakes — check important details on the linked sites.</div>
+      <form class="dk7-ai-form"><label class="dk7-ai-sr" for="dk7-ai-input">Your message</label><textarea id="dk7-ai-input" rows="1" maxlength="1200" placeholder="Meri baat mein poochho..." required></textarea><button type="submit" aria-label="Send message">↗</button></form>
+      <div class="dk7-ai-foot">Answers grounded in public portfolio. Important details ke liye linked site check karo.</div>
     </section>`;
   document.body.appendChild(root);
 
@@ -121,5 +121,5 @@
   form.addEventListener("submit", e => { e.preventDefault(); send(input.value); });
   input.addEventListener("input", () => { input.style.height = "auto"; input.style.height = Math.min(input.scrollHeight, 110) + "px"; });
   suggestions.addEventListener("click", e => { const button = e.target.closest("button"); if (button) send(button.textContent); });
-  addMessage("assistant", "Hey! I'm DK7 AI. Ask me anything about Dilshan, the portfolio or a project you're curious about.");
+  addMessage("assistant", "Hii! Main Dilshan hoon. Tum meri kaam, projects ya build ke baare mein poochho.");
 })();
