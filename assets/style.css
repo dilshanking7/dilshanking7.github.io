@@ -759,14 +759,14 @@ html.home-ready body>.nav,html.home-ready body>.page,html.home-ready body>.foote
 /* Mobile/tablet menu: 44px rows, larger label, comfortable spacing. */
 @media (max-width: 1100px) {
   body > .nav .nav-links a {
-    display: flex;
-    align-items: center;
-    min-height: 44px;
-    font-size: 15px;
-    padding: 11px 14px;
-  }
-  body > .nav .nav-toggle { width: 44px; height: 44px; }
-  body > .nav .brand { min-height: 44px; }
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      font-size: 15px !important;
+      padding: 11px 14px !important;
+    }
+    body > .nav .nav-toggle { width: 44px !important; height: 44px !important; }
+    body > .nav .brand { min-height: 44px; }
 }
 /* Buttons: one consistent size, with a comfortable minimum height. */
 .btn { min-height: 44px; font-size: 12px; }
