@@ -746,6 +746,11 @@ html.home-ready body>.nav,html.home-ready body>.page,html.home-ready body>.foote
 /* Desktop nav: the 13 links stay on one row but get a real font size and hit area. */
 @media (min-width: 1351px) {
   body > .nav .nav-links { gap: 3px; }
+  body > .nav .nav-links a {
+    font-size: 12px !important;
+    padding: 10px 9px !important;
+    line-height: 1;
+  }
   body.home-page > .nav .nav-links a {
     font-size: 12px !important;
     padding: 10px 9px !important;
@@ -754,6 +759,7 @@ html.home-ready body>.nav,html.home-ready body>.page,html.home-ready body>.foote
   body > .nav .nav-cta { font-size: 11px; padding: 11px 15px; }
 }
 @media (min-width: 1101px) and (max-width: 1350px) {
+  body > .nav .nav-links a { font-size: 11px !important; padding: 10px 6px !important; }
   body.home-page > .nav .nav-links a { font-size: 11px !important; padding: 10px 6px !important; }
 }
 /* Mobile/tablet menu: 44px rows, larger label, comfortable spacing. */
