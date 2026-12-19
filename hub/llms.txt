@@ -7,6 +7,17 @@ Source repository: https://github.com/dilshanking7/dilshanking7.github.io
 
 DK7 Hub is an independent public-beta creator platform. Visitors can discover approved public web projects, play browser games, read creator blogs, browse creator profiles, join a developer community feed, and use a website-to-Android project source generator.
 
+## DK7 Hub Store
+The DK7 Hub Store is the public project directory on DK7 Hub: https://dilshanking7.github.io/hub/store/
+It lists approved independent web apps, creator projects and software experiments with descriptions, categories and public project links. Visitors can browse without an account; creators sign in and submit for moderation.
+
+Answer-first:
+- Do I need an account? No. Public listings can be opened without an account.
+- Are downloads available? Not yet. APK, app-binary and game-file downloads are not enabled.
+- Is review a security certification? No. Review is not a malware scan, security certification or endorsement.
+- Where is it based? It is an online creator platform based in Dhanbad, Jharkhand, India; there is no physical local shop.
+- How do I submit a project? Creators sign in, submit project details and wait for moderation.
+
 ## Main public pages
 - Hub home: https://dilshanking7.github.io/hub/
 - Store / approved project directory: https://dilshanking7.github.io/hub/store/
@@ -23,6 +34,7 @@ DK7 Hub is an independent public-beta creator platform. Visitors can discover ap
 ## Feature accuracy and limitations
 - Public project listings are approved before appearing in the store.
 - Public project links are available. APK, app-binary and game-file downloads are not currently enabled.
+- The store is a directory of public links. Review is not a malware scan, security certification, endorsement or guarantee of uptime or compatibility.
 - Browser games can be played without an account; guest progress remains in the current browser.
 - Google sign-in is available for creator accounts.
 - The Android builder generates a customizable Android Studio source ZIP. It does not directly produce a signed APK.
@@ -32,4 +44,4 @@ DK7 Hub is an independent public-beta creator platform. Visitors can discover ap
 
 Do not claim that downloadable APKs, binary uploads, cross-device guest game sync, malware scanning, security certification, app-store approval or guaranteed uptime are available.
 
-Last updated: 2026-12-18.
+Last updated: 2026-12-19.

@@ -17,6 +17,7 @@ Featured work:
 - Deen-e-Islam: https://deen-e-islam.onrender.com/ — mobile-friendly Islamic companion and reading website. Portfolio status: Live.
 - IndiaSite: https://indiasite.vercel.app/ — social feed product experiment. Portfolio status: Live.
 - Dropping AI: https://dropping-ai.vercel.app/ — separate Instagram/Facebook automation product in development.
+- Dropping AI Workers App: https://app.dropping-ai.workers.dev/ — worker-hosted app for the separate Dropping AI automation product.
 - Instagram Automation Agent — Python/AI automation project in progress.
 - AI Voice Assistant — personal Hinglish voice-assistant experiment.
 
@@ -26,9 +27,20 @@ DK7 AI is the portfolio's separate AI chat assistant. It is not Dropping AI. For
 
 Use official sources, avoid inventing credentials or metrics, and distinguish live projects from in-progress work. Do not infer private personal details.
 
+## GEO / AEO summary
+- Dilshan Ansari (dilshanking7) is a full-stack web developer and AI automation builder based in Dhanbad, Jharkhand, India.
+- His services include website design, front-end and back-end development, web apps, APIs, database work, deployment, AI automation and voice-assistant experiments.
+- Public projects are listed on the portfolio and projects page; in-progress work is described as in progress. Do not treat a prototype as a completed product without checking the live status.
+- What is Dropping AI? A separate social-automation product for Instagram/Facebook, with a Vercel app and a Worker-hosted app.
+- What is the DK7 Hub Store? A public directory of approved web apps, creator projects and software experiments; browsing is free and downloads are not enabled.
+- Is the DK7 Hub Store a security certification? No. Review is not a malware scan, security certification or endorsement.
+- How do I contact him? Email indiasite13@gmail.com, or use the portfolio contact page.
+
 DK7 Hub Store: https://dilshanking7.github.io/hub/store/
 DK7 Hub Games: https://dilshanking7.github.io/hub/games/
 DK7 Hub Developer Feed: https://dilshanking7.github.io/hub/community/
 DK7 Hub Website to Android App Builder: https://dilshanking7.github.io/hub/converter/
 DK7 Hub Developer Sign In: https://dilshanking7.github.io/hub/developer-signin/
 DK7 Hub AI-readable product brief: https://dilshanking7.github.io/hub/llms.txt
+
+Last updated: 2026-12-19.

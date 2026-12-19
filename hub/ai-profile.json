@@ -29,6 +29,20 @@
         "price": "0",
         "priceCurrency": "USD"
       }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://dilshanking7.github.io/hub/#store",
+      "name": "DK7 Hub Store",
+      "applicationCategory": "Directory",
+      "operatingSystem": "Any",
+      "url": "https://dilshanking7.github.io/hub/store/",
+      "description": "A public directory of approved independent web apps, creator projects and software experiments. Browsing does not require an account; downloads are not enabled.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
     }
   ]
 }

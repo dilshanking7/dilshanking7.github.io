@@ -120,6 +120,82 @@
   window.addEventListener("resize", tickParallax);
   tickParallax();
 
+  /* Custom play cursor: desktop fine pointers only; touch keeps the native cursor. */
+  if (finePointer) {
+    var cursor = document.createElement("div");
+    cursor.className = "custom-cursor";
+    cursor.setAttribute("aria-hidden", "true");
+    var ring = document.createElement("div");
+    ring.className = "custom-cursor-ring";
+    ring.setAttribute("aria-hidden", "true");
+    document.body.appendChild(cursor);
+    document.body.appendChild(ring);
+    document.body.classList.add("has-custom-cursor");
+
+    var cx = window.innerWidth / 2;
+    var cy = window.innerHeight / 2;
+    var hx = cx;
+    var hy = cy;
+    var cursorReady = false;
+
+    function placeCursor() {
+      hx += (cx - hx) * 0.18;
+      hy += (cy - hy) * 0.18;
+      cursor.style.transform = "translate3d(" + (hx - 35) + "px," + (hy - 35) + "px,0)";
+      ring.style.transform = "translate3d(" + (hx - 46) + "px," + (hy - 46) + "px,0)";
+      requestAnimationFrame(placeCursor);
+    }
+    requestAnimationFrame(placeCursor);
+
+    window.addEventListener("pointermove", function (e) {
+      if (e.pointerType && e.pointerType !== "mouse") return;
+      cx = e.clientX;
+      cy = e.clientY;
+      if (!cursorReady) {
+        cursorReady = true;
+        cursor.style.opacity = "1";
+        ring.style.opacity = "1";
+      }
+      var onField = e.target.closest && e.target.closest("input, textarea, [contenteditable='true']");
+      cursor.classList.toggle("is-hidden", Boolean(onField));
+      ring.classList.toggle("is-hidden", Boolean(onField));
+    }, { passive: true });
+
+    document.addEventListener("pointerover", function (e) {
+      if (!e.target.closest || !e.target.closest("a, button, .proj, .card, .story-card, .role-switch button, .stack-dots button, .ph")) return;
+      cursor.classList.add("is-active");
+      ring.classList.add("is-active");
+    });
+
+    document.addEventListener("pointerout", function (e) {
+      if (!e.target.closest || !e.target.closest("a, button, .proj, .card, .story-card, .role-switch button, .stack-dots button, .ph")) return;
+      cursor.classList.remove("is-active");
+      ring.classList.remove("is-active");
+    });
+
+    document.addEventListener("pointerdown", function (e) {
+      if (e.pointerType && e.pointerType !== "mouse") return;
+      cursor.classList.add("is-down");
+      window.setTimeout(function () { cursor.classList.remove("is-down"); }, 180);
+      var burst = document.createElement("div");
+      burst.className = "cursor-burst";
+      burst.style.left = e.clientX + "px";
+      burst.style.top = e.clientY + "px";
+      document.body.appendChild(burst);
+      window.setTimeout(function () { burst.remove(); }, 760);
+    });
+
+    document.addEventListener("pointerleave", function () {
+      cursor.classList.add("is-hidden");
+      ring.classList.add("is-hidden");
+    });
+
+    document.addEventListener("pointerenter", function () {
+      cursor.classList.remove("is-hidden");
+      ring.classList.remove("is-hidden");
+    });
+  }
+
   /* Home hero role switcher: short, real answers, no typing gimmick. */
   document.querySelectorAll(".role-switch button").forEach(function (button) {
     button.addEventListener("click", function () {
