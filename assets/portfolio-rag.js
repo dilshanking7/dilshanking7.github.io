@@ -6,11 +6,12 @@
     ? location.origin + "/"
     : "https://dilshanking7.github.io/";
 
+  const RAW = "https://raw.githubusercontent.com/dilshanking7/dilshanking7.github.io/main/";
   const SOURCES = [
-    { name: "portfolio-ai-kb.txt", url: new URL("portfolio-ai-kb.txt", BASE).href },
-    { name: "llms-full.txt", url: new URL("llms-full.txt", BASE).href },
-    { name: "llms.txt", url: new URL("llms.txt", BASE).href },
-    { name: "ai-profile.json", url: new URL("ai-profile.json", BASE).href }
+    { name: "portfolio-ai-kb.txt", url: new URL("portfolio-ai-kb.txt", BASE).href, fallback: RAW + "portfolio-ai-kb.txt" },
+    { name: "llms-full.txt", url: new URL("llms-full.txt", BASE).href, fallback: RAW + "llms-full.txt" },
+    { name: "llms.txt", url: new URL("llms.txt", BASE).href, fallback: RAW + "llms.txt" },
+    { name: "ai-profile.json", url: new URL("ai-profile.json", BASE).href, fallback: RAW + "ai-profile.json" }
   ];
 
   const ENDPOINT = "https://text.pollinations.ai/openai";
@@ -102,6 +103,38 @@
       .slice(0, limit);
   }
 
+  const STOPWORDS = new Set([
+    "a", "an", "and", "are", "as", "at", "be", "been", "but", "by", "can", "could",
+    "did", "do", "does", "for", "from", "had", "has", "have", "how", "i", "if",
+    "in", "into", "is", "it", "its", "me", "my", "of", "on", "or", "our", "should",
+    "so", "that", "the", "their", "them", "then", "there", "these", "they", "this",
+    "those", "to", "too", "us", "was", "we", "were", "what", "when", "where",
+    "which", "who", "whom", "why", "will", "with", "would", "you", "your", "yours"
+  ]);
+
+  function contentTerms(query) {
+    return [...new Set(tokenize(query).filter((term) => !STOPWORDS.has(term)))];
+  }
+
+  function rerank(hits, query, limit = TOP_K) {
+    const terms = contentTerms(query);
+    if (!terms.length) return hits.slice(0, limit);
+
+    return hits
+      .map((hit) => {
+        const text = hit.text.toLowerCase();
+        const present = terms.filter((term) => text.includes(term)).length;
+        const coverage = terms.length ? present / terms.length : 0;
+        const headingMatch = /^#{2,4}\s+([^\n]{0,160})/m.exec(text)?.[1]?.toLowerCase() || "";
+        const headingBonus = terms.some((term) => headingMatch.includes(term)) ? 2 : 0;
+        return Object.assign({}, hit, {
+          score: hit.score * (0.45 + coverage * 2.2) + headingBonus * 3
+        });
+      })
+      .sort((a, b) => b.score - a.score)
+      .slice(0, limit);
+  }
+
   let knowledgePromise = null;
 
   async function loadKnowledgeBase() {
@@ -110,21 +143,26 @@
     knowledgePromise = (async () => {
       const parts = [];
       for (const source of SOURCES) {
-        try {
-          const response = await fetch(source.url, { cache: "no-cache" });
-          if (!response.ok) continue;
-          let text = await response.text();
-          if (source.url.endsWith(".json")) {
-            try {
-              text = JSON.stringify(JSON.parse(text), null, 2);
-            } catch (_) {
-              // Keep the raw JSON if it is not valid.
-            }
+        let text = "";
+        for (const url of [source.url, source.fallback].filter(Boolean)) {
+          try {
+            const response = await fetch(url, { cache: "no-cache" });
+            if (!response.ok) continue;
+            text = await response.text();
+            break;
+          } catch (_) {
+            // Try the next mirror.
           }
-          parts.push("### " + source.name + "\n" + text);
-        } catch (_) {
-          // Skip unavailable sources; the rest still work.
         }
+        if (!text) continue;
+        if (source.url.endsWith(".json")) {
+          try {
+            text = JSON.stringify(JSON.parse(text), null, 2);
+          } catch (_) {
+            // Keep the raw JSON if it is not valid.
+          }
+        }
+        parts.push("### " + source.name + "\n" + text);
       }
 
       const kbText = parts.join("\n\n");
@@ -137,7 +175,7 @@
 
   async function ask(message, history = []) {
     const { index, loaded } = await loadKnowledgeBase();
-    const hits = search(message, index, TOP_K);
+    const hits = rerank(search(message, index, 12), message, TOP_K);
     const context = hits.length
       ? hits.map((hit, indexIndex) => "[" + (indexIndex + 1) + "] " + hit.text).join("\n\n")
       : "No matching portfolio content was found.";
