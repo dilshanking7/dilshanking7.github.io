@@ -21,16 +21,7 @@
 <title>Services — Dilshan Ansari</title>
 <meta name="description" content="Websites, AI automation, backend and deployment services by Dilshan Ansari. Starting rates, process and how to hire.">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css?v=20261219-glass1">
-<style>
-  .rate{display:flex;flex-direction:column;gap:8px;height:100%}
-  .rate .price{font-family:var(--display);font-size:26px;font-weight:700;color:var(--accent)}
-  .rate .price small{font-size:13px;font-weight:500;color:var(--muted)}
-  .rate ul{list-style:none;display:flex;flex-direction:column;gap:6px}
-  .rate li{color:var(--muted);font-size:14px;padding-left:18px;position:relative}
-  .rate li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
-  .note{color:var(--muted);font-size:13px;text-align:center;margin-top:14px}
-</style>
+<link rel="stylesheet" href="assets/style.css?v=20261220-swiss1">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -122,9 +113,10 @@
 </script>
 </head>
 <body>
+<div class="bg-anim" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 
 <header class="nav">
-  <a class="brand" href="index.html"><img src="assets/dp.jpg" class="brand-logo" alt="Dilshan Ansari"><span>DILSHAN<span class="accent">.</span></span></a>
+  <a class="brand" href="index.html"><img src="logo.svg" class="brand-logo" alt="Dilshan Ansari"><span>DILSHAN<span class="accent">.</span></span></a>
   <nav class="nav-links" id="navLinks">
     <a href="index.html">Home</a><a href="about.html">About</a><a href="skills.html">Skills</a><a href="projects.html">Work</a><a href="services.html" class="active">Services</a><a href="resume.html">Resume</a><a href="photos.html">Photos</a><a href="gallery.html">Gallery</a><a href="blog.html">Journal</a><a href="feedback.html">Feedback</a><a href="contact.html">Contact</a><a href="links.html">Links</a>
   </nav>
@@ -134,14 +126,17 @@
 
 <main class="page"><div class="wrap">
 
-  <p class="eyebrow will-type" data-text="Services"></p>
-  <h1 class="will-type" data-text="What I can build for you."></h1>
-  <p class="lead will-type" data-text="One person, start to finish. You tell me the problem, I research it, build it and put it live. No middlemen, no handoffs."></p>
-
-  <div class="cta-mid fade">
-    <a class="btn" href="contact.html">Start a project</a>
-    <a class="btn ghost" href="resume.html">See my resume</a>
-  </div>
+  <section class="story-section blue">
+    <div class="story-inner">
+      <p class="story-label">SERVICES</p>
+      <h2 class="story-title scroll-in">What I can build for you.</h2>
+      <p class="story-copy scroll-in" style="--d:80ms">One person, start to finish. You tell me the problem, I research it, build it and put it live. No middlemen, no handoffs.</p>
+      <div class="cta-mid" style="justify-content:flex-start">
+        <a class="btn" href="contact.html">Start a project</a>
+        <a class="btn ghost" href="resume.html">See my resume</a>
+      </div>
+    </div>
+  </section>
 
   <section class="section">
     <div class="grid3">
@@ -174,7 +169,9 @@
   </section>
 
   <section class="section">
-    <h2 class="will-type" data-text="How it works"></h2>
+    <div class="section-head">
+      <h2>How it works</h2>
+    </div>
     <div class="grid3">
       <div class="card fade"><h3>1. Tell me the problem</h3><p>A message is enough. Describe what you want and what is not working. I will ask a few questions and research it.</p></div>
       <div class="card fade"><h3>2. One clear plan</h3><p>You get the scope, the timeline and the price in writing. No surprise costs later.</p></div>
@@ -184,7 +181,9 @@
   </section>
 
   <section class="section">
-    <h2 class="will-type" data-text="Why hire me"></h2>
+    <div class="section-head">
+      <h2>Why hire me</h2>
+    </div>
     <div class="grid3">
       <div class="card fade"><h3>One person, whole stack</h3><p>Frontend, backend, database, deployment. You deal with me, not a team of strangers.</p></div>
       <div class="card fade"><h3>Fast and honest</h3><p>I reply quickly, I ship fast, and if something is not possible I tell you straight instead of taking your money.</p></div>
@@ -192,9 +191,32 @@
     </div>
   </section>
 
+  <section class="section">
+    <div class="section-head">
+      <h2>Questions before you start</h2>
+    </div>
+    <div class="grid3">
+      <div class="card fade"><h3>Can I start small?</h3><p>Yes. Start with a research &amp; plan project or a small fix. You get a clear price and plan before the bigger build.</p></div>
+      <div class="card fade"><h3>How do the prices work?</h3><p>These are starting rates. The final number depends on scope. You get one clear price in writing before any work starts.</p></div>
+      <div class="card fade"><h3>Who do I deal with?</h3><p>One person, start to finish. Frontend, backend, database, deployment — the same person handles it.</p></div>
+    </div>
+  </section>
+
+  <section class="story-section peach">
+    <div class="story-inner">
+      <p class="story-label">LET'S TALK</p>
+      <h2 class="story-title scroll-in">Not sure what you need?<br>Start with a message.</h2>
+      <p class="story-copy scroll-in" style="--d:80ms">Tell me what you want and what is not working. I can tell you if it is a good fit, what the next step is, and roughly what it will take.</p>
+      <div class="cta-mid" style="justify-content:flex-start">
+        <a class="btn" href="contact.html">Start a conversation ↗</a>
+        <a class="btn ghost" href="mailto:indiasite13@gmail.com">Email me</a>
+      </div>
+    </div>
+  </section>
+
 </div></main>
 <footer class="footer"><p>© <span class="year"></span> Dilshan Ansari (dilshanking7) · Dhanbad, Jharkhand</p></footer>
-<script src="assets/script.js?v=20261219-glass1"></script>
+<script src="assets/script.js?v=20261220-swiss1"></script>
 <script src="/assets/dk7-ai.js?v=1" defer></script>
 </body>
 </html>
