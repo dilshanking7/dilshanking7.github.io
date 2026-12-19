@@ -747,14 +747,14 @@ html.home-ready body>.nav,html.home-ready body>.page,html.home-ready body>.foote
 @media (min-width: 1351px) {
   body > .nav .nav-links { gap: 3px; }
   body > .nav .nav-links a {
-    font-size: 12px;
-    padding: 10px 9px;
+    font-size: 12px !important;
+    padding: 10px 9px !important;
     line-height: 1;
   }
   body > .nav .nav-cta { font-size: 11px; padding: 11px 15px; }
 }
 @media (min-width: 1101px) and (max-width: 1350px) {
-  body > .nav .nav-links a { font-size: 11px; padding: 10px 6px; }
+  body > .nav .nav-links a { font-size: 11px !important; padding: 10px 6px !important; }
 }
 /* Mobile/tablet menu: 44px rows, larger label, comfortable spacing. */
 @media (max-width: 1100px) {
