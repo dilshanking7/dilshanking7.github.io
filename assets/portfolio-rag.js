@@ -8,7 +8,7 @@
 
   const RAW = "https://raw.githubusercontent.com/dilshanking7/dilshanking7.github.io/main/";
   const SOURCES = [
-    { name: "portfolio-ai-kb.txt", url: new URL("portfolio-ai-kb.txt", BASE).href, fallback: RAW + "portfolio-ai-kb.txt" },
+    { name: "portfolio-ai-kb.txt", url: RAW + "portfolio-ai-kb.txt", fallback: new URL("portfolio-ai-kb.txt", BASE).href },
     { name: "llms-full.txt", url: new URL("llms-full.txt", BASE).href, fallback: RAW + "llms-full.txt" },
     { name: "llms.txt", url: new URL("llms.txt", BASE).href, fallback: RAW + "llms.txt" },
     { name: "ai-profile.json", url: new URL("ai-profile.json", BASE).href, fallback: RAW + "ai-profile.json" }
