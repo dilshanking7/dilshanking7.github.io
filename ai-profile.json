@@ -224,6 +224,115 @@
         "price": "0",
         "priceCurrency": "USD"
       }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://dilshanking7.github.io/#dropping-ai-organization",
+      "name": "DropPing AI",
+      "alternateName": [
+        "Drop Ping AI"
+      ],
+      "url": "https://dropping-ai.vercel.app/",
+      "description": "Social conversation management and automation product for eligible Instagram, Facebook and WhatsApp Business accounts.",
+      "founder": {
+        "@id": "https://dilshanking7.github.io/#person"
+      },
+      "email": "indiasite13@gmail.com",
+      "telephone": "+91 6200796876",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "06, C/O Dilshan Ansari, Hutap More, Khalari",
+        "addressLocality": "Ranchi",
+        "addressRegion": "Jharkhand",
+        "postalCode": "829205",
+        "addressCountry": "IN"
+      },
+      "sameAs": [
+        "https://github.com/dilshanking7",
+        "https://www.linkedin.com/in/dilshanking7/"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://dilshanking7.github.io/#dropping-ai-app",
+      "name": "DropPing AI",
+      "alternateName": [
+        "Drop Ping AI"
+      ],
+      "applicationCategory": "BusinessApplication",
+      "applicationSubType": "WebApplication",
+      "operatingSystem": "Web",
+      "url": "https://dropping-ai.vercel.app/",
+      "description": "Unified Meta inbox and automation for eligible Instagram, Facebook and WhatsApp Business conversations, with keyword rules, AI-assisted replies, human takeover, scheduled publishing and MCP access for authorised AI agents.",
+      "inLanguage": "en",
+      "author": {
+        "@id": "https://dilshanking7.github.io/#person"
+      },
+      "provider": {
+        "@id": "https://dilshanking7.github.io/#dropping-ai-organization"
+      },
+      "offers": {
+        "@type": "AggregateOffer",
+        "priceCurrency": "INR",
+        "lowPrice": "0",
+        "highPrice": "999",
+        "offerCount": "4",
+        "url": "https://dropping-ai.vercel.app/pricing"
+      },
+      "featureList": [
+        "Unified Meta inbox for Instagram comments/DMs, Facebook Page comments/Messenger and WhatsApp Business",
+        "Keyword and trigger auto-DM/comment automation",
+        "AI-assisted replies with human takeover and manual control",
+        "Scheduled image/video publishing for eligible Instagram/Facebook accounts",
+        "MCP server for authorised AI clients including ChatGPT, Claude Desktop and Cursor",
+        "AES-256-GCM encryption at rest for Meta access tokens",
+        "Hashed MCP API keys and HTTPS/TLS endpoints",
+        "Free, Starter ₹199, Growth ₹499 and Pro ₹999 plans"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://dilshanking7.github.io/#dk7-ai",
+      "name": "DK7 AI",
+      "description": "Dilshan Ansari's live portfolio assistant. Ask about his projects, pricing, services or DropPing AI; answers are grounded in public portfolio facts.",
+      "applicationCategory": "UtilityApplication",
+      "operatingSystem": "Any",
+      "url": "https://dilshanking7.github.io/#dk7-ai",
+      "author": {
+        "@id": "https://dilshanking7.github.io/#person"
+      },
+      "provider": {
+        "@id": "https://dilshanking7.github.io/#person"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "potentialAction": [
+        {
+          "@type": "AskAction",
+          "name": "Ask Dilshan AI",
+          "target": {
+            "@type": "EntryPoint",
+            "urlTemplate": "https://dilshanking7.github.io/#dk7-ai",
+            "inLanguage": "en",
+            "actionPlatform": [
+              "http://schema.org/DesktopWebPlatform",
+              "http://schema.org/MobileWebPlatform"
+            ]
+          }
+        },
+        {
+          "@type": "InteractAction",
+          "name": "Chat with Dilshan AI",
+          "target": "https://dilshanking7.github.io/#dk7-ai"
+        }
+      ],
+      "sameAs": [
+        "https://github.com/dilshanking7",
+        "https://www.linkedin.com/in/dilshanking7/"
+      ]
     }
   ]
 }

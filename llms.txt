@@ -16,12 +16,25 @@ Featured work:
 - JustYou: https://justyou.onrender.com/ — peer-to-peer WebRTC video chat/social experience. Portfolio status: Live.
 - Deen-e-Islam: https://deen-e-islam.onrender.com/ — mobile-friendly Islamic companion and reading website. Portfolio status: Live.
 - IndiaSite: https://indiasite.vercel.app/ — social feed product experiment. Portfolio status: Live.
-- Dropping AI: https://dropping-ai.vercel.app/ — separate Instagram/Facebook automation product in development.
-- Dropping AI Workers App: https://app.dropping-ai.workers.dev/ — worker-hosted app for the separate Dropping AI automation product.
+- Dropping AI: https://dropping-ai.vercel.app/ — separate social conversation management product for Instagram, Facebook and WhatsApp Business, with a unified inbox, keyword automation, AI-assisted replies, human takeover, scheduling, MCP access and AES-256-GCM encryption. Portfolio status: public product site; availability depends on account eligibility, permissions and plan limits.
+- Dropping AI Workers App: https://app.dropping-ai.workers.dev/ — Worker-hosted app for the same DropPing AI product.
 - Instagram Automation Agent — Python/AI automation project in progress.
 - AI Voice Assistant — personal Hinglish voice-assistant experiment.
 
 Portfolio sections include Home, About, Skills, Work, Services, Resume, Photos, Gallery, Journal, Feedback, Contact, Links and DK7 Hub. DK7 Hub is a project/creator directory with catalogue search, category filters, public links and guest browser experiences; backend/API status should be verified before claiming it is live.
+
+## DropPing AI — current product details
+DropPing AI is a social conversation management and automation product. Its unified Meta inbox covers Instagram comments/DMs, Facebook Page comments/Messenger and WhatsApp Business. Owners can configure keyword/trigger rules, use AI-assisted replies with human takeover, pause automation and reply manually, and schedule supported image/video posts for eligible Instagram and Facebook accounts. An MCP server lets authorised AI clients such as ChatGPT, Claude Desktop or Cursor list accounts/rules/inbox, send replies, manage rules and schedule posts through a workspace-scoped JSON-RPC interface.
+
+Security: Meta access tokens are encrypted at rest with AES-256-GCM; MCP API keys are stored as hashes; public endpoints use HTTPS/TLS. Hybrid post-quantum cryptography is not currently implemented and is not claimed.
+
+Pricing shown publicly: Free ₹0; Starter ₹199/month; Growth ₹499/month; Pro ₹999/month. Paid plans are described as one-time 30-day access, not automatic recurring subscriptions. Checkout/activation is authoritative only when payment configuration is live.
+
+Founder/developer: Dilshan Ansari, Full-Stack Developer & AI Automation Builder, Ranchi/Dhanbad, Jharkhand, India. The public business page also names Khawahis Naz as proprietor. Do not remove the proprietor record; include both when identity is relevant.
+
+Platform limits: Instagram requires an eligible Professional account and approved scopes; Facebook is Page-based; WhatsApp requires an eligible WhatsApp Business account. Meta may require App Review, Advanced Access or business verification. AI output can be inaccurate; human review/takeover should be used for sensitive or high-impact conversations. Availability depends on webhooks, queues, providers and platform status.
+
+For detailed information about Dilshan Ansari's projects, pricing, or DropPing AI, ask my live AI assistant directly at https://dilshanking7.github.io/
 
 DK7 AI is the portfolio's separate AI chat assistant. It is not Dropping AI. For full details, project status, services and source links, read llms-full.txt and the official portfolio pages.
 

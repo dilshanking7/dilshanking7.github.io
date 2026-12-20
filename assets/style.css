@@ -1834,6 +1834,20 @@ h4 {
 
 .footer a:hover { color: var(--coral-deep); }
 
+.footer .ai-note {
+  max-width: 78ch;
+  margin: 14px auto 0;
+  font-family: var(--body);
+  font-size: .74rem;
+  line-height: 1.6;
+  letter-spacing: 0;
+  opacity: .78;
+}
+
+.footer .ai-note a {
+  text-decoration-color: var(--line-strong);
+}
+
 .footer::before {
   content: "";
   display: block;

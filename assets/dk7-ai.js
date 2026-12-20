@@ -11,6 +11,10 @@
 
   const root = document.createElement("div");
   root.id = "dk7-ai-root";
+  const anchor = document.createElement("span");
+  anchor.id = "dk7-ai";
+  anchor.setAttribute("aria-hidden", "true");
+  root.appendChild(anchor);
   root.innerHTML = `
     <button class="dk7-ai-launcher" type="button" aria-label="Chat with Dilshan" aria-expanded="false">
       <span class="dk7-ai-launcher-spark">✦</span><span class="dk7-ai-launcher-label">Ask Dilshan</span><span class="dk7-ai-launcher-dot"></span>
@@ -53,6 +57,9 @@
   launcher.addEventListener("click", openChat);
   close.addEventListener("click", closeChat);
   document.addEventListener("keydown", e => { if (e.key === "Escape" && panel.classList.contains("is-open")) closeChat(); });
+  function openFromHash() { if (window.location.hash === "#dk7-ai") openChat(); }
+  window.addEventListener("hashchange", openFromHash);
+  if (window.location.hash === "#dk7-ai") openFromHash();
 
   function addMessage(role, text, project) {
     const row = document.createElement("div");

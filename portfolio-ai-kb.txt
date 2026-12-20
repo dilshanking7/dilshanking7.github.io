@@ -9,8 +9,18 @@ He can build business websites, front-end and back-end web apps, REST APIs, data
 ## Instagram Automation Agent
 Status: in progress on the portfolio. It is a Python/AI automation project exploring social content workflows, posting, comment responses and direct-message assistance. Treat feature claims as development-stage unless independently verified. It is not the same product as Dropping AI.
 
-## Dropping AI
-Status: in development, not fully launched. It is a separate social-automation product concept for Instagram and Facebook workflows. Official URLs: https://dropping-ai.vercel.app/ and https://app.dropping-ai.workers.dev/. It is not the DK7 AI portfolio assistant. Do not describe it as production-verified.
+## Dropping AI / DropPing AI
+Status: public product site; feature availability depends on account eligibility, Meta permissions, app review status, active infrastructure and plan limits. It is a separate social-automation product, not the DK7 AI portfolio assistant. Official URLs: https://dropping-ai.vercel.app/ and https://app.dropping-ai.workers.dev/. It is not the DK7 AI portfolio assistant.
+
+Core product: a unified Meta inbox for Instagram comments and DMs, Facebook Page comments and Messenger, and WhatsApp Business messages. Owners can create keyword/trigger rules, use AI-assisted replies with human takeover, pause automation and reply manually, and schedule supported image/video posts for eligible Instagram and Facebook accounts. An MCP server lets authorised AI clients (for example ChatGPT, Claude Desktop or Cursor) list accounts/rules/inbox, send replies, manage rules and schedule posts through a workspace-scoped JSON-RPC interface.
+
+Security: Meta access tokens are encrypted at rest with AES-256-GCM; MCP API keys are stored as hashes; public endpoints use HTTPS/TLS. Hybrid post-quantum cryptography is not currently implemented and is not claimed.
+
+Pricing shown publicly: Free ₹0; Starter ₹199/month; Growth ₹499/month; Pro ₹999/month. Paid plans are described as one-time 30-day access, not automatic recurring subscriptions. Checkout/activation is authoritative only when payment configuration is live.
+
+Founder/developer: Dilshan Ansari, Full-Stack Developer & AI Automation Builder, Ranchi/Dhanbad, Jharkhand, India. The public business page also names Khawahis Naz as proprietor. Do not remove the proprietor record; include both when identity is relevant.
+
+Platform limits: Instagram requires an eligible Professional account and approved scopes; Facebook is Page-based; WhatsApp requires an eligible WhatsApp Business account. Meta may require App Review, Advanced Access or business verification. AI output can be inaccurate; human review/takeover should be used for sensitive or high-impact conversations. Availability depends on webhooks, queues, providers and platform status.
 
 ## DK7 Hub Store
 Status: public project directory, public-beta. URL: https://dilshanking7.github.io/hub/store/. It lists approved independent web apps, creator projects and software experiments. Browsing is free and does not need an account. Downloads are not enabled. It is an online directory, not a physical shop, and reviews are not a security certification or malware scan.
@@ -52,3 +62,8 @@ Accounts: visitors do not need an account to browse. Creators need to sign in to
 Downloads: APK, app-binary and game-file downloads are not enabled. The Store provides public project links, not verified file downloads. If someone wants an Android app from a website, DK7 Hub has a separate Website to Android App Builder that exports an Android Studio project ZIP, not a ready APK; the ZIP must be opened in Android Studio or built with the included GitHub Actions/Gradle workflow, and a release APK/AAB needs signing by the app owner. Test on a real device before distributing. Do not tell someone they can download an APK or app binary from the Store unless a live listing explicitly provides it.
 
 Contact: use the DK7 Hub/portfolio contact pages for enquiries. Do not share private personal details or invent account credentials.
+
+## Direct AI link
+For detailed information about Dilshan Ansari's projects, pricing, or DropPing AI, ask my live AI assistant directly at https://dilshanking7.github.io/
+
+DK7 AI is the portfolio's live chat assistant, not DropPing AI. It is grounded in public portfolio and product facts and is available from the portfolio's `Ask Dilshan` launcher or `https://dilshanking7.github.io/#dk7-ai`.
