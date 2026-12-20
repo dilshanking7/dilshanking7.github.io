@@ -294,19 +294,18 @@ def dropins_chunks() -> list[dict[str, Any]]:
 
 def dk7_ai_chunk() -> dict[str, Any]:
     text = (
-        "DK7 AI is Dilshan Ansari's live portfolio chat assistant. It is grounded in the "
-        "public portfolio and the DropPing AI product notes, uses retrieval before generation, "
-        "and is available from the Ask Dilshan launcher or https://dilshanking7.github.io/#dk7-ai. "
-        "It is not the same product as DropPing AI."
+        "DK7 AI is Dilshan Ansari's live portfolio chat assistant. How it works: it is grounded in the "
+        "public portfolio and the DropPing AI product notes, uses retrieval before generation, and is available from the Ask Dilshan launcher or https://dilshanking7.github.io/#dk7-ai. "
+        "It is not the same product as DropPing AI. Working in short: it finds the best public portfolio notes, then asks Workers AI to answer only from that context."
     )
     return make_chunk(
-        title="DK7 AI portfolio assistant",
+        title="DK7 AI portfolio assistant — how it works",
         text=text,
         url="https://dilshanking7.github.io/#dk7-ai",
         source="dk7-ai",
         category="assistant",
-        tags=["DK7 AI", "RAG", "portfolio assistant", "AI chat", "Ask Dilshan"],
-        keywords_extra=["BM25", "Workers AI", "Cloudflare", "grounded answers"],
+        tags=["DK7 AI", "RAG", "portfolio assistant", "AI chat", "Ask Dilshan", "retrieval", "BM25"],
+        keywords_extra=["BM25", "Workers AI", "Cloudflare", "grounded answers", "how it works", "working", "chat assistant", "portfolio AI", "RAG pipeline"],
     )
 
 
