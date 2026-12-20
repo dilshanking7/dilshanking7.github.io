@@ -11,11 +11,8 @@
 
   const root = document.createElement("div");
   root.id = "dk7-ai-root";
-  const anchor = document.createElement("span");
-  anchor.id = "dk7-ai";
-  anchor.setAttribute("aria-hidden", "true");
-  root.appendChild(anchor);
   root.innerHTML = `
+    <span id="dk7-ai" aria-hidden="true"></span>
     <button class="dk7-ai-launcher" type="button" aria-label="Chat with Dilshan" aria-expanded="false">
       <span class="dk7-ai-launcher-spark">✦</span><span class="dk7-ai-launcher-label">Ask Dilshan</span><span class="dk7-ai-launcher-dot"></span>
     </button>
